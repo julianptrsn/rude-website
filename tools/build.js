@@ -25,11 +25,14 @@ const ASSETS = {
   'd4adac8db4da003007cc6257d8c4099f': 'assets/pdf/broetchenkarte.pdf',
 };
 // PDFs der Monatskarte wechseln: jede /_blob/-PDF, die nicht oben steht, gilt als Mittagstisch
+// Dateiversion anhängen, damit Browser nach Änderungen nicht die alte Datei aus dem Cache zeigen
+function mitVersion(datei) {
+  const voll = path.join(__dirname, '..', 'public', datei);
+  const h = require('crypto').createHash('md5').update(require('fs').readFileSync(voll)).digest('hex').slice(0, 8);
+  return datei + '?v=' + h;
+}
 function assetsErsetzen(t) {
-  return t.replace(/\/_blob\/([a-f0-9]{32})/g, (m, id) => {
-    if (ASSETS[id]) return ASSETS[id];
-    return 'assets/pdf/mittagstisch.pdf';
-  });
+  return t.replace(/\/_blob\/([a-f0-9]{32})/g, (m, id) => mitVersion(ASSETS[id] || 'assets/pdf/mittagstisch.pdf'));
 }
 
 const zwischen = (a, b) => {
@@ -119,7 +122,7 @@ const jsonLd = {
   sameAs: ['https://www.google.com/maps/place/Br%C3%B6tchenservice+Rude/@54.7726847,9.4296847,17z/data=!4m6!3m5!1s0x47b343a08142e347:0x88af1a67ebc323f7'],
 };
 
-const FONT = "@font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url(assets/fonts/figtree.woff2) format('woff2')}@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:600 700;font-display:swap;src:url(assets/fonts/zilla-slab-700.woff2) format('woff2')}";
+const FONT = "@font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url(" + mitVersion('assets/fonts/figtree.woff2') + ") format('woff2')}@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:600 700;font-display:swap;src:url(" + mitVersion('assets/fonts/zilla-slab-700.woff2') + ") format('woff2')}";
 
 const html = `<!doctype html>
 <html lang="de">
@@ -140,11 +143,11 @@ const html = `<!doctype html>
 <meta name="geo.region" content="DE-SH">
 <meta name="geo.placename" content="Flensburg">
 <meta name="theme-color" content="#6B3416">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${mitVersion('assets/img/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/zilla-slab-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/hero-broetchen.webp" as="image">
+<link rel="preload" href="${mitVersion('assets/fonts/zilla-slab-700.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${mitVersion('assets/fonts/figtree.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${mitVersion('assets/img/hero-broetchen.webp')}" as="image">
 <style>
 ${FONT}
 ${styles.trim()}

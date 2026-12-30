@@ -19,6 +19,8 @@ function md(text) {
   }).join('\n');
 }
 
+const crypto = require('crypto');
+const V = (f) => f + '?v=' + crypto.createHash('md5').update(fs.readFileSync(path.join(__dirname, '..', 'public', f))).digest('hex').slice(0, 8);
 function seite(titel, beschreibung, inhalt, tiefe, extraHead) {
   const vor = tiefe ? '../' : '';
   return `<!doctype html>
@@ -29,11 +31,11 @@ function seite(titel, beschreibung, inhalt, tiefe, extraHead) {
 <title>${esc(titel)} · Brötchenservice Rude Flensburg</title>
 <meta name="description" content="${esc(beschreibung)}">
 ${extraHead || ''}
-<link rel="icon" href="${vor}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${vor}${V('assets/img/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${vor}apple-touch-icon.png">
 <style>
-@font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url(${vor}assets/fonts/figtree.woff2) format('woff2')}
-@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:600 700;font-display:swap;src:url(${vor}assets/fonts/zilla-slab-700.woff2) format('woff2')}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url(${vor}${V('assets/fonts/figtree.woff2')}) format('woff2')}
+@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:600 700;font-display:swap;src:url(${vor}${V('assets/fonts/zilla-slab-700.woff2')}) format('woff2')}
 body{margin:0;background:#FBF6EC;color:#2A1A10;font-family:'Figtree',system-ui,sans-serif;font-size:17px;line-height:1.6}
 a{color:#2A1A10}a:hover{color:#1A0F08}
 header{border-bottom:1px solid #EADBC2;background:#FBF6EC}
@@ -56,7 +58,7 @@ footer .innen{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between
 </style>
 </head>
 <body>
-<header><div class="innen"><a href="${vor || './'}" aria-label="Zur Startseite"><img src="${vor}assets/img/logo.svg" alt="rude. – Brötchenservice Rude"></a><a class="zurueck" href="${vor || './'}">Zur Startseite</a></div></header>
+<header><div class="innen"><a href="${vor || './'}" aria-label="Zur Startseite"><img src="${vor}${V('assets/img/logo.svg')}" alt="rude. – Brötchenservice Rude"></a><a class="zurueck" href="${vor || './'}">Zur Startseite</a></div></header>
 <main><div class="innen">
 ${inhalt}
 </div></main>
