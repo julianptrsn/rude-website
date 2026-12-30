@@ -50,7 +50,7 @@ h3{font-family:Zilla;font-size:13pt;font-weight:700;border-bottom:1px solid #EAD
 <div class="k">Belegte Brötchen &amp; Schnitten</div><h1>Brötchenkarte<i>.</i></h1>
 <p class="lead">Halbe Brötchen, jeden Morgen ab 5 Uhr frisch und von Hand belegt. Mo–Fr 5–11 Uhr – im Laden, zum Mitnehmen oder geliefert.</p>
 <div class="grid"><div>${spalte(links)}</div><div>${spalte(rechts)}</div></div>
-<div class="box"><div><b>Brötchensorte</b>Weizenbrötchen · Bauernbrötchen +0,10 € · Mehrkornbrötchen +0,20 €<br>Gern auch ohne Zwiebeln oder ohne Butter.</div><div><b>Vorbestellen</b>Online, per E-Mail oder ab 4 Uhr unter 0461 96582. Ab 20 Brötchen bitte am Vortag.</div></div>
+<div class="box"><div><b>Brötchensorte</b>Weizenbrötchen · Bauernbrötchen +0,10 € · Mehrkornbrötchen +0,20 €<br>Gern auch ohne Zwiebeln oder ohne Butter.</div><div><b>Vorbestellen</b>Online, per E-Mail oder ab 4 Uhr unter 0461 96582. Ab 15 Brötchen bitte am Vortag.</div></div>
 <div class="angebot">${pik}<span>Außerdem: Mittagstisch Mo–Fr 11–13 Uhr · Platten &amp; Catering · Lieferung in Flensburg und Umland</span></div>
 <div class="foot"><span>broetchen-service-rude.de</span><span>Preise inkl. MwSt.</span></div>
 </body></html>`;
