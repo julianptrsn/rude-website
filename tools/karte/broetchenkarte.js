@@ -21,7 +21,7 @@ BELAEGE.forEach(([g, name, detail, preis, veg]) => {
 });
 const links = ['Fleisch & Wurst', 'Ei, Käse & Frisches'];
 const spalte = (namen) => gruppen.filter((g) => namen.includes(g.name)).map((g) => `<section><h3>${esc(g.name)}</h3>${g.items.map((i) =>
-  `<div class="r"><div><div class="g">${esc(i.name)}${i.veg ? ' <span class="v">vegetarisch</span>' : ''}</div>${i.detail ? `<div class="b">${esc(i.detail)}</div>` : ''}</div><div class="p">${i.preis} €</div></div>`).join('')}</section>`).join('');
+  `<div class="r"><div><div class="g">${esc(i.name)}${i.veg ? ' <span class="v">' + (i.veg === 2 ? 'vegan' : 'vegetarisch') + '</span>' : ''}</div>${i.detail ? `<div class="b">${esc(i.detail)}</div>` : ''}</div><div class="p">${i.preis} €</div></div>`).join('')}</section>`).join('');
 const rechts = gruppen.map((g) => g.name).filter((n) => !links.includes(n));
 
 const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>
