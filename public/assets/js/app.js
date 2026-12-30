@@ -481,6 +481,11 @@ class Component extends DCLogic {
     Object.keys(st.feld).forEach((k) => { feldSetzer[k] = (e) => this.setState({ feld: Object.assign({}, this.state.feld, { [k]: e.target.value }) }); });
 
     const offenHeute = wtNr(heuteISO) >= 1 && wtNr(heuteISO) <= 5 && FEIERTAGE.indexOf(heuteISO) < 0;
+    const stundeJetzt = parseInt(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', hourCycle: 'h23' }).format(new Date()), 10);
+    const status = !offenHeute ? ['Heute geschlossen', 'Montag bis Freitag ab 5 Uhr wieder frisch', '#F2DFBF']
+      : stundeJetzt < 5 ? ['Heute geöffnet', 'Ab 5 Uhr frisch belegt, Mittagstisch 11–13 Uhr', '#D07A45']
+      : stundeJetzt < 13 ? ['Jetzt geöffnet', 'Brötchen 5–11 Uhr, Mittagstisch 11–13 Uhr', '#D07A45']
+      : ['Für heute geschlossen', 'Montag bis Freitag ab 5 Uhr wieder frisch', '#F2DFBF'];
     const mtIso = Object.keys(alleTage).sort().find((iso) => iso >= heuteISO);
     const heuteKarte = mtIso ? { label: mtIso === heuteISO ? 'Heute mittag' : 'Mittagstisch ' + WTL[wtNr(mtIso)] + ', ' + kurz(mtIso), gericht: alleTage[mtIso].gericht, beilage: alleTage[mtIso].beilage, preis: alleTage[mtIso].preis.toFixed(2).replace('.', ',') } : { label: 'Mittagstisch', gericht: 'Neue Monatskarte folgt', beilage: 'Ruf uns an, wir sagen dir, was im Topf ist.', preis: '9,00' };
     const teile = [];
@@ -490,7 +495,7 @@ class Component extends DCLogic {
     return {
       filter, belaegeSichtbar, mehrKnopf, zeigeAlle: () => this.setState({ alle: !this.state.alle }), wochen, tage, zonen, extras,
       heute: heuteKarte,
-      statusTitel: offenHeute ? 'Heute geöffnet' : 'Heute geschlossen', statusText: offenHeute ? 'Brötchen 5–11 Uhr, Mittagstisch 11–13 Uhr' : 'Montag bis Freitag ab 5 Uhr wieder frisch', statusFarbe: offenHeute ? '#D07A45' : '#F2DFBF',
+      statusTitel: status[0], statusText: status[1], statusFarbe: status[2],
       schnell, optionen, bLinien, hatBroetchen: bLinien.length > 0, mLinien, hatMWahl: mLinien.length > 0, datumMin, datumFeld, datumSetzen, datumHinweis, arten, tageWahl, zeiten, zeitLabel, zeitHinweis, hinweisMT, liefern, zonenWahl, zoneInfo, ungueltig, feldStil, datumFeldStil, zeitOptionen, zeitFeld, zeitSetzen, zeitFeldStil, zeigeZonenListe: liefern && zoneListeOffen, zoneListeKnopf: zoneListeOffen ? 'Liste schließen' : (zone ? 'Zone ändern' : 'Zone selbst wählen'), zoneListeToggle: () => this.setState({ zoneListe: !zoneListeOffen }),
       feld: st.feld, set: feldSetzer,
       korb, korbLeer: korb.length === 0, korbZahl: korbZahl || 0, korbZahlText: korbZahl ? teile.join(' · ') : 'leer',
