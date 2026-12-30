@@ -446,19 +446,19 @@ details[open] summary span{transform:rotate(45deg)}
 <button class="k-plus" type="button" onClick="{{l.plus}}" aria-label="{{l.plusLabel}}" style="font-family: inherit; width: 38px; height: 38px; border-radius: 9999px; border: 0; background: #C8402A; color: #FFFFFF; font-size: 20px; font-weight: 800; cursor: pointer">+</button>
 </div>
 </div>
+<div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center">
 <sc-if value="{{l.halb}}" hint-placeholder-val="{{true}}">
-<div role="radiogroup" aria-label="{{l.sorteLabel}}" style="display: flex; gap: 6px; flex-wrap: wrap">
+<div role="radiogroup" aria-label="{{l.sorteLabel}}" style="display: contents">
 <sc-for list="{{l.sorten}}" as="so" hint-placeholder-count="3">
 <button class="k-wahl" type="button" role="radio" aria-checked="{{so.an}}" onClick="{{so.waehle}}" style="{{so.stil}}">{{so.name}}</button>
 </sc-for>
 </div>
 </sc-if>
-<div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center">
 <sc-for list="{{l.wuensche}}" as="wu" hint-placeholder-count="2">
 <button class="k-wahl" type="button" aria-pressed="{{wu.an}}" onClick="{{wu.toggle}}" style="{{wu.stil}}"><span style="{{wu.box}}">{{wu.haken}}</span>{{wu.name}}</button>
 </sc-for>
 <sc-if value="{{l.halb}}" hint-placeholder-val="{{true}}">
-<button class="k-link" type="button" onClick="{{l.andere}}" style="font-family: inherit; font-size: 14px; font-weight: 600; min-height: 40px; padding: 0 12px; border: 0; background: transparent; color: #B23A26; cursor: pointer; text-decoration: underline">+ andere Sorte</button>
+<button class="k-link" type="button" onClick="{{l.andere}}" style="font-family: inherit; font-size: 14px; font-weight: 600; min-height: 40px; padding: 0 6px; border: 0; background: transparent; color: #B23A26; cursor: pointer; text-decoration: underline">+ andere Sorte</button>
 </sc-if>
 </div>
 </div>
@@ -1062,7 +1062,7 @@ class Component extends DCLogic {
       this.setState({ menge: m, gesendet: false });
     };
     const kasten = (an) => 'display: inline-flex; width: 18px; height: 18px; border-radius: 5px; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; margin-right: 6px; ' + (an ? 'background: #C8402A; color: #FFFFFF' : 'border: 1.5px solid #CDBBA4; background: #FFFFFF');
-    const pille = (an) => 'font-family: inherit; font-size: 14px; font-weight: 600; min-height: 40px; padding: 6px 14px; border-radius: 9999px; cursor: pointer; display: flex; align-items: center; ' + (an ? 'background: #6B3416; color: #FBF6EC; border: 1px solid #2A1A10' : 'background: #FFFFFF; color: #2A1A10; border: 1px solid #EADBC2');
+    const pille = (an) => 'font-family: inherit; font-size: 14px; font-weight: 600; min-height: 40px; padding: 6px 11px; border-radius: 9999px; cursor: pointer; display: flex; align-items: center; ' + (an ? 'background: #6B3416; color: #FBF6EC; border: 1px solid #2A1A10' : 'background: #FFFFFF; color: #2A1A10; border: 1px solid #EADBC2');
     const bLinien = [];
     Object.keys(menge).filter((k) => k.indexOf('b:') === 0).forEach((k) => {
       const t = k.slice(2).split('|'); const name = t[0], so = t[1], zw = t[2] === '1', bu = t[3] === '1';
