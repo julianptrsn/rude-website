@@ -22,7 +22,7 @@ Gewerbedamm 4
 ## Kontakt
 
 Telefon: 0461 6066
-E-Mail: [kontakt@schlemmergrillengelsby.de](mailto:kontakt@schlemmergrillengelsby.de)
+E-Mail: [info@broetchen-service-rude.de](mailto:info@broetchen-service-rude.de)
 
 ## Postadresse
 
