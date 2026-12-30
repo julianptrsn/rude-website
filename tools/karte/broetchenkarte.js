@@ -14,14 +14,14 @@ const pik = fs.readFileSync(path.join(ROOT, 'public/assets/img/piktogramm.svg'),
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const gruppen = [];
-BELAEGE.forEach(([g, name, detail, preis, veg]) => {
+BELAEGE.forEach(([g, name, detail, preis, veg, neu]) => {
   let x = gruppen.find((y) => y.name === g);
   if (!x) gruppen.push(x = { name: g, items: [] });
-  x.items.push({ name, detail, preis, veg });
+  x.items.push({ name, detail, preis, veg, neu });
 });
 const links = ['Fleisch & Wurst', 'Ei, Käse & Frisches'];
 const spalte = (namen) => gruppen.filter((g) => namen.includes(g.name)).map((g) => `<section><h3>${esc(g.name)}</h3>${g.items.map((i) =>
-  `<div class="r"><div><div class="g">${esc(i.name)}${i.veg ? ' <span class="v">' + (i.veg === 2 ? 'vegan' : 'vegetarisch') + '</span>' : ''}</div>${i.detail ? `<div class="b">${esc(i.detail)}</div>` : ''}</div><div class="p">${i.preis} €</div></div>`).join('')}</section>`).join('');
+  `<div class="r"><div><div class="g">${esc(i.name)}${i.veg ? ' <span class="v">' + (i.veg === 2 ? 'vegan' : 'vegetarisch') + '</span>' : ''}${i.neu ? ' <span class="n">neu</span>' : ''}</div>${i.detail ? `<div class="b">${esc(i.detail)}</div>` : ''}</div><div class="p">${i.preis} €</div></div>`).join('')}</section>`).join('');
 const rechts = gruppen.map((g) => g.name).filter((n) => !links.includes(n));
 
 const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><style>
@@ -39,6 +39,8 @@ h3{font-family:Zilla;font-size:13pt;font-weight:700;border-bottom:1px solid #EAD
 .r{display:flex;justify-content:space-between;gap:4mm;padding:1.35mm 0;border-bottom:1px solid #EADBC2}
 .g{font-family:Zilla;font-size:10.5pt;font-weight:700;line-height:1.2}.b{font-size:7.8pt;color:#5A4636;margin-top:.3mm}
 .v{font-family:Figtree;font-size:6.5pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#5E8C3A;margin-left:1mm}
+
+.n{font-family:Figtree;font-size:6pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#C8402A;color:#fff;border-radius:2mm;padding:.3mm 1.3mm;margin-left:1mm;vertical-align:1px}
 .p{font-size:10pt;font-weight:700;white-space:nowrap}
 .box{margin-top:auto;background:#6B3416;color:#FBF6EC;border-radius:4mm;padding:5mm 6mm;display:grid;grid-template-columns:1.4fr 1fr;gap:8mm;font-size:9pt;line-height:1.45}
 .box b{color:#E8B872;font-weight:800;display:block;font-size:10pt}
