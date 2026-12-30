@@ -12,6 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&amp;family=Figtree:wght@400;600;700;800&amp;display=swap">
 <style>
 body{margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}@media (max-width:999px){html{scroll-padding-top:142px}}@media (max-width:719px){html{scroll-padding-top:116px}}@media (max-width:379px){html{scroll-padding-top:158px}}@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 h2,h3,.z,.m-fakt{font-family:'Zilla Slab',Georgia,serif !important;letter-spacing:-0.01em !important;font-weight:700 !important}
 h2 > span:first-child:not(:only-child){font-family:'Figtree',system-ui,sans-serif !important;letter-spacing:0.14em !important;font-weight:600 !important}
 a{color:#2A1A10}a:hover{color:#1A0F08}
@@ -134,13 +135,15 @@ details[open] summary span{transform:rotate(45deg)}
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 460px; width: 100%; justify-self: end">
 <div class="m-kachel" style="border-radius: 14px; background: #FBF6EC; color: #2A1A10; padding: 26px; display: flex; flex-direction: column; gap: 14px">
 <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">{{heute.label}}</p>
-<div>
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div style="min-width: 0">
 <p class="z" style="margin: 0; font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em">{{heute.gericht}}</p>
 <p style="margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: #5A4636">{{heute.beilage}}</p>
 </div>
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
-<p style="margin: 0; font-size: 28px; font-weight: 800">{{heute.preis}} €</p>
-<a href="#mittagstisch" style="font-size: 16px; font-weight: 600">Zur Monatskarte</a>
+<p style="margin: 0; font-size: 28px; line-height: 1.15; font-weight: 800; white-space: nowrap; flex-shrink: 0">{{heute.preis}} €</p>
+</div>
+<div>
+<a class="k-btn" href="#mittagstisch" style="display: inline-block; text-decoration: none; background: #6B3416; color: #FBF6EC; font-size: 16px; font-weight: 600; padding: 13px 20px; border-radius: 8px">Zum Mittagsplan</a>
 </div>
 </div>
 <div class="m-kachel" style="border-radius: 14px; background: #F2E6D2; color: #2A1A10; padding: 26px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
