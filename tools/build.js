@@ -117,10 +117,15 @@ const jsonLd = {
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '05:00', closes: '13:00' }],
   areaServed: ['Flensburg', 'Harrislee', 'Glücksburg', 'Handewitt', 'Hürup', 'Wees', 'Jarplund-Weding', 'Großenwiehe', 'Wanderup', 'Tarp'],
   hasMenu: SITE + '/#karte',
+  hasMap: 'https://www.google.com/maps/place/Br%C3%B6tchenservice+Rude/@54.7726847,9.4296847,17z',
+  currenciesAccepted: 'EUR',
+  keywords: 'belegte Brötchen Flensburg, Brötchenservice Flensburg, Mittagstisch Flensburg, Catering Flensburg, Frühstück Büro Flensburg',
   acceptsReservations: false,
   parentOrganization: { '@type': 'Organization', name: 'Schlemmergrill GmbH' },
   sameAs: ['https://www.google.com/maps/place/Br%C3%B6tchenservice+Rude/@54.7726847,9.4296847,17z/data=!4m6!3m5!1s0x47b343a08142e347:0x88af1a67ebc323f7'],
 };
+
+const webseite = { '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#website', name: 'Brötchenservice Rude', alternateName: ['rude.', 'Brötchen-Service Rude'], url: SITE + '/', inLanguage: 'de-DE', publisher: { '@id': SITE + '/#betrieb' } };
 
 const FONT = "@font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url(" + mitVersion('assets/fonts/figtree.woff2') + ") format('woff2')}@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:600 700;font-display:swap;src:url(" + mitVersion('assets/fonts/zilla-slab-700.woff2') + ") format('woff2')}";
 
@@ -142,12 +147,15 @@ const html = `<!doctype html>
 <meta property="og:locale" content="de_DE">
 <meta name="geo.region" content="DE-SH">
 <meta name="geo.placename" content="Flensburg">
+<meta name="geo.position" content="54.7726847;9.4296847">
+<meta name="ICBM" content="54.7726847, 9.4296847">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#6B3416">
 <link rel="icon" href="${mitVersion('assets/img/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="${mitVersion('assets/fonts/zilla-slab-700.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${mitVersion('assets/fonts/figtree.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${mitVersion('assets/img/hero-broetchen.webp')}" as="image">
+<link rel="preload" href="${mitVersion('assets/img/hero-broetchen.webp')}" as="image" fetchpriority="high">
 <style>
 ${FONT}
 ${styles.trim()}
@@ -155,6 +163,7 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+<script type="application/ld+json">${JSON.stringify(webseite)}</script>
 </head>
 <body>
 <div id="app">${vorab}</div>

@@ -46,7 +46,7 @@ details[open] summary span{transform:rotate(45deg)}
 .m-nav a{white-space:nowrap;min-height:36px;display:flex;align-items:center}
 .m-tel-text{display:none}
 .m-scroll{flex-wrap:nowrap !important;overflow-x:auto;margin-left:-20px;margin-right:-20px;padding:0 20px 4px !important;scrollbar-width:none}
-.m-scroll > *{flex-shrink:0}
+.m-scroll > *{flex-shrink:0 !important;white-space:nowrap}
 .m-karussell{grid-template-columns:none !important;grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-20px;margin-right:-20px;padding:0 20px 4px;scrollbar-width:none}
 .m-karussell > *{scroll-snap-align:start}
 .m-kacheln{grid-template-rows:220px auto !important;gap:12px !important}
@@ -90,7 +90,7 @@ details[open] summary span{transform:rotate(45deg)}
 <!-- Hinweisleiste -->
 <div class="m-hinweis" style="background: #2A1A10; color: #FBF6EC; padding: 10px 24px; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 15px; text-align: center">
 <span style="display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background: #C8402A"></span>
-<span>Ab 1. Dezember 2026 gelten neue Liefergebühren nach Zonen.</span>
+<span>Liefergebühren nach Zonen: 5 bis 15 € je nach Ort.</span>
 <a href="#lieferung" style="color: #FBF6EC; font-weight: 600">Zonen ansehen</a>
 </div>
 
@@ -327,14 +327,14 @@ details[open] summary span{transform:rotate(45deg)}
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px">
 <article style=" min-width: 0; border-radius: 14px; background: #F2E6D2; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden">
-<img src="/_blob/b6f65e57249b2da374961dc573fc5584" alt="Verschieden belegte Brötchen auf Tellern, von oben fotografiert" style="display: block; width: 100%; height: 320px; flex-shrink: 0; object-fit: cover">
+<img loading="lazy" decoding="async" src="/_blob/b6f65e57249b2da374961dc573fc5584" alt="Verschieden belegte Brötchen auf Tellern, von oben fotografiert" style="display: block; width: 100%; height: 320px; flex-shrink: 0; object-fit: cover">
 <div style="background: #FFFFFF; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; flex-grow: 1">
 <h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 600">Halbe Brötchen</h3>
 <p style="margin: 0; font-size: 15px; color: #5A4636">Bunt belegt und garniert, fertig zum Zugreifen. Für Besprechung, Frühstücksrunde und Empfang.</p>
 </div>
 </article>
 <article style=" min-width: 0; border-radius: 14px; background: #F2E6D2; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden">
-<img src="/_blob/8257749f42e8a0a7dd0e87da2836c883" alt="Belegte Brötchen mit Lachs, Roastbeef, Mett, Ei und Brie, dazu Trauben und Tomaten" style="display: block; width: 100%; height: 320px; flex-shrink: 0; object-fit: cover">
+<img loading="lazy" decoding="async" src="/_blob/8257749f42e8a0a7dd0e87da2836c883" alt="Belegte Brötchen mit Lachs, Roastbeef, Mett, Ei und Brie, dazu Trauben und Tomaten" style="display: block; width: 100%; height: 320px; flex-shrink: 0; object-fit: cover">
 <div style="background: #FFFFFF; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; flex-grow: 1">
 <h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 600">Platten</h3>
 <p style="margin: 0; font-size: 15px; color: #5A4636">Wurst, Schinken, Käse, Pute oder gemischt. Schön angerichtet und frisch geliefert.</p>
@@ -685,7 +685,7 @@ details[open] summary span{transform:rotate(45deg)}
 <section id="lieferung" class="m-sec" style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 32px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px 48px; align-items: end">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">Lieferung · gültig ab 01.12.2026</p>
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">Lieferung · 5 bis 15 € je nach Zone</p>
 <h2 style="margin: 0; font-size: clamp(32px, 8vw, 56px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Wir bringen's vorbei<span style="display: block; font-size: 0.45em; letter-spacing: -0.01em; margin-top: 8px">Lieferung in Flensburg &amp; Umland</span></h2>
 </div>
 <p style="margin: 0; font-size: 18px; color: #5A4636">In die Flensburger Stadtteile und ins Umland, Mo–Fr von 5 bis 12:30 Uhr. Die Gebühr richtet sich nach deiner Zone.</p>
@@ -812,7 +812,7 @@ details[open] summary span{transform:rotate(45deg)}
 </details>
 <details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="background: #FBF6EC; border-radius: 14px; padding: 0 22px">
 <summary style="cursor: pointer; list-style: none; padding: 18px 0; font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px"><h3 itemprop="name" style="margin: 0; font: inherit">Liefert ihr auch?</h3><span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #C8402A">+</span></summary>
-<div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text" style="margin: 0; padding: 0 0 20px; font-size: 16px; line-height: 1.55; color: #5A4636">Ja, Montag bis Freitag bis 12:30 Uhr in die Flensburger Stadtteile und ins Umland – von der Südstadt und Weiche bis Harrislee, Mürwik, Glücksburg und Tarp. Ab dem 1. Dezember 2026 kostet die Lieferung je nach Zone 5 bis 15 €.</p></div>
+<div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text" style="margin: 0; padding: 0 0 20px; font-size: 16px; line-height: 1.55; color: #5A4636">Ja, Montag bis Freitag bis 12:30 Uhr in die Flensburger Stadtteile und ins Umland – von der Südstadt und Weiche bis Harrislee, Mürwik, Glücksburg und Tarp. Die Lieferung kostet je nach Zone 5 bis 15 €.</p></div>
 </details>
 <details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="background: #FBF6EC; border-radius: 14px; padding: 0 22px">
 <summary style="cursor: pointer; list-style: none; padding: 18px 0; font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px"><h3 itemprop="name" style="margin: 0; font: inherit">Was kostet ein belegtes Brötchen?</h3><span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #C8402A">+</span></summary>
@@ -828,7 +828,7 @@ details[open] summary span{transform:rotate(45deg)}
 </details>
 <details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="background: #FBF6EC; border-radius: 14px; padding: 0 22px">
 <summary style="cursor: pointer; list-style: none; padding: 18px 0; font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px"><h3 itemprop="name" style="margin: 0; font: inherit">Gibt es vegetarische Brötchen?</h3><span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #C8402A">+</span></summary>
-<div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text" style="margin: 0; padding: 0 0 20px; font-size: 16px; line-height: 1.55; color: #5A4636">Ja, zum Beispiel mit Käse, Briekäse, Ei, Rührei, Frischkäse, Kräuterquark, Farmersalat oder Eiersalat.</p></div>
+<div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text" style="margin: 0; padding: 0 0 20px; font-size: 16px; line-height: 1.55; color: #5A4636">Ja, zum Beispiel mit Käse, Briekäse, Ei, Rührei, Frischkäse, Kräuterquark, Farmersalat oder Eiersalat. Für Veganer gibt es einen veganen Aufstrich. Vegetarische Beläge sind auf der Karte mit einem grünen V markiert.</p></div>
 </details>
 <details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="background: #FBF6EC; border-radius: 14px; padding: 0 22px">
 <summary style="cursor: pointer; list-style: none; padding: 18px 0; font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px"><h3 itemprop="name" style="margin: 0; font: inherit">Bietet ihr Catering an?</h3><span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #C8402A">+</span></summary>
