@@ -33,3 +33,10 @@ Optional als *Variable* `SFTP_ZIEL`, falls nicht `/rude-site` (z. B. `/` bei ein
 
 `public/bestellen.php` schickt Online-Bestellungen per E-Mail an `info@broetchen-service-rude.de`.
 Klappt der Versand nicht, bietet die Seite automatisch den Versand übers eigene E-Mail-Programm an.
+
+## Livegang (31.12.2026, 14:00)
+
+1. IONOS › Domains & SSL › broetchen-service-rude.de › Webspace-Verzeichnis anpassen: `/wordpress` → `/rude-site`.
+2. Nach 1–2 Minuten https://broetchen-service-rude.de im privaten Fenster prüfen; eine Testbestellung schicken (kommt an info@).
+3. GitHub › Settings › Secrets and variables › Actions › Variables: `VORSCHAU` = `aus`.
+4. Zurück zur alten Seite: Webspace-Verzeichnis wieder auf `/wordpress` stellen.
