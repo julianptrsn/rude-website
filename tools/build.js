@@ -15,9 +15,11 @@ const src = fs.readFileSync(path.join(ROOT, 'src/Main.dc.html'), 'utf8');
 
 // Dateien aus dem Canvas → Dateien der Website
 const ASSETS = {
-  'ed1ea12fbe17eee918579e4bbd7faec8': 'assets/img/logo.svg',
-  'd54e5c5f8a812584e082aed387ccc43a': 'assets/img/logo-negativ.svg',
-  '2d271774c34d7d75ed7312f6debf7710': 'assets/img/hero.webp',
+  'da14ae27d24289ed4c28880229b7f6b6': 'assets/img/logo.svg',
+  '113dd4eecca47e085cb2d9928d7af066': 'assets/img/logo-negativ.svg',
+  '83dd6010c90daf3ed9428678b5d92ba3': 'assets/img/hero-broetchen.webp',
+  '0d970d572215ab56a541313425fd8c0b': 'assets/img/piktogramm.svg',
+  'f70c7abef97e1b67fbb65a2fdb68e76e': 'assets/img/piktogramm-hell.svg',
   'b6f65e57249b2da374961dc573fc5584': 'assets/img/catering-platte-1.webp',
   '8257749f42e8a0a7dd0e87da2836c883': 'assets/img/catering-platte-2.webp',
   'd4adac8db4da003007cc6257d8c4099f': 'assets/pdf/broetchenkarte.pdf',
@@ -91,7 +93,7 @@ fs.writeFileSync(path.join(PUB, 'assets/js/app.js'), app);
 const v = (f) => crypto.createHash('md5').update(fs.readFileSync(path.join(PUB, f))).digest('hex').slice(0, 8);
 
 const titel = (src.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || 'Brötchenservice Rude';
-const beschreibung = 'Belegte Brötchen ab 5 Uhr, Mittagstisch Mo–Fr 11–13 Uhr und Catering in Flensburg. Abholen in Rude 36 oder liefern lassen. Jetzt online vorbestellen.';
+const beschreibung = 'Brötchenservice Rude – Belegte Brötchen & Mehr: belegte Brötchen ab 5 Uhr, Mittagstisch Mo–Fr 11–13 Uhr, Platten und Catering in Flensburg. Abholen in Rude 36 oder liefern lassen. Jetzt online vorbestellen.';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'FoodEstablishment',
@@ -104,6 +106,7 @@ const jsonLd = {
   email: 'info@broetchen-service-rude.de',
   image: SITE + '/assets/img/belegte-broetchen-flensburg.jpg',
   logo: SITE + '/assets/img/logo.svg',
+  slogan: 'Belegte Brötchen & Mehr',
   priceRange: '€',
   servesCuisine: ['Belegte Brötchen', 'Hausmannskost', 'Smørrebrød'],
   address: { '@type': 'PostalAddress', streetAddress: 'Rude 36', postalCode: '24941', addressLocality: 'Flensburg', addressRegion: 'Schleswig-Holstein', addressCountry: 'DE' },
@@ -116,7 +119,7 @@ const jsonLd = {
   sameAs: ['https://www.google.com/maps/place/Br%C3%B6tchenservice+Rude/@54.7726847,9.4296847,17z/data=!4m6!3m5!1s0x47b343a08142e347:0x88af1a67ebc323f7'],
 };
 
-const FONT = "@font-face{font-family:'Outfit';font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/outfit.woff2) format('woff2')}";
+const FONT = "@font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url(assets/fonts/figtree.woff2) format('woff2')}@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:600 700;font-display:swap;src:url(assets/fonts/zilla-slab-700.woff2) format('woff2')}";
 
 const html = `<!doctype html>
 <html lang="de">
@@ -127,7 +130,7 @@ const html = `<!doctype html>
 <meta name="description" content="${beschreibung}">
 <link rel="canonical" href="${SITE}/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Brötchenservice Rude – frisch belegt in Flensburg">
+<meta property="og:title" content="Brötchenservice Rude – Belegte Brötchen &amp; Mehr in Flensburg">
 <meta property="og:description" content="Belegte Brötchen, Mittagstisch und Catering aus Flensburg-Rude. Abholen oder liefern lassen.">
 <meta property="og:url" content="${SITE}/">
 <meta property="og:image" content="${SITE}/assets/img/belegte-broetchen-flensburg.jpg">
@@ -136,10 +139,12 @@ const html = `<!doctype html>
 <meta property="og:locale" content="de_DE">
 <meta name="geo.region" content="DE-SH">
 <meta name="geo.placename" content="Flensburg">
-<meta name="theme-color" content="#13294B">
+<meta name="theme-color" content="#6B3416">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/zilla-slab-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/hero-broetchen.webp" as="image">
 <style>
 ${FONT}
 ${styles.trim()}

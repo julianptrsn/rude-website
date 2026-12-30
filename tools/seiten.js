@@ -32,25 +32,26 @@ ${extraHead || ''}
 <link rel="icon" href="${vor}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${vor}apple-touch-icon.png">
 <style>
-@font-face{font-family:'Outfit';font-style:normal;font-weight:100 900;font-display:swap;src:url(${vor}assets/fonts/outfit.woff2) format('woff2')}
-body{margin:0;background:#FAF6EF;color:#13294B;font-family:'Outfit',system-ui,sans-serif;font-size:17px;line-height:1.6}
-a{color:#13294B}a:hover{color:#0B1A33}
-header{border-bottom:1px solid #E4DCCD;background:#FAF6EF}
+@font-face{font-family:'Figtree';font-style:normal;font-weight:300 900;font-display:swap;src:url(${vor}assets/fonts/figtree.woff2) format('woff2')}
+@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:600 700;font-display:swap;src:url(${vor}assets/fonts/zilla-slab-700.woff2) format('woff2')}
+body{margin:0;background:#FBF6EC;color:#2A1A10;font-family:'Figtree',system-ui,sans-serif;font-size:17px;line-height:1.6}
+a{color:#2A1A10}a:hover{color:#1A0F08}
+header{border-bottom:1px solid #EADBC2;background:#FBF6EC}
 .innen{max-width:820px;margin:0 auto;padding:0 24px}
 header .innen{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
-header img{width:120px;height:42px;display:block}
-.zurueck{font-weight:600;text-decoration:none;border:2px solid #13294B;border-radius:8px;padding:8px 14px}
-.zurueck:hover{background:#13294B;color:#FAF6EF}
+header img{width:150px;height:33px;display:block}
+.zurueck{font-weight:600;text-decoration:none;border:2px solid #2A1A10;border-radius:8px;padding:8px 14px}
+.zurueck:hover{background:#2A1A10;color:#FBF6EC}
 main{padding:56px 0 80px}
-h1{font-size:clamp(34px,7vw,52px);line-height:1;font-weight:800;letter-spacing:-.035em;margin:0 0 32px}
-h1::after{content:'.';color:#E8892B}
-h2{font-size:24px;font-weight:800;letter-spacing:-.01em;margin:40px 0 8px}
+h1{font-family:'Zilla Slab',Georgia,serif;font-size:clamp(34px,7vw,52px);line-height:1;font-weight:700;margin:0 0 32px}
+h1::after{content:'.';color:#E8B872}
+h2{font-family:'Zilla Slab',Georgia,serif;font-size:26px;font-weight:700;margin:40px 0 8px}
 h3{font-size:19px;font-weight:600;margin:28px 0 6px}
 h4{font-size:17px;font-weight:600;margin:20px 0 4px}
-p,ul{margin:0 0 14px;color:#2D3748}
+p,ul{margin:0 0 14px;color:#3D2B1F}
 li{margin-bottom:6px}
-footer{background:#13294B;color:#FAF6EF;padding:32px 0;font-size:15px}
-footer a{color:#FAF6EF}
+footer{background:#2A1A10;color:#FBF6EC;padding:32px 0;font-size:15px}
+footer a{color:#FBF6EC}
 footer .innen{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 </style>
 </head>

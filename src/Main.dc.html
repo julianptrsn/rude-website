@@ -9,25 +9,28 @@
 <x-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&amp;family=Figtree:wght@400;600;700;800&amp;display=swap">
 <style>
 body{margin:0}
-a{color:#13294B}a:hover{color:#0B1A33}
+h2,h3,.z,.m-fakt{font-family:'Zilla Slab',Georgia,serif !important;letter-spacing:-0.01em !important;font-weight:700 !important}
+h2 > span:first-child:not(:only-child){font-family:'Figtree',system-ui,sans-serif !important;letter-spacing:0.14em !important;font-weight:600 !important}
+a{color:#2A1A10}a:hover{color:#1A0F08}
 button,a,summary,label,details{transition:transform .16s ease,filter .16s ease,box-shadow .16s ease,background-color .16s ease,color .16s ease,border-color .16s ease}
-.k-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(19,41,75,.22);filter:brightness(1.12)}
-.k-out:hover{background:#13294B !important;color:#FAF6EF !important;transform:translateY(-2px)}
-.k-out-hell:hover{background:#FAF6EF !important;color:#13294B !important;transform:translateY(-2px)}
-.k-plus:hover{transform:scale(1.12);filter:brightness(1.1);box-shadow:0 4px 14px rgba(232,137,43,.45)}
+.k-btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(42,26,16,.22);filter:brightness(1.12)}
+.k-out:hover{background:#2A1A10 !important;color:#FBF6EC !important;transform:translateY(-2px)}
+.k-out-hell:hover{background:#FBF6EC !important;color:#2A1A10 !important;transform:translateY(-2px)}
+.k-plus:hover{transform:scale(1.12);filter:brightness(1.1);box-shadow:0 4px 14px rgba(200,64,42,.45)}
 .k-plus:active,.k-minus:active,.k-chip:active,.k-btn:active{transform:scale(.95)}
-.k-minus:hover{background:rgba(232,137,43,.3) !important}
-.k-chip:hover{border-color:#E8892B !important;transform:translateY(-2px);box-shadow:0 4px 12px rgba(19,41,75,.1)}
-.k-wahl:hover{border-color:#E8892B !important;transform:translateY(-1px)}
-.k-andere:hover{border-color:#E8892B !important}
-.k-link:hover{color:#E8892B !important}
-nav a:hover{color:#E8892B !important}
-details:hover{box-shadow:0 4px 14px rgba(19,41,75,.08)}
+.k-minus:hover{background:rgba(200,64,42,.3) !important}
+.k-chip:hover{border-color:#C8402A !important;transform:translateY(-2px);box-shadow:0 4px 12px rgba(42,26,16,.1)}
+.k-angebot:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(42,26,16,.12);border-color:#E8B872 !important}
+.k-wahl:hover{border-color:#C8402A !important;transform:translateY(-1px)}
+.k-andere:hover{border-color:#C8402A !important}
+.k-link:hover{color:#E8B872 !important}
+nav a:hover{color:#C8402A !important}
+details:hover{box-shadow:0 4px 14px rgba(42,26,16,.08)}
 summary:hover span{transform:scale(1.2)}
-:focus-visible{outline:3px solid #E8892B;outline-offset:2px}
+:focus-visible{outline:3px solid #C8402A;outline-offset:2px}
 @media (prefers-reduced-motion: reduce){*{transition:none !important;transform:none !important}}
 summary::-webkit-details-marker{display:none}
 details[open] summary span{transform:rotate(45deg)}
@@ -56,7 +59,7 @@ details[open] summary span{transform:rotate(45deg)}
 }
 </style>
 </helmet>
-<div itemscope itemtype="https://schema.org/FoodEstablishment" style="width: 100%; min-height: 100vh; background: #FAF6EF; font-family: 'Outfit', system-ui, sans-serif; color: #13294B; font-size: 17px; line-height: 1.5">
+<div itemscope itemtype="https://schema.org/FoodEstablishment" style="width: 100%; min-height: 100vh; background: #FBF6EC; font-family: 'Figtree', system-ui, sans-serif; color: #2A1A10; font-size: 17px; line-height: 1.5">
 
 <meta itemprop="name" content="Brötchenservice Rude">
 <meta itemprop="alternateName" content="rude.">
@@ -84,16 +87,16 @@ details[open] summary span{transform:rotate(45deg)}
 <meta itemprop="areaServed" content="Tarp">
 
 <!-- Hinweisleiste -->
-<div class="m-hinweis" style="background: #13294B; color: #FAF6EF; padding: 10px 24px; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 15px; text-align: center">
-<span style="display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background: #E8892B"></span>
+<div class="m-hinweis" style="background: #2A1A10; color: #FBF6EC; padding: 10px 24px; display: flex; justify-content: center; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 15px; text-align: center">
+<span style="display: inline-block; width: 8px; height: 8px; border-radius: 9999px; background: #C8402A"></span>
 <span>Ab 1. Dezember 2026 gelten neue Liefergebühren nach Zonen.</span>
-<a href="#lieferung" style="color: #FAF6EF; font-weight: 600">Zonen ansehen</a>
+<a href="#lieferung" style="color: #FBF6EC; font-weight: 600">Zonen ansehen</a>
 </div>
 
 <!-- Kopf -->
-<header style="position: sticky; top: 0; z-index: 10; background: #FAF6EF; border-bottom: 1px solid #E4DCCD">
+<header style="position: sticky; top: 0; z-index: 10; background: #FBF6EC; border-bottom: 1px solid #EADBC2">
 <div class="m-kopf" style="max-width: 1280px; margin: 0 auto; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
-<a href="#top" aria-label="rude. Startseite" style="display: block; line-height: 0"><img src="/_blob/ed1ea12fbe17eee918579e4bbd7faec8" alt="rude. – Brötchenservice Rude" style="width: 120px; height: 42px; object-fit: contain; object-position: left"></a>
+<a href="#top" aria-label="rude. Startseite" style="display: block; line-height: 0"><img src="/_blob/da14ae27d24289ed4c28880229b7f6b6" alt="rude. – Brötchenservice Rude" style="width: 150px; height: 33px; object-fit: contain; object-position: left"></a>
 <nav class="m-nav" aria-label="Hauptmenü" style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap; font-size: 16px; font-weight: 600">
 <a href="#karte" style="text-decoration: none">Brötchen</a>
 <a href="#mittagstisch" style="text-decoration: none">Mittagstisch</a>
@@ -103,24 +106,30 @@ details[open] summary span{transform:rotate(45deg)}
 </nav>
 <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
 <a href="tel:+4946196582" aria-label="Anrufen: 0461 96582" style="text-decoration: none; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; min-width: 44px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg><span class="m-tel-text">0461 96582</span></a>
-<a class="k-btn" href="#bestellen" style="text-decoration: none; background: #E8892B; color: #13294B; font-weight: 600; font-size: 16px; padding: 12px 20px; border-radius: 8px; display: flex; align-items: center; gap: 8px">Bestellen<sc-if value="{{korbZahl}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; min-width: 24px; height: 24px; padding: 0 6px; box-sizing: border-box; border-radius: 9999px; background: #13294B; color: #FAF6EF; font-size: 13px; font-weight: 800; align-items: center; justify-content: center">{{korbZahl}}</span></sc-if></a>
+<a class="k-btn" href="#bestellen" style="text-decoration: none; background: #C8402A; color: #FFFFFF; font-weight: 600; font-size: 16px; padding: 12px 20px; border-radius: 8px; display: flex; align-items: center; gap: 8px">Bestellen<sc-if value="{{korbZahl}}" hint-placeholder-val="{{false}}"><span style="display: inline-flex; min-width: 24px; height: 24px; padding: 0 6px; box-sizing: border-box; border-radius: 9999px; background: #6B3416; color: #FBF6EC; font-size: 13px; font-weight: 800; align-items: center; justify-content: center">{{korbZahl}}</span></sc-if></a>
 </div>
 </div>
 </header>
 <main id="inhalt">
 
 <!-- Hero -->
-<section id="top" style="position: relative; overflow: hidden; background: #13294B; color: #FAF6EF">
-<img src="/_blob/2d271774c34d7d75ed7312f6debf7710" alt="" aria-hidden="true" style="position: absolute; top: -40px; left: -40px; width: calc(100% + 80px); height: calc(100% + 80px); object-fit: cover; filter: blur(6px)">
-<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(19, 41, 75, 0.58)"></div>
+<section id="top" style="position: relative; overflow: hidden; background: #2A1A10; color: #FBF6EC">
+<img src="/_blob/83dd6010c90daf3ed9428678b5d92ba3" alt="Frisch belegte Brötchen mit Lachs, Roastbeef, Mett, Ei und Käse auf Tellern" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(42, 26, 16, 0.9) 0%, rgba(42, 26, 16, 0.66) 45%, rgba(42, 26, 16, 0.3) 100%)"></div>
 <div class="m-sec" style="position: relative; max-width: 1280px; margin: 0 auto; padding: 104px 32px 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 56px; align-items: center">
 <div style="display: flex; flex-direction: column; gap: 24px">
-<h1 style="margin: 0; font-size: 13px; line-height: 1.3; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #E8892B">Brötchenservice Rude · belegte Brötchen in Flensburg</h1>
-<p style="margin: 0; font-size: clamp(54px, 14vw, 128px); line-height: 0.88; font-weight: 800; letter-spacing: -0.045em">frisch belegt<span style="color: #E8892B">.</span></p>
+<h1 style="margin: 0; font-size: 13px; line-height: 1.3; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #E8B872">Brötchenservice Rude · belegte Brötchen in Flensburg</h1>
+<p class="z" style="margin: 0; font-size: clamp(40px, 6.2vw, 72px); line-height: 1; font-weight: 700">Frisch belegt.<br>Warm gekocht.<br>Schön angerichtet<span style="color: #E8B872">.</span></p>
 <p style="margin: 0; font-size: 20px; line-height: 1.5; max-width: 520px">Von Hand gemachte belegte Brötchen und Schnittchen aus Flensburg-Rude. Jeden Morgen ab 5 Uhr.<br>Mittags ein warmes Gericht und fürs Büro oder eine Feier liebevoll zubereitete Platten oder Catering. Im Laden in Rude oder zu dir geliefert.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="#karte" style="text-decoration: none; color: #FBF6EC; font-size: 15px; font-weight: 600; background: rgba(251, 246, 236, 0.14); border: 1px solid rgba(251, 246, 236, 0.45); border-radius: 9999px; padding: 7px 14px">Brötchen ab 5 Uhr</a>
+<a href="#mittagstisch" style="text-decoration: none; color: #FBF6EC; font-size: 15px; font-weight: 600; background: rgba(251, 246, 236, 0.14); border: 1px solid rgba(251, 246, 236, 0.45); border-radius: 9999px; padding: 7px 14px">Mittagstisch 11–13 Uhr</a>
+<a href="#catering" style="text-decoration: none; color: #FBF6EC; font-size: 15px; font-weight: 600; background: rgba(251, 246, 236, 0.14); border: 1px solid rgba(251, 246, 236, 0.45); border-radius: 9999px; padding: 7px 14px">Platten &amp; Catering</a>
+<a href="#lieferung" style="text-decoration: none; color: #FBF6EC; font-size: 15px; font-weight: 600; background: rgba(251, 246, 236, 0.14); border: 1px solid rgba(251, 246, 236, 0.45); border-radius: 9999px; padding: 7px 14px">Lieferung</a>
+</div>
 <div style="display: flex; gap: 12px; flex-wrap: wrap">
-<a class="k-btn" href="#karte" style="text-decoration: none; background: #E8892B; color: #13294B; font-size: 17px; font-weight: 600; padding: 15px 24px; border-radius: 8px">Zur Brötchenkarte</a>
-<a class="k-out-hell" href="#catering" style="text-decoration: none; border: 2px solid #FAF6EF; color: #FAF6EF; font-size: 17px; font-weight: 600; padding: 13px 22px; border-radius: 8px">Catering anfragen</a>
+<a class="k-btn" href="#karte" style="text-decoration: none; background: #C8402A; color: #FFFFFF; font-size: 17px; font-weight: 600; padding: 15px 24px; border-radius: 8px">Zur Brötchenkarte</a>
+<a class="k-out-hell" href="#catering" style="text-decoration: none; border: 2px solid #FBF6EC; color: #FBF6EC; font-size: 17px; font-weight: 600; padding: 13px 22px; border-radius: 8px">Catering anfragen</a>
 </div>
 <div style="display: flex; align-items: center; gap: 10px; font-size: 15px">
 <span style="display: inline-block; width: 10px; height: 10px; border-radius: 9999px; background: {{statusFarbe}}"></span>
@@ -129,35 +138,51 @@ details[open] summary span{transform:rotate(45deg)}
 </div>
 
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 460px; width: 100%; justify-self: end">
-<div class="m-kachel" style="border-radius: 14px; background: #FAF6EF; color: #13294B; padding: 26px; display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A4410">{{heute.label}}</p>
+<div class="m-kachel" style="border-radius: 14px; background: #FBF6EC; color: #2A1A10; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">{{heute.label}}</p>
 <div>
-<p style="margin: 0; font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em">{{heute.gericht}}</p>
-<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: #4A5568">{{heute.beilage}}</p>
+<p class="z" style="margin: 0; font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em">{{heute.gericht}}</p>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: #5A4636">{{heute.beilage}}</p>
 </div>
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
 <p style="margin: 0; font-size: 28px; font-weight: 800">{{heute.preis}} €</p>
 <a href="#mittagstisch" style="font-size: 16px; font-weight: 600">Zur Monatskarte</a>
 </div>
 </div>
-<div class="m-kachel" style="border-radius: 14px; background: #E8892B; color: #13294B; padding: 26px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
+<div class="m-kachel" style="border-radius: 14px; background: #E8B872; color: #2A1A10; padding: 26px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">
 <div style="display: flex; flex-direction: column; gap: 4px">
 <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase">Bestell-Telefon ab 4 Uhr</p>
-<a href="tel:+4946196582" class="m-telnr" style="color: #13294B; font-size: 30px; font-weight: 800; text-decoration: none">0461 96582</a>
+<a href="tel:+4946196582" class="m-telnr" style="color: #2A1A10; font-size: 30px; font-weight: 800; text-decoration: none">0461 96582</a>
 </div>
-<a class="k-btn" href="#bestellen" style="text-decoration: none; background: #13294B; color: #FAF6EF; font-size: 16px; font-weight: 600; padding: 13px 20px; border-radius: 8px">Online vorbestellen</a>
+<a class="k-btn" href="#bestellen" style="text-decoration: none; background: #6B3416; color: #FBF6EC; font-size: 16px; font-weight: 600; padding: 13px 20px; border-radius: 8px">Online vorbestellen</a>
 </div>
 </div>
 </div>
 </section>
 
-<!-- Fakten -->
-<section aria-label="Auf einen Blick" style="border-top: 1px solid #E4DCCD; border-bottom: 1px solid #E4DCCD; background: #FFFFFF">
-<div class="m-fakten" style="max-width: 1280px; margin: 0 auto; padding: 28px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px">
-<div style="display: flex; flex-direction: column; gap: 2px"><p class="m-fakt" style="margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.03em">5–11 Uhr</p><p style="margin: 0; font-size: 15px; color: #4A5568">Belegte Brötchen, Mo–Fr</p></div>
-<div style="display: flex; flex-direction: column; gap: 2px"><p class="m-fakt" style="margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.03em">11–13 Uhr</p><p style="margin: 0; font-size: 15px; color: #4A5568">Mittagstisch, jeden Werktag</p></div>
-<div style="display: flex; flex-direction: column; gap: 2px"><p class="m-fakt" style="margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.03em">bis 12:30 Uhr</p><p style="margin: 0; font-size: 15px; color: #4A5568">Lieferung in Flensburg und Umland</p></div>
-<div style="display: flex; flex-direction: column; gap: 2px"><p class="m-fakt" style="margin: 0; font-size: 32px; font-weight: 800; letter-spacing: -0.03em">26 Beläge</p><p style="margin: 0; font-size: 15px; color: #4A5568">auf Weizen, Bauern- oder Mehrkorn</p></div>
+<!-- Angebot -->
+<section aria-label="Unser Angebot" style="background: #F2E6D2; border-bottom: 1px solid #EADBC2">
+<div class="m-fakten" style="max-width: 1280px; margin: 0 auto; padding: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); gap: 16px">
+<a class="k-angebot" href="#karte" style="text-decoration: none; color: #2A1A10; background: #FFFFFF; border: 1px solid #EADBC2; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<span style="display: flex; width: 56px; height: 56px; border-radius: 9999px; background: #F2DFBF; align-items: center; justify-content: center"><img src="/_blob/0d970d572215ab56a541313425fd8c0b" alt="" style="width: 34px; height: 23px; object-fit: contain"></span>
+<h2 class="z" style="margin: 0; font-size: 24px; line-height: 1.1">Belegte Brötchen</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #5A4636">26 Beläge, von Hand belegt. Mo–Fr 5–11 Uhr.</p>
+</a>
+<a class="k-angebot" href="#mittagstisch" style="text-decoration: none; color: #2A1A10; background: #FFFFFF; border: 1px solid #EADBC2; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<span style="display: flex; width: 56px; height: 56px; border-radius: 9999px; background: #F2DFBF; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6B3416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v5a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"></path><path d="M2 11h20"></path><path d="M9 3.5c0 2 1.5 2 1.5 4M13.5 3.5c0 2 1.5 2 1.5 4"></path></svg></span>
+<h2 class="z" style="margin: 0; font-size: 24px; line-height: 1.1">Mittagstisch</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #5A4636">Jeden Werktag ein warmes Gericht. 11–13 Uhr.</p>
+</a>
+<a class="k-angebot" href="#catering" style="text-decoration: none; color: #2A1A10; background: #FFFFFF; border: 1px solid #EADBC2; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<span style="display: flex; width: 56px; height: 56px; border-radius: 9999px; background: #F2DFBF; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6B3416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18h20"></path><path d="M4 18a8 8 0 0 1 16 0"></path><path d="M12 10V7.5"></path><path d="M10 7.5h4"></path></svg></span>
+<h2 class="z" style="margin: 0; font-size: 24px; line-height: 1.1">Platten &amp; Catering</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #5A4636">Fürs Büro, die Feier, das Meeting.</p>
+</a>
+<a class="k-angebot" href="#lieferung" style="text-decoration: none; color: #2A1A10; background: #FFFFFF; border: 1px solid #EADBC2; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px">
+<span style="display: flex; width: 56px; height: 56px; border-radius: 9999px; background: #F2DFBF; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6B3416" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12v10H2z"></path><path d="M14 9.5h4.5L22 13v3h-8"></path><circle cx="6" cy="17.5" r="2"></circle><circle cx="17.5" cy="17.5" r="2"></circle></svg></span>
+<h2 class="z" style="margin: 0; font-size: 24px; line-height: 1.1">Lieferung</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.45; color: #5A4636">In Flensburg und Umland, Mo–Fr bis 12:30 Uhr.</p>
+</a>
 </div>
 </section>
 
@@ -165,13 +190,13 @@ details[open] summary span{transform:rotate(45deg)}
 <section id="karte" itemscope itemtype="https://schema.org/Menu" class="m-sec" style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap">
 <div style="display: flex; flex-direction: column; gap: 12px; max-width: 640px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A4410">Die Brötchenkarte</p>
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">Die Brötchenkarte</p>
 <h2 style="margin: 0; font-size: clamp(32px, 8vw, 56px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Belegte Brötchen &amp; Schnitten</h2>
-<p style="margin: 0; font-size: 18px; color: #4A5568">Halbe Brötchen, jeden Morgen ab 5 Uhr bei uns in Flensburg-Rude frisch belegt. Du suchst den Belag aus, wir das beste Brötchen dazu.</p>
+<p style="margin: 0; font-size: 18px; color: #5A4636">Halbe Brötchen, jeden Morgen ab 5 Uhr bei uns in Flensburg-Rude frisch belegt. Du suchst den Belag aus, wir das beste Brötchen dazu.</p>
 </div>
 <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 12px">
-<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #4A5568">Weizenbrötchen · Bauernbrötchen <strong style="color: #8A4410; font-weight: 600">+0,10 €</strong> · Mehrkorn <strong style="color: #8A4410; font-weight: 600">+0,20 €</strong></p>
-<a class="k-out" href="/_blob/d4adac8db4da003007cc6257d8c4099f" download="rude-broetchenkarte.pdf" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border: 2px solid #13294B; color: #13294B; font-size: 16px; font-weight: 600; padding: 10px 18px; border-radius: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Brötchenkarte als PDF</a>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #5A4636">Weizenbrötchen · Bauernbrötchen <strong style="color: #B23A26; font-weight: 600">+0,10 €</strong> · Mehrkorn <strong style="color: #B23A26; font-weight: 600">+0,20 €</strong></p>
+<a class="k-out" href="/_blob/d4adac8db4da003007cc6257d8c4099f" download="rude-broetchenkarte.pdf" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border: 2px solid #2A1A10; color: #2A1A10; font-size: 16px; font-weight: 600; padding: 10px 18px; border-radius: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Brötchenkarte als PDF</a>
 </div>
 </div>
 
@@ -186,19 +211,19 @@ details[open] summary span{transform:rotate(45deg)}
 <div itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem" style="{{b.karte}}">
 <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
 <h3 itemprop="name" style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3">{{b.name}}</h3>
-<p itemprop="description" style="margin: 0; font-size: 14px; color: #4A5568">{{b.zeile}}</p>
+<p itemprop="description" style="margin: 0; font-size: 14px; color: #5A4636">{{b.zeile}}</p>
 <span itemprop="offers" itemscope itemtype="https://schema.org/Offer"><meta itemprop="price" content="{{b.preisPunkt}}"><meta itemprop="priceCurrency" content="EUR"></span>
 </div>
 <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px; flex-shrink: 0">
 <p style="margin: 0; font-size: 18px; font-weight: 800; white-space: nowrap">{{b.preis}} €</p>
 <sc-if value="{{b.leer}}" hint-placeholder-val="{{true}}">
-<button class="k-plus" type="button" onClick="{{b.plus}}" aria-label="{{b.plusLabel}}" style="font-family: inherit; width: 44px; height: 44px; border-radius: 9999px; border: 0; background: #E8892B; color: #13294B; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#13294B" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+<button class="k-plus" type="button" onClick="{{b.plus}}" aria-label="{{b.plusLabel}}" style="font-family: inherit; width: 44px; height: 44px; border-radius: 9999px; border: 0; background: #C8402A; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2A1A10" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
 </sc-if>
 <sc-if value="{{b.drin}}" hint-placeholder-val="{{false}}">
-<div style="display: flex; align-items: center; gap: 2px; background: #13294B; border-radius: 9999px; padding: 3px">
-<button class="k-minus" type="button" onClick="{{b.minus}}" aria-label="{{b.minusLabel}}" style="font-family: inherit; width: 38px; height: 38px; border-radius: 9999px; border: 0; background: transparent; color: #FAF6EF; font-size: 20px; cursor: pointer">−</button>
-<output style="min-width: 22px; text-align: center; font-weight: 800; color: #FAF6EF">{{b.menge}}</output>
-<button class="k-plus" type="button" onClick="{{b.plus}}" aria-label="{{b.plusLabel}}" style="font-family: inherit; width: 38px; height: 38px; border-radius: 9999px; border: 0; background: #E8892B; color: #13294B; font-size: 20px; font-weight: 800; cursor: pointer">+</button>
+<div style="display: flex; align-items: center; gap: 2px; background: #2A1A10; border-radius: 9999px; padding: 3px">
+<button class="k-minus" type="button" onClick="{{b.minus}}" aria-label="{{b.minusLabel}}" style="font-family: inherit; width: 38px; height: 38px; border-radius: 9999px; border: 0; background: transparent; color: #FBF6EC; font-size: 20px; cursor: pointer">−</button>
+<output style="min-width: 22px; text-align: center; font-weight: 800; color: #FBF6EC">{{b.menge}}</output>
+<button class="k-plus" type="button" onClick="{{b.plus}}" aria-label="{{b.plusLabel}}" style="font-family: inherit; width: 38px; height: 38px; border-radius: 9999px; border: 0; background: #C8402A; color: #FFFFFF; font-size: 20px; font-weight: 800; cursor: pointer">+</button>
 </div>
 </sc-if>
 </div>
@@ -207,26 +232,26 @@ details[open] summary span{transform:rotate(45deg)}
 </div>
 
 <sc-if value="{{mehrKnopf}}" hint-placeholder-val="{{true}}">
-<button class="k-out" type="button" onClick="{{zeigeAlle}}" style="align-self: center; font-family: inherit; font-size: 16px; font-weight: 600; min-height: 48px; padding: 0 24px; border-radius: 8px; border: 2px solid #13294B; background: transparent; color: #13294B; cursor: pointer">{{mehrKnopf}}</button>
+<button class="k-out" type="button" onClick="{{zeigeAlle}}" style="align-self: center; font-family: inherit; font-size: 16px; font-weight: 600; min-height: 48px; padding: 0 24px; border-radius: 8px; border: 2px solid #2A1A10; background: transparent; color: #2A1A10; cursor: pointer">{{mehrKnopf}}</button>
 </sc-if>
-<div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap; background: #FFFFFF; border: 1px solid #E4DCCD; border-radius: 14px; padding: 18px 24px">
-<span style="display: flex; width: 40px; height: 40px; border-radius: 9999px; background: #E8892B; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#13294B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+<div style="display: flex; gap: 16px; align-items: center; flex-wrap: wrap; background: #FFFFFF; border: 1px solid #EADBC2; border-radius: 14px; padding: 18px 24px">
+<span style="display: flex; width: 40px; height: 40px; border-radius: 9999px; background: #C8402A; align-items: center; justify-content: center; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
 <p style="margin: 0; font-size: 16px; flex: 1 1 320px"><strong style="font-weight: 600">Ab 20 Brötchen bitte einen Tag vorher bestellen.</strong> Dann ist alles frisch belegt, wenn du kommst.</p>
 <a href="#bestellen" style="font-weight: 600; font-size: 16px">Jetzt vorbestellen</a>
 </div>
 </section>
 
 <!-- Mittagstisch -->
-<section id="mittagstisch" style="background: #13294B; color: #FAF6EF">
+<section id="mittagstisch" style="background: #2A1A10; color: #FBF6EC">
 <div class="m-sec" style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; display: flex; flex-direction: column; gap: 16px"><span style="display: block; font-size: 13px; line-height: 1.3; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #FAF6EF; opacity: 0.8">Mittagstisch in Flensburg</span><span style="display: block; font-size: clamp(42px, 11vw, 112px); line-height: 0.9; font-weight: 800; letter-spacing: -0.045em">mittagstisch<span style="color: #E8892B">.</span></span></h2>
+<h2 style="margin: 0; display: flex; flex-direction: column; gap: 16px"><span style="display: block; font-size: 13px; line-height: 1.3; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #FBF6EC; opacity: 0.8">Mittagstisch in Flensburg</span><span style="display: block; font-size: clamp(42px, 11vw, 112px); line-height: 0.9; font-weight: 800; letter-spacing: -0.045em">mittagstisch<span style="color: #E8B872">.</span></span></h2>
 <p style="margin: 0; font-size: 19px; max-width: 560px; opacity: 0.9">Jeden Werktag ein frisch gekochtes Gericht mit regionalen Zutaten – Hausmannskost für 9,00 €. Mo–Fr 11–13 Uhr in der Flensburger Südstadt, zum Mitnehmen oder geliefert.</p>
 </div>
 <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 16px">
 <p style="margin: 0; font-size: 56px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">9,00 €<span style="display: block; font-size: 15px; font-weight: 400; letter-spacing: 0; opacity: 0.8; margin-top: 6px">jedes Gericht</span></p>
-<a class="k-out-hell" href="/_blob/b27bd938ebfe8bf9da0ca81047b8d4cf" download="rude-mittagstisch-januar-2027.pdf" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border: 2px solid #FAF6EF; color: #FAF6EF; font-size: 16px; font-weight: 600; padding: 10px 18px; border-radius: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Monatskarte als PDF</a>
+<a class="k-out-hell" href="/_blob/73bbe1910fe8772a03a682074d125730" download="rude-mittagstisch-januar-2027.pdf" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border: 2px solid #FBF6EC; color: #FBF6EC; font-size: 16px; font-weight: 600; padding: 10px 18px; border-radius: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>Monatskarte als PDF</a>
 </div>
 </div>
 
@@ -249,13 +274,13 @@ details[open] summary span{transform:rotate(45deg)}
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 6px">
 <span style="font-size: 18px; font-weight: 800">{{t.preis}}</span>
 <sc-if value="{{t.leer}}" hint-placeholder-val="{{true}}">
-<button class="k-plus" type="button" onClick="{{t.plus}}" aria-label="{{t.plusLabel}}" style="font-family: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 9999px; border: 0; background: #E8892B; color: #13294B; cursor: pointer">Vorbestellen</button>
+<button class="k-plus" type="button" onClick="{{t.plus}}" aria-label="{{t.plusLabel}}" style="font-family: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 0 16px; border-radius: 9999px; border: 0; background: #C8402A; color: #FFFFFF; cursor: pointer">Vorbestellen</button>
 </sc-if>
 <sc-if value="{{t.drin}}" hint-placeholder-val="{{false}}">
-<div style="display: flex; align-items: center; gap: 2px; background: #FAF6EF; border-radius: 9999px; padding: 3px">
-<button class="k-minus" type="button" onClick="{{t.minus}}" aria-label="{{t.minusLabel}}" style="font-family: inherit; width: 38px; height: 38px; border-radius: 9999px; border: 0; background: transparent; color: #13294B; font-size: 20px; cursor: pointer">−</button>
-<output style="min-width: 22px; text-align: center; font-weight: 800; color: #13294B">{{t.menge}}</output>
-<button class="k-plus" type="button" onClick="{{t.plus}}" aria-label="{{t.plusLabel}}" style="font-family: inherit; width: 38px; height: 38px; border-radius: 9999px; border: 0; background: #E8892B; color: #13294B; font-size: 20px; font-weight: 800; cursor: pointer">+</button>
+<div style="display: flex; align-items: center; gap: 2px; background: #FBF6EC; border-radius: 9999px; padding: 3px">
+<button class="k-minus" type="button" onClick="{{t.minus}}" aria-label="{{t.minusLabel}}" style="font-family: inherit; width: 38px; height: 38px; border-radius: 9999px; border: 0; background: transparent; color: #2A1A10; font-size: 20px; cursor: pointer">−</button>
+<output style="min-width: 22px; text-align: center; font-weight: 800; color: #2A1A10">{{t.menge}}</output>
+<button class="k-plus" type="button" onClick="{{t.plus}}" aria-label="{{t.plusLabel}}" style="font-family: inherit; width: 38px; height: 38px; border-radius: 9999px; border: 0; background: #C8402A; color: #FFFFFF; font-size: 20px; font-weight: 800; cursor: pointer">+</button>
 </div>
 </sc-if>
 </div>
@@ -269,7 +294,7 @@ details[open] summary span{transform:rotate(45deg)}
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px">
 <sc-for list="{{extras}}" as="x" hint-placeholder-count="3">
-<div style="border: 1px solid #2E4570; border-radius: 14px; padding: 22px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div style="border: 1px solid #5C4130; border-radius: 14px; padding: 22px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
 <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
 <p style="margin: 0; font-size: 20px; font-weight: 800">{{x.name}}</p>
 <p style="margin: 0; font-size: 15px; opacity: 0.85">{{x.text}}</p>
@@ -277,13 +302,13 @@ details[open] summary span{transform:rotate(45deg)}
 <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 10px; flex-shrink: 0">
 <p style="margin: 0; font-size: 18px; font-weight: 800; white-space: nowrap">{{x.preis}} €</p>
 <sc-if value="{{x.leer}}" hint-placeholder-val="{{true}}">
-<button class="k-plus" type="button" onClick="{{x.plus}}" aria-label="{{x.plusLabel}}" style="font-family: inherit; width: 44px; height: 44px; border-radius: 9999px; border: 0; background: #E8892B; color: #13294B; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#13294B" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+<button class="k-plus" type="button" onClick="{{x.plus}}" aria-label="{{x.plusLabel}}" style="font-family: inherit; width: 44px; height: 44px; border-radius: 9999px; border: 0; background: #C8402A; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2A1A10" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
 </sc-if>
 <sc-if value="{{x.drin}}" hint-placeholder-val="{{false}}">
-<div style="display: flex; align-items: center; gap: 2px; background: #FAF6EF; border-radius: 9999px; padding: 3px">
-<button class="k-minus" type="button" onClick="{{x.minus}}" aria-label="{{x.minusLabel}}" style="font-family: inherit; width: 38px; height: 38px; border-radius: 9999px; border: 0; background: transparent; color: #13294B; font-size: 20px; cursor: pointer">−</button>
-<output style="min-width: 22px; text-align: center; font-weight: 800; color: #13294B">{{x.menge}}</output>
-<button class="k-plus" type="button" onClick="{{x.plus}}" aria-label="{{x.plusLabel}}" style="font-family: inherit; width: 38px; height: 38px; border-radius: 9999px; border: 0; background: #E8892B; color: #13294B; font-size: 20px; font-weight: 800; cursor: pointer">+</button>
+<div style="display: flex; align-items: center; gap: 2px; background: #FBF6EC; border-radius: 9999px; padding: 3px">
+<button class="k-minus" type="button" onClick="{{x.minus}}" aria-label="{{x.minusLabel}}" style="font-family: inherit; width: 38px; height: 38px; border-radius: 9999px; border: 0; background: transparent; color: #2A1A10; font-size: 20px; cursor: pointer">−</button>
+<output style="min-width: 22px; text-align: center; font-weight: 800; color: #2A1A10">{{x.menge}}</output>
+<button class="k-plus" type="button" onClick="{{x.plus}}" aria-label="{{x.plusLabel}}" style="font-family: inherit; width: 38px; height: 38px; border-radius: 9999px; border: 0; background: #C8402A; color: #FFFFFF; font-size: 20px; font-weight: 800; cursor: pointer">+</button>
 </div>
 </sc-if>
 </div>
@@ -298,50 +323,50 @@ details[open] summary span{transform:rotate(45deg)}
 <section id="catering" class="m-sec" style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 40px; align-items: end">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; display: flex; flex-direction: column; gap: 16px"><span style="display: block; font-size: 13px; line-height: 1.3; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A4410">Catering in Flensburg · für Büro &amp; Feier</span><span style="display: block; font-size: clamp(42px, 11vw, 112px); line-height: 0.9; font-weight: 800; letter-spacing: -0.045em">catering<span style="color: #E8892B">.</span></span></h2>
+<h2 style="margin: 0; display: flex; flex-direction: column; gap: 16px"><span style="display: block; font-size: 13px; line-height: 1.3; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">Catering in Flensburg · für Büro &amp; Feier</span><span style="display: block; font-size: clamp(42px, 11vw, 112px); line-height: 0.9; font-weight: 800; letter-spacing: -0.045em">catering<span style="color: #E8B872">.</span></span></h2>
 </div>
-<p style="margin: 0; font-size: 19px; color: #4A5568">Catering in Flensburg und Umgebung: Frühstück fürs Team, Empfang oder Geburtstag. Wir richten alles auf Platte oder im Karton an und liefern pünktlich. Platten und Geschirr holen wir am nächsten Tag wieder ab.</p>
+<p style="margin: 0; font-size: 19px; color: #5A4636">Catering in Flensburg und Umgebung: Frühstück fürs Team, Empfang oder Geburtstag. Wir richten alles auf Platte oder im Karton an und liefern pünktlich. Platten und Geschirr holen wir am nächsten Tag wieder ab.</p>
 </div>
 
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 16px">
-<article style=" min-width: 0; border-radius: 14px; background: #EFE6D7; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden">
+<article style=" min-width: 0; border-radius: 14px; background: #F2E6D2; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden">
 <img src="/_blob/b6f65e57249b2da374961dc573fc5584" alt="Verschieden belegte Brötchen auf Tellern, von oben fotografiert" style="display: block; width: 100%; height: 320px; flex-shrink: 0; object-fit: cover">
 <div style="background: #FFFFFF; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; flex-grow: 1">
 <h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 600">Halbe Brötchen</h3>
-<p style="margin: 0; font-size: 15px; color: #4A5568">Bunt belegt und garniert, fertig zum Zugreifen. Für Besprechung, Frühstücksrunde und Empfang.</p>
+<p style="margin: 0; font-size: 15px; color: #5A4636">Bunt belegt und garniert, fertig zum Zugreifen. Für Besprechung, Frühstücksrunde und Empfang.</p>
 </div>
 </article>
-<article style=" min-width: 0; border-radius: 14px; background: #EFE6D7; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden">
+<article style=" min-width: 0; border-radius: 14px; background: #F2E6D2; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden">
 <img src="/_blob/8257749f42e8a0a7dd0e87da2836c883" alt="Belegte Brötchen mit Lachs, Roastbeef, Mett, Ei und Brie, dazu Trauben und Tomaten" style="display: block; width: 100%; height: 320px; flex-shrink: 0; object-fit: cover">
 <div style="background: #FFFFFF; padding: 22px 24px; display: flex; flex-direction: column; gap: 6px; flex-grow: 1">
 <h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 600">Platten</h3>
-<p style="margin: 0; font-size: 15px; color: #4A5568">Wurst, Schinken, Käse, Pute oder gemischt. Schön angerichtet und frisch geliefert.</p>
+<p style="margin: 0; font-size: 15px; color: #5A4636">Wurst, Schinken, Käse, Pute oder gemischt. Schön angerichtet und frisch geliefert.</p>
 </div>
 </article>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); gap: 16px">
 <article style="min-width: 0; border-radius: 14px; background: #FFFFFF; padding: 24px; display: flex; flex-direction: column; gap: 6px">
 <h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 600">Fingerfood</h3>
-<p style="margin: 0; font-size: 15px; color: #4A5568">Kleine Happen mit Lachs, Rührei, Käse, Frischkäse oder Fleisch. Für Stehempfang und Feier.</p>
+<p style="margin: 0; font-size: 15px; color: #5A4636">Kleine Happen mit Lachs, Rührei, Käse, Frischkäse oder Fleisch. Für Stehempfang und Feier.</p>
 </article>
 <article style="min-width: 0; border-radius: 14px; background: #FFFFFF; padding: 24px; display: flex; flex-direction: column; gap: 6px">
 <h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 600">Smørrebrød</h3>
-<p style="margin: 0; font-size: 15px; color: #4A5568">Belegtes Brot nach dänischer Art, mit Lachs, Ei, Krabben oder Schinken.</p>
+<p style="margin: 0; font-size: 15px; color: #5A4636">Belegtes Brot nach dänischer Art, mit Lachs, Ei, Krabben oder Schinken.</p>
 </article>
 <article style="min-width: 0; border-radius: 14px; background: #FFFFFF; padding: 24px; display: flex; flex-direction: column; gap: 6px">
 <h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 600">Büffet</h3>
-<p style="margin: 0; font-size: 15px; color: #4A5568">Vom Büro-Büffet bis zur großen Feier. Wir stellen es mit dir zusammen.</p>
+<p style="margin: 0; font-size: 15px; color: #5A4636">Vom Büro-Büffet bis zur großen Feier. Wir stellen es mit dir zusammen.</p>
 </article>
 </div>
 
-<div class="m-box" style="background: #E8892B; border-radius: 14px; padding: 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap">
+<div class="m-box" style="background: #C8402A; border-radius: 14px; padding: 32px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap">
 <div style="display: flex; flex-direction: column; gap: 4px">
 <p style="margin: 0; font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em">Du planst etwas Größeres?</p>
 <p style="margin: 0; font-size: 17px">Sag uns Datum, Personenzahl und Anlass. Du bekommst ein Angebot, meist noch am selben Tag.</p>
 </div>
 <div style="display: flex; gap: 12px; flex-wrap: wrap">
-<a class="k-btn" href="mailto:info@broetchen-service-rude.de?subject=Catering-Anfrage" style="text-decoration: none; background: #13294B; color: #FAF6EF; font-size: 17px; font-weight: 600; padding: 15px 24px; border-radius: 8px">Catering anfragen</a>
-<a class="k-out" href="tel:+4946196582" style="text-decoration: none; border: 2px solid #13294B; color: #13294B; font-size: 17px; font-weight: 600; padding: 13px 22px; border-radius: 8px">0461 96582</a>
+<a class="k-btn" href="mailto:info@broetchen-service-rude.de?subject=Catering-Anfrage" style="text-decoration: none; background: #6B3416; color: #FBF6EC; font-size: 17px; font-weight: 600; padding: 15px 24px; border-radius: 8px">Catering anfragen</a>
+<a class="k-out" href="tel:+4946196582" style="text-decoration: none; border: 2px solid #2A1A10; color: #2A1A10; font-size: 17px; font-weight: 600; padding: 13px 22px; border-radius: 8px">0461 96582</a>
 </div>
 </div>
 </section>
@@ -350,44 +375,44 @@ details[open] summary span{transform:rotate(45deg)}
 <section id="bewertungen" class="m-sec-r" style="max-width: 1280px; margin: 0 auto; padding: 0 32px 96px; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A4410">Das sagen unsere Gäste</p>
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">Das sagen unsere Gäste</p>
 <h2 style="margin: 0; font-size: clamp(32px, 8vw, 56px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Bewertungen bei Google</h2>
 </div>
 <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap">
 <p style="margin: 0; font-size: 64px; line-height: 1; font-weight: 800; letter-spacing: -0.04em">4,4</p>
 <div style="display: flex; flex-direction: column; gap: 4px">
-<div role="img" aria-label="4,4 von 5 Sternen" style="display: flex; gap: 2px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#E8892B"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#E8892B"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#E8892B"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#E8892B"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="hs"><rect x="0" y="0" width="12.5" height="24"></rect></clipPath></defs><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#E4DCCD"></path><path clip-path="url(#hs)" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#E8892B"></path></svg></div>
-<p style="margin: 0; font-size: 14px; color: #4A5568">70 Bewertungen auf Google</p>
+<div role="img" aria-label="4,4 von 5 Sternen" style="display: flex; gap: 2px"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#D99A2B"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#D99A2B"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#D99A2B"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#D99A2B"></path></svg><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="hs"><rect x="0" y="0" width="12.5" height="24"></rect></clipPath></defs><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#EADBC2"></path><path clip-path="url(#hs)" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z" fill="#D99A2B"></path></svg></div>
+<p style="margin: 0; font-size: 14px; color: #5A4636">70 Bewertungen auf Google</p>
 </div>
 </div>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 16px">
 <figure style="margin: 0; background: #FFFFFF; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 18px; justify-content: space-between">
 <blockquote style="margin: 0; font-size: 22px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">„Ob belegte Brötchen, Brote oder der neue Mittagstisch – alles super lecker!“</blockquote>
-<figcaption style="font-size: 14px; color: #4A5568; display: flex; align-items: center; gap: 8px"><span style="display: inline-flex; width: 24px; height: 24px; border-radius: 9999px; background: #13294B; color: #FAF6EF; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">G</span>Aus einer Google-Rezension</figcaption>
+<figcaption style="font-size: 14px; color: #5A4636; display: flex; align-items: center; gap: 8px"><span style="display: inline-flex; width: 24px; height: 24px; border-radius: 9999px; background: #6B3416; color: #FBF6EC; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">G</span>Aus einer Google-Rezension</figcaption>
 </figure>
 <figure style="margin: 0; background: #FFFFFF; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 18px; justify-content: space-between">
 <blockquote style="margin: 0; font-size: 22px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">„Große und leckere Portionen Hausmannskost für 8€, TOP!“</blockquote>
-<figcaption style="font-size: 14px; color: #4A5568; display: flex; align-items: center; gap: 8px"><span style="display: inline-flex; width: 24px; height: 24px; border-radius: 9999px; background: #13294B; color: #FAF6EF; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">G</span>Aus einer Google-Rezension</figcaption>
+<figcaption style="font-size: 14px; color: #5A4636; display: flex; align-items: center; gap: 8px"><span style="display: inline-flex; width: 24px; height: 24px; border-radius: 9999px; background: #6B3416; color: #FBF6EC; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">G</span>Aus einer Google-Rezension</figcaption>
 </figure>
 <figure style="margin: 0; background: #FFFFFF; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 18px; justify-content: space-between">
 <blockquote style="margin: 0; font-size: 22px; line-height: 1.35; font-weight: 600; letter-spacing: -0.01em">„10/10 Geschmack Preisleistung 100/10 Immer freundlich.“</blockquote>
-<figcaption style="font-size: 14px; color: #4A5568; display: flex; align-items: center; gap: 8px"><span style="display: inline-flex; width: 24px; height: 24px; border-radius: 9999px; background: #13294B; color: #FAF6EF; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">G</span>Aus einer Google-Rezension</figcaption>
+<figcaption style="font-size: 14px; color: #5A4636; display: flex; align-items: center; gap: 8px"><span style="display: inline-flex; width: 24px; height: 24px; border-radius: 9999px; background: #6B3416; color: #FBF6EC; align-items: center; justify-content: center; font-size: 12px; font-weight: 800">G</span>Aus einer Google-Rezension</figcaption>
 </figure>
 </div>
 <div style="display: flex; gap: 12px; flex-wrap: wrap">
-<a class="k-btn" href="https://www.google.com/maps/place/Br%C3%B6tchenservice+Rude/@54.7726847,9.4296847,17z/data=!4m6!3m5!1s0x47b343a08142e347:0x88af1a67ebc323f7!8m2!3d54.7726847!4d9.4296847" style="text-decoration: none; background: #13294B; color: #FAF6EF; font-size: 17px; font-weight: 600; padding: 15px 24px; border-radius: 8px">Alle Bewertungen auf Google</a>
+<a class="k-btn" href="https://www.google.com/maps/place/Br%C3%B6tchenservice+Rude/@54.7726847,9.4296847,17z/data=!4m6!3m5!1s0x47b343a08142e347:0x88af1a67ebc323f7!8m2!3d54.7726847!4d9.4296847" style="text-decoration: none; background: #6B3416; color: #FBF6EC; font-size: 17px; font-weight: 600; padding: 15px 24px; border-radius: 8px">Alle Bewertungen auf Google</a>
 </div>
 </section>
 
 <!-- Bestellen -->
-<section id="bestellen" style="background: #FFFFFF; border-top: 1px solid #E4DCCD; border-bottom: 1px solid #E4DCCD">
+<section id="bestellen" style="background: #FFFFFF; border-top: 1px solid #EADBC2; border-bottom: 1px solid #EADBC2">
 <div class="m-sec" style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 40px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; display: flex; flex-direction: column; gap: 16px"><span style="display: block; font-size: 13px; line-height: 1.3; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A4410">Brötchen &amp; Mittagstisch online vorbestellen</span><span style="display: block; font-size: clamp(42px, 11vw, 112px); line-height: 0.9; font-weight: 800; letter-spacing: -0.045em">vorbestellen<span style="color: #E8892B">.</span></span></h2>
+<h2 style="margin: 0; display: flex; flex-direction: column; gap: 16px"><span style="display: block; font-size: 13px; line-height: 1.3; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">Brötchen &amp; Mittagstisch online vorbestellen</span><span style="display: block; font-size: clamp(42px, 11vw, 112px); line-height: 0.9; font-weight: 800; letter-spacing: -0.045em">vorbestellen<span style="color: #E8B872">.</span></span></h2>
 </div>
-<p style="margin: 0; font-size: 19px; color: #4A5568; max-width: 480px">Zusammenstellen, Termin wählen, abschicken. Wir bestätigen dir die Bestellung kurz per Telefon oder E-Mail.</p>
+<p style="margin: 0; font-size: 19px; color: #5A4636; max-width: 480px">Zusammenstellen, Termin wählen, abschicken. Wir bestätigen dir die Bestellung kurz per Telefon oder E-Mail.</p>
 </div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
@@ -396,35 +421,35 @@ details[open] summary span{transform:rotate(45deg)}
 <div style="flex: 999 1 min(560px, 100%); min-width: 0; display: flex; flex-direction: column; gap: 16px">
 
 <!-- Schritt 1 -->
-<div class="m-box" style="background: #FAF6EF; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div class="m-box" style="background: #FBF6EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; align-items: center; gap: 14px">
-<span style="display: flex; width: 36px; height: 36px; border-radius: 9999px; background: #13294B; color: #FAF6EF; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0">1</span>
+<span style="display: flex; width: 36px; height: 36px; border-radius: 9999px; background: #6B3416; color: #FBF6EC; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0">1</span>
 <h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 600">Was darf's sein?</h3>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A4410">Schnell dazu</p>
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">Schnell dazu</p>
 <div style="display: flex; gap: 8px; flex-wrap: wrap">
 <sc-for list="{{schnell}}" as="q" hint-placeholder-count="6">
-<button class="k-chip" type="button" onClick="{{q.plus}}" aria-label="{{q.label}}" style="font-family: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 8px 16px 8px 10px; border-radius: 9999px; border: 1px solid #E4DCCD; background: #FFFFFF; color: #13294B; cursor: pointer; display: flex; align-items: center; gap: 8px"><span style="display: flex; width: 26px; height: 26px; border-radius: 9999px; background: #E8892B; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#13294B" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>{{q.name}} <span style="font-weight: 400; color: #4A5568">{{q.preis}}</span></button>
+<button class="k-chip" type="button" onClick="{{q.plus}}" aria-label="{{q.label}}" style="font-family: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 8px 16px 8px 10px; border-radius: 9999px; border: 1px solid #EADBC2; background: #FFFFFF; color: #2A1A10; cursor: pointer; display: flex; align-items: center; gap: 8px"><span style="display: flex; width: 26px; height: 26px; border-radius: 9999px; background: #C8402A; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>{{q.name}} <span style="font-weight: 400; color: #5A4636">{{q.preis}}</span></button>
 </sc-for>
 </div>
-<p style="margin: 0; font-size: 15px; color: #4A5568">Oder such dir alles in der <a href="#karte" style="font-weight: 600">Brötchenkarte</a> und beim <a href="#mittagstisch" style="font-weight: 600">Mittagstisch</a> aus – einfach aufs Plus tippen.</p>
+<p style="margin: 0; font-size: 15px; color: #5A4636">Oder such dir alles in der <a href="#karte" style="font-weight: 600">Brötchenkarte</a> und beim <a href="#mittagstisch" style="font-weight: 600">Mittagstisch</a> aus – einfach aufs Plus tippen.</p>
 </div>
 <sc-if value="{{hatBroetchen}}" hint-placeholder-val="{{false}}">
-<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #E4DCCD; padding-top: 18px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A4410">Deine Brötchen</p>
-<p style="margin: 0; font-size: 15px; color: #4A5568">Wähl für jeden Belag die Sorte und deine Wünsche. Soll derselbe Belag auf verschiedenen Sorten sein? Tipp auf „+ andere Sorte“.</p>
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #EADBC2; padding-top: 18px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">Deine Brötchen</p>
+<p style="margin: 0; font-size: 15px; color: #5A4636">Wähl für jeden Belag die Sorte und deine Wünsche. Soll derselbe Belag auf verschiedenen Sorten sein? Tipp auf „+ andere Sorte“.</p>
 <sc-for list="{{bLinien}}" as="l" hint-placeholder-count="0">
-<div style="background: #FFFFFF; border: 1px solid #E4DCCD; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #EADBC2; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
 <div style="display: flex; flex-direction: column; min-width: 0">
 <span style="font-size: 17px; font-weight: 600; line-height: 1.3">{{l.name}}</span>
-<span style="font-size: 14px; color: #4A5568">{{l.zeile}}</span>
+<span style="font-size: 14px; color: #5A4636">{{l.zeile}}</span>
 </div>
-<div style="display: flex; align-items: center; gap: 2px; background: #13294B; border-radius: 9999px; padding: 3px; flex-shrink: 0">
-<button class="k-minus" type="button" onClick="{{l.minus}}" aria-label="{{l.minusLabel}}" style="font-family: inherit; width: 38px; height: 38px; border-radius: 9999px; border: 0; background: transparent; color: #FAF6EF; font-size: 20px; cursor: pointer">−</button>
-<output style="min-width: 22px; text-align: center; font-weight: 800; color: #FAF6EF">{{l.menge}}</output>
-<button class="k-plus" type="button" onClick="{{l.plus}}" aria-label="{{l.plusLabel}}" style="font-family: inherit; width: 38px; height: 38px; border-radius: 9999px; border: 0; background: #E8892B; color: #13294B; font-size: 20px; font-weight: 800; cursor: pointer">+</button>
+<div style="display: flex; align-items: center; gap: 2px; background: #2A1A10; border-radius: 9999px; padding: 3px; flex-shrink: 0">
+<button class="k-minus" type="button" onClick="{{l.minus}}" aria-label="{{l.minusLabel}}" style="font-family: inherit; width: 38px; height: 38px; border-radius: 9999px; border: 0; background: transparent; color: #FBF6EC; font-size: 20px; cursor: pointer">−</button>
+<output style="min-width: 22px; text-align: center; font-weight: 800; color: #FBF6EC">{{l.menge}}</output>
+<button class="k-plus" type="button" onClick="{{l.plus}}" aria-label="{{l.plusLabel}}" style="font-family: inherit; width: 38px; height: 38px; border-radius: 9999px; border: 0; background: #C8402A; color: #FFFFFF; font-size: 20px; font-weight: 800; cursor: pointer">+</button>
 </div>
 </div>
 <sc-if value="{{l.halb}}" hint-placeholder-val="{{true}}">
@@ -439,7 +464,7 @@ details[open] summary span{transform:rotate(45deg)}
 <button class="k-wahl" type="button" aria-pressed="{{wu.an}}" onClick="{{wu.toggle}}" style="{{wu.stil}}"><span style="{{wu.box}}">{{wu.haken}}</span>{{wu.name}}</button>
 </sc-for>
 <sc-if value="{{l.halb}}" hint-placeholder-val="{{true}}">
-<button class="k-link" type="button" onClick="{{l.andere}}" style="font-family: inherit; font-size: 14px; font-weight: 600; min-height: 40px; padding: 0 12px; border: 0; background: transparent; color: #8A4410; cursor: pointer; text-decoration: underline">+ andere Sorte</button>
+<button class="k-link" type="button" onClick="{{l.andere}}" style="font-family: inherit; font-size: 14px; font-weight: 600; min-height: 40px; padding: 0 12px; border: 0; background: transparent; color: #B23A26; cursor: pointer; text-decoration: underline">+ andere Sorte</button>
 </sc-if>
 </div>
 </div>
@@ -447,34 +472,34 @@ details[open] summary span{transform:rotate(45deg)}
 </div>
 </sc-if>
 <sc-if value="{{hatMWahl}}" hint-placeholder-val="{{false}}">
-<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #E4DCCD; padding-top: 18px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A4410">Dein Mittagstisch</p>
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #EADBC2; padding-top: 18px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">Dein Mittagstisch</p>
 <sc-for list="{{mLinien}}" as="ml" hint-placeholder-count="0">
-<div style="background: #FFFFFF; border: 1px solid #E4DCCD; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #FFFFFF; border: 1px solid #EADBC2; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
 <div style="display: flex; flex-direction: column; min-width: 0">
-<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #8A4410">{{ml.tag}}</span>
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #B23A26">{{ml.tag}}</span>
 <span style="font-size: 17px; font-weight: 600; line-height: 1.3">{{ml.name}}</span>
-<span style="font-size: 14px; color: #4A5568">{{ml.hinweis}}</span>
+<span style="font-size: 14px; color: #5A4636">{{ml.hinweis}}</span>
 </div>
-<div style="display: flex; align-items: center; gap: 2px; background: #13294B; border-radius: 9999px; padding: 3px; flex-shrink: 0">
-<button type="button" class="k-minus" onClick="{{ml.minus}}" aria-label="{{ml.minusLabel}}" style="font-family: inherit; width: 38px; height: 38px; border-radius: 9999px; border: 0; background: transparent; color: #FAF6EF; font-size: 20px; cursor: pointer">−</button>
-<output style="min-width: 22px; text-align: center; font-weight: 800; color: #FAF6EF">{{ml.menge}}</output>
-<button type="button" class="k-plus" onClick="{{ml.plus}}" aria-label="{{ml.plusLabel}}" style="font-family: inherit; width: 38px; height: 38px; border-radius: 9999px; border: 0; background: #E8892B; color: #13294B; font-size: 20px; font-weight: 800; cursor: pointer">+</button>
+<div style="display: flex; align-items: center; gap: 2px; background: #2A1A10; border-radius: 9999px; padding: 3px; flex-shrink: 0">
+<button type="button" class="k-minus" onClick="{{ml.minus}}" aria-label="{{ml.minusLabel}}" style="font-family: inherit; width: 38px; height: 38px; border-radius: 9999px; border: 0; background: transparent; color: #FBF6EC; font-size: 20px; cursor: pointer">−</button>
+<output style="min-width: 22px; text-align: center; font-weight: 800; color: #FBF6EC">{{ml.menge}}</output>
+<button type="button" class="k-plus" onClick="{{ml.plus}}" aria-label="{{ml.plusLabel}}" style="font-family: inherit; width: 38px; height: 38px; border-radius: 9999px; border: 0; background: #C8402A; color: #FFFFFF; font-size: 20px; font-weight: 800; cursor: pointer">+</button>
 </div>
 </div>
 <div role="radiogroup" aria-label="Gericht wählen" style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center">
 <sc-for list="{{ml.wahlen}}" as="mw" hint-placeholder-count="3">
 <button type="button" class="k-wahl" role="radio" aria-checked="{{mw.an}}" onClick="{{mw.waehle}}" style="{{mw.stil}}">{{mw.name}}</button>
 </sc-for>
-<button type="button" class="k-link" onClick="{{ml.andere}}" style="font-family: inherit; font-size: 14px; font-weight: 600; min-height: 40px; padding: 0 12px; border: 0; background: transparent; color: #8A4410; cursor: pointer; text-decoration: underline">+ weiteres Gericht</button>
+<button type="button" class="k-link" onClick="{{ml.andere}}" style="font-family: inherit; font-size: 14px; font-weight: 600; min-height: 40px; padding: 0 12px; border: 0; background: transparent; color: #B23A26; cursor: pointer; text-decoration: underline">+ weiteres Gericht</button>
 </div>
 </div>
 </sc-for>
 </div>
 </sc-if>
-<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #E4DCCD; padding-top: 18px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A4410">Verpackung</p>
+<div style="display: flex; flex-direction: column; gap: 10px; border-top: 1px solid #EADBC2; padding-top: 18px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">Verpackung</p>
 <div style="display: flex; gap: 8px; flex-wrap: wrap">
 <sc-for list="{{optionen}}" as="o" hint-placeholder-count="1">
 <button class="k-wahl" type="button" aria-pressed="{{o.an}}" onClick="{{o.toggle}}" style="{{o.stil}}"><span style="{{o.box}}">{{o.haken}}</span>{{o.name}}</button>
@@ -484,9 +509,9 @@ details[open] summary span{transform:rotate(45deg)}
 </div>
 
 <!-- Schritt 2 -->
-<div class="m-box" style="background: #FAF6EF; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div class="m-box" style="background: #FBF6EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; align-items: center; gap: 14px">
-<span style="display: flex; width: 36px; height: 36px; border-radius: 9999px; background: #13294B; color: #FAF6EF; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0">2</span>
+<span style="display: flex; width: 36px; height: 36px; border-radius: 9999px; background: #6B3416; color: #FBF6EC; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0">2</span>
 <h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 600">Wann und wie?</h3>
 </div>
 <div role="radiogroup" aria-label="Abholen oder liefern" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
@@ -495,7 +520,7 @@ details[open] summary span{transform:rotate(45deg)}
 </sc-for>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A4410">Tag</p>
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">Tag</p>
 <div class="m-scroll" role="radiogroup" aria-label="Tag" style="display: flex; gap: 8px; flex-wrap: wrap">
 <sc-for list="{{tageWahl}}" as="d" hint-placeholder-count="6">
 <button class="k-wahl" type="button" role="radio" aria-checked="{{d.an}}" onClick="{{d.waehle}}" style="{{d.stil}}"><span style="font-size: 13px; font-weight: 600">{{d.wt}}</span><span style="font-size: 18px; font-weight: 800">{{d.dt}}</span></button>
@@ -503,11 +528,11 @@ details[open] summary span{transform:rotate(45deg)}
 <label class="k-andere" style="{{datumFeldStil}}"><span style="font-size: 13px; font-weight: 600">Anderes Datum</span><input type="date" min="{{datumMin}}" value="{{datumFeld}}" onChange="{{datumSetzen}}" aria-label="Anderes Datum wählen" style="font-family: inherit; font-size: 16px; font-weight: 800; border: 0; padding: 0; margin: 0; background: transparent; color: inherit; min-height: 26px; width: 100%; cursor: pointer"></label>
 </div>
 <sc-if value="{{datumHinweis}}" hint-placeholder-val="{{false}}">
-<p style="margin: 0; font-size: 15px; background: #FFFFFF; border: 1px solid #E8892B; border-radius: 8px; padding: 12px 16px">{{datumHinweis}}</p>
+<p style="margin: 0; font-size: 15px; background: #FFFFFF; border: 1px solid #C8402A; border-radius: 8px; padding: 12px 16px">{{datumHinweis}}</p>
 </sc-if>
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A4410">{{zeitLabel}}</p>
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">{{zeitLabel}}</p>
 <div role="radiogroup" aria-label="Uhrzeit" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
 <sc-for list="{{zeiten}}" as="z" hint-placeholder-count="5">
 <button class="k-wahl" type="button" role="radio" aria-checked="{{z.an}}" onClick="{{z.waehle}}" style="{{z.stil}}">{{z.name}}</button>
@@ -519,28 +544,28 @@ details[open] summary span{transform:rotate(45deg)}
 </sc-for>
 </select></label>
 </div>
-<p style="margin: 0; font-size: 14px; color: #4A5568">{{zeitHinweis}}</p>
+<p style="margin: 0; font-size: 14px; color: #5A4636">{{zeitHinweis}}</p>
 </div>
 <sc-if value="{{hinweisMT}}" hint-placeholder-val="{{false}}">
-<p style="margin: 0; font-size: 15px; background: #FFFFFF; border: 1px solid #E8892B; border-radius: 8px; padding: 12px 16px">{{hinweisMT}}</p>
+<p style="margin: 0; font-size: 15px; background: #FFFFFF; border: 1px solid #C8402A; border-radius: 8px; padding: 12px 16px">{{hinweisMT}}</p>
 </sc-if>
 
 <sc-if value="{{liefern}}" hint-placeholder-val="{{false}}">
-<div style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid #E4DCCD; padding-top: 18px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A4410">Wohin liefern wir?</p>
+<div style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid #EADBC2; padding-top: 18px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">Wohin liefern wir?</p>
 <div class="m-zwei" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0"><span>Straße und Hausnummer<span aria-hidden="true" style="color: #B42318"> *</span></span><input type="text" autocomplete="street-address" required aria-invalid="{{ungueltig.strasse}}" value="{{feld.strasse}}" onInput="{{set.strasse}}" style="{{feldStil.strasse}}"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0"><span>PLZ und Ort<span aria-hidden="true" style="color: #B42318"> *</span></span><input type="text" autocomplete="postal-code" placeholder="z. B. 24943 Flensburg" required aria-invalid="{{ungueltig.ort}}" value="{{feld.ort}}" onInput="{{set.ort}}" style="{{feldStil.ort}}"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0"><span>Stadtteil<span style="font-weight: 400; color: #4A5568"> (hilft bei der Zone)</span></span><input type="text" placeholder="z. B. Jürgensby" value="{{feld.stadtteil}}" onInput="{{set.stadtteil}}" style="font-family: inherit; font-size: 17px; min-height: 48px; padding: 0 14px; border-radius: 8px; border: 1px solid #C9BFAE; background: #FFFFFF; color: #13294B; box-sizing: border-box; width: 100%"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0"><span>Stadtteil<span style="font-weight: 400; color: #5A4636"> (hilft bei der Zone)</span></span><input type="text" placeholder="z. B. Jürgensby" value="{{feld.stadtteil}}" onInput="{{set.stadtteil}}" style="font-family: inherit; font-size: 17px; min-height: 48px; padding: 0 14px; border-radius: 8px; border: 1px solid #CDBBA4; background: #FFFFFF; color: #2A1A10; box-sizing: border-box; width: 100%"></label>
 </div>
 <sc-if value="{{zoneInfo.zeigen}}" hint-placeholder-val="{{false}}">
 <div style="background: #FFFFFF; border-radius: 14px; padding: 14px 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; border: 2px solid {{zoneInfo.rand}}">
 <span style="{{zoneInfo.marke}}">{{zoneInfo.nr}}</span>
 <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 2px; min-width: 0">
 <span style="font-size: 16px; font-weight: 800">{{zoneInfo.titel}}</span>
-<span style="font-size: 14px; color: #4A5568">{{zoneInfo.text}}</span>
+<span style="font-size: 14px; color: #5A4636">{{zoneInfo.text}}</span>
 </div>
-<button class="k-link" type="button" onClick="{{zoneListeToggle}}" style="font-family: inherit; font-size: 14px; font-weight: 600; min-height: 40px; padding: 0 12px; border: 0; background: transparent; color: #8A4410; cursor: pointer; text-decoration: underline">{{zoneListeKnopf}}</button>
+<button class="k-link" type="button" onClick="{{zoneListeToggle}}" style="font-family: inherit; font-size: 14px; font-weight: 600; min-height: 40px; padding: 0 12px; border: 0; background: transparent; color: #B23A26; cursor: pointer; text-decoration: underline">{{zoneListeKnopf}}</button>
 </div>
 </sc-if>
 <sc-if value="{{zeigeZonenListe}}" hint-placeholder-val="{{false}}">
@@ -555,9 +580,9 @@ details[open] summary span{transform:rotate(45deg)}
 </div>
 
 <!-- Schritt 3 -->
-<div class="m-box" style="background: #FAF6EF; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div class="m-box" style="background: #FBF6EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; align-items: center; gap: 14px">
-<span style="display: flex; width: 36px; height: 36px; border-radius: 9999px; background: #13294B; color: #FAF6EF; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0">3</span>
+<span style="display: flex; width: 36px; height: 36px; border-radius: 9999px; background: #6B3416; color: #FBF6EC; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0">3</span>
 <h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 600">Wer bestellt?</h3>
 </div>
 <div class="m-zwei" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
@@ -565,15 +590,15 @@ details[open] summary span{transform:rotate(45deg)}
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0"><span>Nachname<span aria-hidden="true" style="color: #B42318"> *</span></span><input type="text" autocomplete="family-name" required aria-invalid="{{ungueltig.nachname}}" value="{{feld.nachname}}" onInput="{{set.nachname}}" style="{{feldStil.nachname}}"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0"><span>Telefon<span aria-hidden="true" style="color: #B42318"> *</span></span><input type="tel" autocomplete="tel" required aria-invalid="{{ungueltig.tel}}" value="{{feld.tel}}" onInput="{{set.tel}}" style="{{feldStil.tel}}"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0"><span>E-Mail<span aria-hidden="true" style="color: #B42318"> *</span></span><input type="email" autocomplete="email" required aria-invalid="{{ungueltig.mail}}" value="{{feld.mail}}" onInput="{{set.mail}}" style="{{feldStil.mail}}"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0"><span>Firma<span style="font-weight: 400; color: #4A5568"> (optional)</span></span><input type="text" autocomplete="organization" value="{{feld.firma}}" onInput="{{set.firma}}" style="font-family: inherit; font-size: 17px; min-height: 48px; padding: 0 14px; border-radius: 8px; border: 1px solid #C9BFAE; background: #FFFFFF; color: #13294B; box-sizing: border-box; width: 100%"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0"><span>Firma<span style="font-weight: 400; color: #5A4636"> (optional)</span></span><input type="text" autocomplete="organization" value="{{feld.firma}}" onInput="{{set.firma}}" style="font-family: inherit; font-size: 17px; min-height: 48px; padding: 0 14px; border-radius: 8px; border: 1px solid #CDBBA4; background: #FFFFFF; color: #2A1A10; box-sizing: border-box; width: 100%"></label>
 </div>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0"><span>Noch etwas, das wir wissen sollten?<span style="font-weight: 400; color: #4A5568"> (optional)</span></span><textarea rows="3" value="{{feld.hinweis}}" onInput="{{set.hinweis}}" style="font-family: inherit; font-size: 17px; padding: 12px 14px; border-radius: 8px; border: 1px solid #C9BFAE; background: #FFFFFF; color: #13294B; resize: vertical; box-sizing: border-box; width: 100%"></textarea></label>
-<p style="margin: 0; font-size: 13px; color: #4A5568"><span style="color: #B42318">*</span> Pflichtfeld</p>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0"><span>Noch etwas, das wir wissen sollten?<span style="font-weight: 400; color: #5A4636"> (optional)</span></span><textarea rows="3" value="{{feld.hinweis}}" onInput="{{set.hinweis}}" style="font-family: inherit; font-size: 17px; padding: 12px 14px; border-radius: 8px; border: 1px solid #CDBBA4; background: #FFFFFF; color: #2A1A10; resize: vertical; box-sizing: border-box; width: 100%"></textarea></label>
+<p style="margin: 0; font-size: 13px; color: #5A4636"><span style="color: #B42318">*</span> Pflichtfeld</p>
 </div>
 </div>
 
 <!-- Korb -->
-<aside class="m-box m-korb" aria-label="Deine Bestellung" style="flex: 1 1 min(360px, 100%); min-width: 0; position: sticky; top: 96px; background: #13294B; color: #FAF6EF; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<aside class="m-box m-korb" aria-label="Deine Bestellung" style="flex: 1 1 min(360px, 100%); min-width: 0; position: sticky; top: 96px; background: #6B3416; color: #FBF6EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
 <sc-if value="{{nichtGesendet}}" hint-placeholder-val="{{true}}">
 <div style="display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
@@ -582,7 +607,7 @@ details[open] summary span{transform:rotate(45deg)}
 </div>
 
 <sc-if value="{{korbLeer}}" hint-placeholder-val="{{true}}">
-<div style="border: 1px dashed #2E4570; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 6px">
+<div style="border: 1px dashed #5C4130; border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 6px">
 <p style="margin: 0; font-size: 17px; font-weight: 600">Noch nichts drin.</p>
 <p style="margin: 0; font-size: 15px; opacity: 0.85">Tipp in der Brötchenkarte oder beim Mittagstisch aufs Plus – oder nimm etwas aus „Schnell dazu“.</p>
 </div>
@@ -590,15 +615,15 @@ details[open] summary span{transform:rotate(45deg)}
 
 <div style="display: flex; flex-direction: column; gap: 4px">
 <sc-for list="{{korb}}" as="k" hint-placeholder-count="0">
-<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid #2E4570">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid #5C4130">
 <div style="display: flex; flex-direction: column; min-width: 0">
 <span style="font-size: 16px; font-weight: 600; line-height: 1.3">{{k.name}}</span>
 <span style="font-size: 13px; opacity: 0.8">{{k.zeile}}</span>
 </div>
-<div style="display: flex; align-items: center; gap: 2px; border: 1px solid #2E4570; border-radius: 9999px; padding: 2px">
-<button class="k-minus" type="button" onClick="{{k.minus}}" aria-label="{{k.minusLabel}}" style="font-family: inherit; width: 36px; height: 36px; border-radius: 9999px; border: 0; background: transparent; color: #FAF6EF; font-size: 20px; cursor: pointer">−</button>
+<div style="display: flex; align-items: center; gap: 2px; border: 1px solid #5C4130; border-radius: 9999px; padding: 2px">
+<button class="k-minus" type="button" onClick="{{k.minus}}" aria-label="{{k.minusLabel}}" style="font-family: inherit; width: 36px; height: 36px; border-radius: 9999px; border: 0; background: transparent; color: #FBF6EC; font-size: 20px; cursor: pointer">−</button>
 <output style="min-width: 22px; text-align: center; font-weight: 800">{{k.menge}}</output>
-<button class="k-plus" type="button" onClick="{{k.plus}}" aria-label="{{k.plusLabel}}" style="font-family: inherit; width: 36px; height: 36px; border-radius: 9999px; border: 0; background: #E8892B; color: #13294B; font-size: 20px; font-weight: 800; cursor: pointer">+</button>
+<button class="k-plus" type="button" onClick="{{k.plus}}" aria-label="{{k.plusLabel}}" style="font-family: inherit; width: 36px; height: 36px; border-radius: 9999px; border: 0; background: #C8402A; color: #FFFFFF; font-size: 20px; font-weight: 800; cursor: pointer">+</button>
 </div>
 </div>
 </sc-for>
@@ -608,23 +633,23 @@ details[open] summary span{transform:rotate(45deg)}
 <div style="display: flex; justify-content: space-between; gap: 12px"><span style="opacity: 0.85">Warenwert</span><span>{{summe.waren}}</span></div>
 <sc-if value="{{summe.zeigeSorte}}" hint-placeholder-val="{{false}}"><div style="display: flex; justify-content: space-between; gap: 12px"><span style="opacity: 0.85">{{summe.sorteText}}</span><span>{{summe.sorte}}</span></div></sc-if>
 <sc-if value="{{liefern}}" hint-placeholder-val="{{false}}"><div style="display: flex; justify-content: space-between; gap: 12px"><span style="opacity: 0.85">{{summe.lieferText}}</span><span>{{summe.liefer}}</span></div></sc-if>
-<div style="display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #2E4570; padding-top: 10px; margin-top: 4px; font-size: 22px; font-weight: 800"><span>Gesamt</span><span>{{summe.gesamt}}</span></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid #5C4130; padding-top: 10px; margin-top: 4px; font-size: 22px; font-weight: 800"><span>Gesamt</span><span>{{summe.gesamt}}</span></div>
 </div>
 
 <sc-if value="{{mbw.zeigen}}" hint-placeholder-val="{{false}}">
 <div style="display: flex; flex-direction: column; gap: 8px">
-<div style="height: 8px; border-radius: 9999px; background: #2E4570; overflow: hidden"><div style="{{mbw.balken}}"></div></div>
+<div style="height: 8px; border-radius: 9999px; background: #5C4130; overflow: hidden"><div style="{{mbw.balken}}"></div></div>
 <p style="margin: 0; font-size: 14px">{{mbw.text}}</p>
 </div>
 </sc-if>
 
 <sc-if value="{{infoVortag}}" hint-placeholder-val="{{false}}">
-<p style="margin: 0; font-size: 14px; background: #1C3560; border-radius: 8px; padding: 10px 14px">{{infoVortag}}</p>
+<p style="margin: 0; font-size: 14px; background: #3D2819; border-radius: 8px; padding: 10px 14px">{{infoVortag}}</p>
 </sc-if>
 
 <button class="k-btn" type="button" onClick="{{absenden}}" style="{{absendenStil}}">{{absendenText}}</button>
 <sc-if value="{{fehltText}}" hint-placeholder-val="{{false}}">
-<p style="margin: 0; font-size: 14px; color: #F5C996">{{fehltText}}</p>
+<p style="margin: 0; font-size: 14px; color: #F2C48D">{{fehltText}}</p>
 </sc-if>
 <p style="margin: 0; font-size: 13px; opacity: 0.75">Die Bestellung gilt, sobald wir sie bestätigt haben. Bezahlt wird bei Abholung oder Lieferung.</p>
 </div>
@@ -632,26 +657,26 @@ details[open] summary span{transform:rotate(45deg)}
 
 <sc-if value="{{versandOk}}" hint-placeholder-val="{{false}}">
 <div role="status" style="display: flex; flex-direction: column; gap: 16px">
-<span style="display: flex; width: 48px; height: 48px; border-radius: 9999px; background: #E8892B; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#13294B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-<h3 style="margin: 0; font-size: 32px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">danke<span style="color: #E8892B">.</span></h3>
+<span style="display: flex; width: 48px; height: 48px; border-radius: 9999px; background: #C8402A; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<h3 style="margin: 0; font-size: 32px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">danke<span style="color: #E8B872">.</span></h3>
 <p style="margin: 0; font-size: 15px; opacity: 0.9">Deine Bestellung ist bei uns angekommen. Wir melden uns mit der Bestätigung. Eilig? Ruf uns an: 0461 96582.</p>
-<pre style="margin: 0; white-space: pre-wrap; font-family: inherit; font-size: 14px; line-height: 1.5; background: #1C3560; border-radius: 8px; padding: 14px 16px; max-height: 280px; overflow: auto">{{bestellText}}</pre>
-<button class="k-link" type="button" onClick="{{zurueck}}" style="font-family: inherit; font-size: 15px; font-weight: 600; background: transparent; border: 0; color: #FAF6EF; text-decoration: underline; cursor: pointer; align-self: flex-start; min-height: 44px; padding: 0">Zurück zur Bestellung</button>
+<pre style="margin: 0; white-space: pre-wrap; font-family: inherit; font-size: 14px; line-height: 1.5; background: #3D2819; border-radius: 8px; padding: 14px 16px; max-height: 280px; overflow: auto">{{bestellText}}</pre>
+<button class="k-link" type="button" onClick="{{zurueck}}" style="font-family: inherit; font-size: 15px; font-weight: 600; background: transparent; border: 0; color: #FBF6EC; text-decoration: underline; cursor: pointer; align-self: flex-start; min-height: 44px; padding: 0">Zurück zur Bestellung</button>
 </div>
 </sc-if>
 
 <sc-if value="{{versandOffen}}" hint-placeholder-val="{{false}}">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<span style="display: flex; width: 48px; height: 48px; border-radius: 9999px; background: #E8892B; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#13294B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
-<h3 style="margin: 0; font-size: 32px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">fast fertig<span style="color: #E8892B">.</span></h3>
+<span style="display: flex; width: 48px; height: 48px; border-radius: 9999px; background: #C8402A; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+<h3 style="margin: 0; font-size: 32px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">fast fertig<span style="color: #E8B872">.</span></h3>
 <p style="margin: 0; font-size: 15px; opacity: 0.9">Schick uns deine Bestellung mit einem Tipp per E-Mail. Wir melden uns mit der Bestätigung.</p>
-<pre style="margin: 0; white-space: pre-wrap; font-family: inherit; font-size: 14px; line-height: 1.5; background: #1C3560; border-radius: 8px; padding: 14px 16px; max-height: 280px; overflow: auto">{{bestellText}}</pre>
-<a class="k-btn" href="{{mailHref}}" style="text-decoration: none; text-align: center; background: #E8892B; color: #13294B; font-size: 17px; font-weight: 600; padding: 15px 24px; border-radius: 8px">Per E-Mail senden</a>
+<pre style="margin: 0; white-space: pre-wrap; font-family: inherit; font-size: 14px; line-height: 1.5; background: #3D2819; border-radius: 8px; padding: 14px 16px; max-height: 280px; overflow: auto">{{bestellText}}</pre>
+<a class="k-btn" href="{{mailHref}}" style="text-decoration: none; text-align: center; background: #C8402A; color: #FFFFFF; font-size: 17px; font-weight: 600; padding: 15px 24px; border-radius: 8px">Per E-Mail senden</a>
 <div style="display: flex; gap: 10px; flex-wrap: wrap">
-<button class="k-btn" type="button" onClick="{{kopieren}}" style="flex: 1 1 auto; font-family: inherit; font-size: 16px; font-weight: 600; min-height: 48px; padding: 0 18px; border-radius: 8px; border: 2px solid #FAF6EF; background: transparent; color: #FAF6EF; cursor: pointer">{{kopierText}}</button>
-<a class="k-out" href="tel:+4946196582" style="flex: 1 1 auto; text-align: center; text-decoration: none; color: #FAF6EF; font-size: 16px; font-weight: 600; min-height: 48px; line-height: 44px; padding: 0 18px; border-radius: 8px; border: 2px solid #2E4570; box-sizing: border-box">Lieber anrufen</a>
+<button class="k-btn" type="button" onClick="{{kopieren}}" style="flex: 1 1 auto; font-family: inherit; font-size: 16px; font-weight: 600; min-height: 48px; padding: 0 18px; border-radius: 8px; border: 2px solid #FBF6EC; background: transparent; color: #FBF6EC; cursor: pointer">{{kopierText}}</button>
+<a class="k-out" href="tel:+4946196582" style="flex: 1 1 auto; text-align: center; text-decoration: none; color: #FBF6EC; font-size: 16px; font-weight: 600; min-height: 48px; line-height: 44px; padding: 0 18px; border-radius: 8px; border: 2px solid #5C4130; box-sizing: border-box">Lieber anrufen</a>
 </div>
-<button class="k-link" type="button" onClick="{{zurueck}}" style="font-family: inherit; font-size: 15px; font-weight: 600; background: transparent; border: 0; color: #FAF6EF; text-decoration: underline; cursor: pointer; align-self: flex-start; min-height: 44px; padding: 0">Bestellung ändern</button>
+<button class="k-link" type="button" onClick="{{zurueck}}" style="font-family: inherit; font-size: 15px; font-weight: 600; background: transparent; border: 0; color: #FBF6EC; text-decoration: underline; cursor: pointer; align-self: flex-start; min-height: 44px; padding: 0">Bestellung ändern</button>
 </div>
 </sc-if>
 </aside>
@@ -663,39 +688,39 @@ details[open] summary span{transform:rotate(45deg)}
 <section id="lieferung" class="m-sec" style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 32px">
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px 48px; align-items: end">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A4410">Lieferung · gültig ab 01.12.2026</p>
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">Lieferung · gültig ab 01.12.2026</p>
 <h2 style="margin: 0; font-size: clamp(32px, 8vw, 56px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Wir bringen's vorbei<span style="display: block; font-size: 0.45em; letter-spacing: -0.01em; margin-top: 8px">Lieferung in Flensburg &amp; Umland</span></h2>
 </div>
-<p style="margin: 0; font-size: 18px; color: #4A5568">In die Flensburger Stadtteile und ins Umland, Mo–Fr von 5 bis 12:30 Uhr. Die Gebühr richtet sich nach deiner Zone.</p>
+<p style="margin: 0; font-size: 18px; color: #5A4636">In die Flensburger Stadtteile und ins Umland, Mo–Fr von 5 bis 12:30 Uhr. Die Gebühr richtet sich nach deiner Zone.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px 48px; align-items: stretch">
 <figure style="margin: 0; display: flex; flex-direction: column; justify-content: space-between; border-radius: 14px; overflow: hidden; background: #FFFFFF">
-<svg viewBox="0 0 1000 800" role="img" aria-label="Karte der fünf Lieferzonen rund um Rude 36 in Flensburg und Umgebung" style="display: block; width: 100%; height: auto; font-family: Outfit, system-ui, sans-serif">
-<g stroke="#FAF6EF" stroke-width="4" stroke-linejoin="round">
-<polygon fill="#13294B" points="0,0 600,0 570,90 400,90 360,110 120,120 90,170 0,200"></polygon>
-<polygon fill="#E8892B" points="0,200 90,170 120,120 360,110 355,170 340,210 355,290 250,330 175,375 90,420 60,440 0,430"></polygon>
-<polygon fill="#E8892B" points="360,110 400,90 570,90 540,180 510,250 490,300 470,300 440,300 410,305 355,290 340,210 355,170"></polygon>
-<polygon fill="#F3BC82" points="175,375 250,330 355,290 410,305 420,340 445,370 455,440 380,450 300,470 200,480 180,430"></polygon>
-<polygon fill="#F3BC82" points="410,305 440,300 470,300 480,340 470,365 445,370 420,340"></polygon>
-<polygon fill="#F3BC82" points="445,370 470,365 480,340 500,350 515,380 510,440 490,470 455,470 455,440"></polygon>
-<polygon fill="#E8892B" points="525,280 560,250 600,255 630,240 670,260 665,330 620,355 560,360 520,360 500,350 510,320"></polygon>
-<polygon fill="#4E6283" points="545,240 560,180 600,60 640,0 800,0 780,90 850,110 870,200 820,240 730,270 670,260 630,240 600,255 560,250"></polygon>
-<polygon fill="#13294B" points="800,0 1000,0 1000,120 930,140 870,200 850,110 780,90"></polygon>
-<polygon fill="#E8892B" points="670,260 730,270 820,240 870,200 880,300 860,380 780,390 700,400 650,395 640,370 665,330"></polygon>
-<polygon fill="#4E6283" points="870,200 930,140 1000,120 1000,380 860,380 880,300"></polygon>
-<polygon fill="#F3BC82" points="515,380 520,360 560,360 620,355 665,330 640,370 650,395 630,430 560,440 510,440"></polygon>
-<polygon fill="#FBE3C8" points="510,440 560,440 630,430 650,395 640,470 625,560 560,560 500,520 490,470"></polygon>
-<polygon fill="#F3BC82" points="650,395 700,400 780,390 860,380 850,470 840,560 760,580 690,600 625,560 640,470"></polygon>
-<polygon fill="#4E6283" points="860,380 1000,380 1000,800 640,800 650,720 690,600 760,580 840,560 850,470"></polygon>
-<polygon fill="#F3BC82" points="60,440 90,420 175,375 180,430 200,480 300,470 380,450 455,440 455,470 490,470 500,520 440,540 380,520 300,560 220,540 120,520 80,500"></polygon>
-<polygon fill="#FBE3C8" points="80,500 120,520 220,540 300,560 380,520 440,540 400,600 420,720 110,720 100,600"></polygon>
-<polygon fill="#FBE3C8" points="440,540 500,520 560,560 625,560 690,600 650,720 420,720 400,600"></polygon>
-<polygon fill="#FBE3C8" points="110,720 650,720 640,800 140,800"></polygon>
-<polygon fill="#4E6283" points="0,430 60,440 80,500 100,600 110,720 140,800 0,800"></polygon>
+<svg viewBox="0 0 1000 800" role="img" aria-label="Karte der fünf Lieferzonen rund um Rude 36 in Flensburg und Umgebung" style="display: block; width: 100%; height: auto; font-family: 'Figtree', system-ui, sans-serif">
+<g stroke="#FBF6EC" stroke-width="4" stroke-linejoin="round">
+<polygon fill="#2A1A10" points="0,0 600,0 570,90 400,90 360,110 120,120 90,170 0,200"></polygon>
+<polygon fill="#D07A45" points="0,200 90,170 120,120 360,110 355,170 340,210 355,290 250,330 175,375 90,420 60,440 0,430"></polygon>
+<polygon fill="#D07A45" points="360,110 400,90 570,90 540,180 510,250 490,300 470,300 440,300 410,305 355,290 340,210 355,170"></polygon>
+<polygon fill="#E8B872" points="175,375 250,330 355,290 410,305 420,340 445,370 455,440 380,450 300,470 200,480 180,430"></polygon>
+<polygon fill="#E8B872" points="410,305 440,300 470,300 480,340 470,365 445,370 420,340"></polygon>
+<polygon fill="#E8B872" points="445,370 470,365 480,340 500,350 515,380 510,440 490,470 455,470 455,440"></polygon>
+<polygon fill="#D07A45" points="525,280 560,250 600,255 630,240 670,260 665,330 620,355 560,360 520,360 500,350 510,320"></polygon>
+<polygon fill="#8C5A3B" points="545,240 560,180 600,60 640,0 800,0 780,90 850,110 870,200 820,240 730,270 670,260 630,240 600,255 560,250"></polygon>
+<polygon fill="#2A1A10" points="800,0 1000,0 1000,120 930,140 870,200 850,110 780,90"></polygon>
+<polygon fill="#D07A45" points="670,260 730,270 820,240 870,200 880,300 860,380 780,390 700,400 650,395 640,370 665,330"></polygon>
+<polygon fill="#8C5A3B" points="870,200 930,140 1000,120 1000,380 860,380 880,300"></polygon>
+<polygon fill="#E8B872" points="515,380 520,360 560,360 620,355 665,330 640,370 650,395 630,430 560,440 510,440"></polygon>
+<polygon fill="#F7E7CB" points="510,440 560,440 630,430 650,395 640,470 625,560 560,560 500,520 490,470"></polygon>
+<polygon fill="#E8B872" points="650,395 700,400 780,390 860,380 850,470 840,560 760,580 690,600 625,560 640,470"></polygon>
+<polygon fill="#8C5A3B" points="860,380 1000,380 1000,800 640,800 650,720 690,600 760,580 840,560 850,470"></polygon>
+<polygon fill="#E8B872" points="60,440 90,420 175,375 180,430 200,480 300,470 380,450 455,440 455,470 490,470 500,520 440,540 380,520 300,560 220,540 120,520 80,500"></polygon>
+<polygon fill="#F7E7CB" points="80,500 120,520 220,540 300,560 380,520 440,540 400,600 420,720 110,720 100,600"></polygon>
+<polygon fill="#F7E7CB" points="440,540 500,520 560,560 625,560 690,600 650,720 420,720 400,600"></polygon>
+<polygon fill="#F7E7CB" points="110,720 650,720 640,800 140,800"></polygon>
+<polygon fill="#8C5A3B" points="0,430 60,440 80,500 100,600 110,720 140,800 0,800"></polygon>
 </g>
-<path d="M470,345 L490,330 L505,290 L520,240 L545,195 L565,130 L585,60 L600,0 L680,0 L640,60 L610,110 L585,175 L560,215 L540,250 L520,290 L505,335 L490,352 Z" fill="#D5DDE8" stroke="#FAF6EF" stroke-width="3" stroke-linejoin="round"></path>
-<text x="0" y="0" transform="translate(612 70) rotate(-68)" font-size="13" font-weight="500" fill="#4A5568" text-anchor="middle">Flensburger Förde</text>
-<g text-anchor="middle" fill="#13294B">
+<path d="M470,345 L490,330 L505,290 L520,240 L545,195 L565,130 L585,60 L600,0 L680,0 L640,60 L610,110 L585,175 L560,215 L540,250 L520,290 L505,335 L490,352 Z" fill="#EADBC2" stroke="#FBF6EC" stroke-width="3" stroke-linejoin="round"></path>
+<text x="0" y="0" transform="translate(612 70) rotate(-68)" font-size="13" font-weight="500" fill="#5A4636" text-anchor="middle">Flensburger Förde</text>
+<g text-anchor="middle" fill="#2A1A10">
 <text x="200" y="245" font-size="19" font-weight="700">Harrislee</text>
 <text x="200" y="266" font-size="16" font-weight="500">10 €</text>
 <text x="420" y="195" font-size="19" font-weight="700">Nordstadt</text>
@@ -725,7 +750,7 @@ details[open] summary span{transform:rotate(45deg)}
 <text x="380" y="758" font-size="18" font-weight="700">Jarplund-Weding</text>
 <text x="380" y="778" font-size="15" font-weight="500">5 €</text>
 </g>
-<g text-anchor="middle" fill="#FAF6EF">
+<g text-anchor="middle" fill="#FBF6EC">
 <text x="270" y="50" font-size="17" font-weight="700">Kupfermühle / Wassersleben</text>
 <text x="270" y="70" font-size="15" font-weight="500">15 €</text>
 <text x="715" y="140" font-size="20" font-weight="700">Mürwik</text>
@@ -740,27 +765,19 @@ details[open] summary span{transform:rotate(45deg)}
 <text x="52" y="629" font-size="14" font-weight="500">12 €</text>
 </g>
 <g>
-<rect x="436" y="565" width="210" height="40" rx="20" fill="#13294B"></rect>
-<text x="541" y="591" font-size="16" font-weight="600" fill="#FAF6EF" text-anchor="middle">Hier sind wir · Rude 36</text>
-<circle cx="415" cy="585" r="30" fill="#13294B" stroke="#FAF6EF" stroke-width="4"></circle>
-<g transform="translate(394 564) scale(0.42)">
-<mask id="pinr" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
-<rect width="100" height="100" fill="#fff"></rect>
-<g stroke="#000" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M48 25 L55 40"></path><path d="M58 22 L66 40"></path><path d="M68 25 L74 37"></path></g>
-</mask>
-<rect x="14" y="12" width="20" height="76" rx="5" fill="#FAF6EF"></rect>
-<path d="M38 12 H60 A22 21 0 0 1 60 54 H38 Z" fill="#E8892B" mask="url(#pinr)"></path>
-<path d="M48 58 H68 L86 88 H66 Z" fill="#FAF6EF"></path>
-</g>
+<rect x="436" y="565" width="210" height="40" rx="20" fill="#2A1A10"></rect>
+<text x="541" y="591" font-size="16" font-weight="600" fill="#FBF6EC" text-anchor="middle">Hier sind wir · Rude 36</text>
+<circle cx="415" cy="585" r="30" fill="#2A1A10" stroke="#FBF6EC" stroke-width="4"></circle>
+<g transform="translate(397 572.9) scale(0.4737) translate(-115.7 0)"><path fill="#FBF6EC" d="M190.52,35.57h-2.58c.25-.7.28-1.4.08-2.11s-.57-1.31-1.140-1.780c.34-.37.63-.79.83-1.24.21-.46.34-.94.4-1.45.06-.5.03-1-.07-1.49s-.28-.96-.54-1.4h3.02c.33,0,.6-.12.84-.35.23-.23.35-.51.35-.84,0-.26-.06-6.4-4.85-12.58-2.790-3.600-6.630-6.460-11.400-8.510C169.580,1.300,162.260.020,153.700.020s-15.88,1.28-21.76,3.8c-4.77,2.05-8.6,4.91-11.4,8.51-4.8,6.18-4.85,12.32-4.85,12.58,0,.33.11.61.34.84.23.23.52.35.84.35h3.01c-.25.44-.43.9-.54,1.4s-.13.99-.07,1.49c.06.51.19.98.4,1.45.21.46.49.88.83,1.24-.57.47-.94,1.070-1.140,1.780-.19.71-.17,1.42.08,2.11h-2.58c-.33,0-.61.11-.84.35s-.34.51-.34.84c0,.93.09,1.85.28,2.77s.45,1.8.81,2.67c.36.86.8,1.68,1.32,2.46s1.11,1.49,1.77,2.15c.66.66,1.38,1.25,2.16,1.77.78.52,1.6.96,2.46,1.31.86.36,1.76.63,2.67.81s1.84.28,2.78.28h47.5c.93,0,1.86-.09,2.78-.28s1.81-.45,2.67-.81c.86-.35,1.69-.8,2.46-1.31.78-.52,1.49-1.11,2.16-1.77.66-.66,1.26-1.38,1.78-2.15.52-.78.96-1.6,1.32-2.46.35-.86.63-1.75.81-2.67.18-.92.27-1.84.28-2.77,0-.33-.12-.61-.35-.84s-.51-.35-.84-.35ZM122.52,13.67c2.56-3.26,6.08-5.85,10.47-7.72,3.14-1.34,6.74-2.3,10.75-2.89l-9.41,4.84c-.08-.17-.2-.32-.35-.44-.16-.11-.33-.19-.52-.22-.19-.03-.38-.02-.56.04-.18.06-.34.16-.48.29l-2.86,2.85c-.21.2-.32.45-.34.74s.05.55.22.79c.17.23.4.39.69.45s.56.03.82-.1l19.13-9.84c1.18-.05,2.39-.08,3.63-.08,2.21,0,4.34.09,6.37.27l-7.91,4.07,1.13-1.14c.23-.23.35-.51.35-.83s-.11-.61-.35-.84c-.23-.23-.51-.35-.84-.35s-.61.11-.84.35l-6.52,6.51c-.21.2-.32.45-.34.74s.05.56.22.79.4.39.69.45.56.04.82-.1l17.79-9.16c2.14.33,4.24.8,6.32,1.42l-4.31,2.22c.14-.26.18-.54.11-.82s-.21-.52-.45-.69c-.24-.18-.51-.26-.8-.23-.3.02-.55.14-.76.34l-5.04,5.03c-.2.2-.32.45-.34.74-.02.29.05.56.23.79.17.23.4.39.68.45.29.07.56.04.82-.1l12.94-6.66c.24.1.49.2.73.3,4.39,1.87,7.91,4.46,10.47,7.72,2.35,2.96,3.8,6.31,4.34,10.05h-71.04c.54-3.74,1.98-7.09,4.33-10.05ZM182.69,26.09c-1.56.7-3.2,1.04-4.91,1.04s-3.34-.34-4.91-1.04h9.82ZM154.02,26.09c-1.85,1.32-4.27,3.04-6.29,4.47-2.02-1.43-4.44-3.15-6.3-4.47h12.59ZM177.45,48.61h-47.5c-.73,0-1.45-.07-2.17-.2s-1.42-.33-2.09-.59c-.68-.26-1.33-.58-1.95-.96-.63-.39-1.2-.82-1.74-1.31s-1.03-1.02-1.47-1.6-.83-1.19-1.16-1.84c-.33-.65-.59-1.32-.8-2.02-.2-.7-.34-1.41-.42-2.14h57.51c.33,0,.61-.11.84-.35.23-.23.35-.51.35-.83s-.11-.61-.35-.84c-.23-.23-.51-.35-.84-.35h-52.82c-.33,0-.61-.11-.84-.35s-.34-.51-.34-.84.11-.6.34-.83.52-.35.84-.35h18.5c.33,0,.61-.11.84-.35.23-.23.35-.51.35-.84s-.11-.6-.35-.84-.51-.34-.84-.34h-17.31c-.52,0-.98-.15-1.41-.46-.42-.3-.7-.7-.86-1.19-.16-.49-.15-.98.01-1.47.17-.49.46-.88.89-1.18,2.18,1.86,5.76,2.98,9.68,2.98,1.39,0,2.75-.14,4.1-.43.32-.07.57-.24.75-.52.18-.28.23-.57.16-.9-.07-.32-.24-.57-.52-.74s-.57-.23-.9-.16c-1.19.26-2.39.38-3.6.38-2.14,0-4.17-.38-5.81-1.04h10.84l.13.09c.28.2.67.48,1.14.82.93.67,2.18,1.56,3.43,2.44,2.49,1.77,4.98,3.54,4.98,3.54.2.15.43.22.69.22s.48-.07.69-.22c0,0,2.49-1.77,4.98-3.54,1.25-.89,2.49-1.78,3.43-2.44.47-.34.86-.62,1.13-.82l.13-.09h8.53c-1.45.71-2.98,1.06-4.59,1.04-.74,0-1.47-.07-2.2-.22-.32-.06-.61,0-.89.18-.27.18-.44.43-.51.75-.07.32-.01.61.17.89s.43.44.74.51c.89.18,1.78.27,2.68.27,3.05,0,5.84-1,7.68-2.68,1.93,1.68,4.88,2.68,8.09,2.68,2.96,0,5.7-.85,7.62-2.3.23.36.35.76.36,1.19.01.43-.09.83-.3,1.21-.21.38-.5.67-.87.89s-.78.33-1.2.33h-28.96c-.33,0-.6.11-.84.34-.23.23-.35.52-.35.84s.12.61.35.84.51.35.84.35h30.15c.33,0,.6.11.84.35s.35.51.35.83-.12.61-.35.84-.51.35-.84.35h-4.18c-.33,0-.61.11-.84.35-.23.23-.35.51-.35.84s.11.6.35.83c.23.23.51.35.84.35h8.87c-.07.72-.21,1.44-.42,2.14s-.47,1.37-.8,2.02-.71,1.27-1.16,1.84-.94,1.11-1.48,1.6c-.54.49-1.12.92-1.74,1.31-.63.38-1.28.7-1.95.96-.68.26-1.38.46-2.1.59-.71.14-1.44.2-2.17.2Z"></path></g>
 </g>
 </svg>
-<div style="display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; padding: 14px 18px; border-top: 2px solid #E4DCCD">
-<span style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A4410"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A4410" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"></path><path d="M5 13l7 7 7-7"></path></svg>Weiter im Süden</span>
-<span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 5px; background: #4E6283; flex-shrink: 0"></span><span style="font-size: 15px"><strong style="font-weight: 600">Wanderup</strong> <span style="color: #4A5568">· Zone 4 ·</span> <strong style="font-weight: 600">12 €</strong></span></span>
-<span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 5px; background: #13294B; flex-shrink: 0"></span><span style="font-size: 15px"><strong style="font-weight: 600">Großenwiehe</strong> <span style="color: #4A5568">· Zone 5 ·</span> <strong style="font-weight: 600">15 €</strong></span></span>
-<span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 5px; background: #13294B; flex-shrink: 0"></span><span style="font-size: 15px"><strong style="font-weight: 600">Tarp</strong> <span style="color: #4A5568">· Zone 5 ·</span> <strong style="font-weight: 600">15 €</strong></span></span>
+<div style="display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; padding: 14px 18px; border-top: 2px solid #EADBC2">
+<span style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#B23A26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16"></path><path d="M5 13l7 7 7-7"></path></svg>Weiter im Süden</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 5px; background: #8C5A3B; flex-shrink: 0"></span><span style="font-size: 15px"><strong style="font-weight: 600">Wanderup</strong> <span style="color: #5A4636">· Zone 4 ·</span> <strong style="font-weight: 600">12 €</strong></span></span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 5px; background: #2A1A10; flex-shrink: 0"></span><span style="font-size: 15px"><strong style="font-weight: 600">Großenwiehe</strong> <span style="color: #5A4636">· Zone 5 ·</span> <strong style="font-weight: 600">15 €</strong></span></span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 5px; background: #2A1A10; flex-shrink: 0"></span><span style="font-size: 15px"><strong style="font-weight: 600">Tarp</strong> <span style="color: #5A4636">· Zone 5 ·</span> <strong style="font-weight: 600">15 €</strong></span></span>
 </div>
-<figcaption style="padding: 12px 18px; font-size: 13px; color: #FAF6EF; background: #13294B">Dein Ort fehlt? Frag einfach kurz nach. Die Karte ist schematisch, es zählt die Lieferadresse.</figcaption>
+<figcaption style="padding: 12px 18px; font-size: 13px; color: #FBF6EC; background: #2A1A10">Dein Ort fehlt? Frag einfach kurz nach. Die Karte ist schematisch, es zählt die Lieferadresse.</figcaption>
 </figure>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <sc-for list="{{zonen}}" as="z" hint-placeholder-count="5">
@@ -772,83 +789,83 @@ details[open] summary span{transform:rotate(45deg)}
 <p style="margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap">{{z.gebuehr}}</p>
 </div>
 </sc-for>
-<p style="margin: 6px 0 0; font-size: 14px; color: #4A5568">Lieferung außerhalb der Öffnungszeiten: 10,00 € Aufschlag. Weitere Orte auf Anfrage.</p>
+<p style="margin: 6px 0 0; font-size: 14px; color: #5A4636">Lieferung außerhalb der Öffnungszeiten: 10,00 € Aufschlag. Weitere Orte auf Anfrage.</p>
 </div>
 </div>
 </section>
 
 <!-- FAQ -->
-<section id="fragen" itemscope itemtype="https://schema.org/FAQPage" style="background: #FFFFFF; border-top: 1px solid #E4DCCD">
+<section id="fragen" itemscope itemtype="https://schema.org/FAQPage" style="background: #FFFFFF; border-top: 1px solid #EADBC2">
 <div class="m-sec" style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 48px; flex-wrap: wrap">
 <div style="display: flex; flex-direction: column; gap: 12px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A4410">Gut zu wissen</p>
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">Gut zu wissen</p>
 <h2 style="margin: 0; font-size: clamp(32px, 8vw, 56px); line-height: 1; font-weight: 800; letter-spacing: -0.035em">Häufige Fragen</h2>
 </div>
-<p style="margin: 0; font-size: 18px; color: #4A5568">Deine Frage ist nicht dabei? Ruf kurz an unter <a href="tel:+4946196582" style="font-weight: 600">0461 96582</a>.</p>
+<p style="margin: 0; font-size: 18px; color: #5A4636">Deine Frage ist nicht dabei? Ruf kurz an unter <a href="tel:+4946196582" style="font-weight: 600">0461 96582</a>.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap: 10px 16px; align-items: start">
-<details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="background: #FAF6EF; border-radius: 14px; padding: 0 22px">
-<summary style="cursor: pointer; list-style: none; padding: 18px 0; font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px"><h3 itemprop="name" style="margin: 0; font: inherit">Wann hat der Brötchenservice Rude geöffnet?</h3><span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #E8892B">+</span></summary>
-<div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text" style="margin: 0; padding: 0 0 20px; font-size: 16px; line-height: 1.55; color: #4A5568">Montag bis Freitag. Belegte Brötchen gibt es von 5 bis 11 Uhr, Mittagstisch von 11 bis 13 Uhr. Telefonisch sind wir von 4 bis 14 Uhr erreichbar. Samstag, Sonntag und an Feiertagen ist geschlossen.</p></div>
+<details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="background: #FBF6EC; border-radius: 14px; padding: 0 22px">
+<summary style="cursor: pointer; list-style: none; padding: 18px 0; font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px"><h3 itemprop="name" style="margin: 0; font: inherit">Wann hat der Brötchenservice Rude geöffnet?</h3><span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #C8402A">+</span></summary>
+<div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text" style="margin: 0; padding: 0 0 20px; font-size: 16px; line-height: 1.55; color: #5A4636">Montag bis Freitag. Belegte Brötchen gibt es von 5 bis 11 Uhr, Mittagstisch von 11 bis 13 Uhr. Telefonisch sind wir von 4 bis 14 Uhr erreichbar. Samstag, Sonntag und an Feiertagen ist geschlossen.</p></div>
 </details>
-<details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="background: #FAF6EF; border-radius: 14px; padding: 0 22px">
-<summary style="cursor: pointer; list-style: none; padding: 18px 0; font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px"><h3 itemprop="name" style="margin: 0; font: inherit">Wo finde ich euch?</h3><span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #E8892B">+</span></summary>
-<div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text" style="margin: 0; padding: 0 0 20px; font-size: 16px; line-height: 1.55; color: #4A5568">In der Flensburger Südstadt: Rude 36, 24941 Flensburg. Du kannst bei uns im Laden abholen oder dir liefern lassen.</p></div>
+<details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="background: #FBF6EC; border-radius: 14px; padding: 0 22px">
+<summary style="cursor: pointer; list-style: none; padding: 18px 0; font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px"><h3 itemprop="name" style="margin: 0; font: inherit">Wo finde ich euch?</h3><span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #C8402A">+</span></summary>
+<div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text" style="margin: 0; padding: 0 0 20px; font-size: 16px; line-height: 1.55; color: #5A4636">In der Flensburger Südstadt: Rude 36, 24941 Flensburg. Du kannst bei uns im Laden abholen oder dir liefern lassen.</p></div>
 </details>
-<details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="background: #FAF6EF; border-radius: 14px; padding: 0 22px">
-<summary style="cursor: pointer; list-style: none; padding: 18px 0; font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px"><h3 itemprop="name" style="margin: 0; font: inherit">Liefert ihr auch?</h3><span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #E8892B">+</span></summary>
-<div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text" style="margin: 0; padding: 0 0 20px; font-size: 16px; line-height: 1.55; color: #4A5568">Ja, Montag bis Freitag bis 12:30 Uhr in die Flensburger Stadtteile und ins Umland – von der Südstadt und Weiche bis Harrislee, Mürwik, Glücksburg und Tarp. Ab dem 1. Dezember 2026 kostet die Lieferung je nach Zone 5 bis 15 €.</p></div>
+<details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="background: #FBF6EC; border-radius: 14px; padding: 0 22px">
+<summary style="cursor: pointer; list-style: none; padding: 18px 0; font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px"><h3 itemprop="name" style="margin: 0; font: inherit">Liefert ihr auch?</h3><span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #C8402A">+</span></summary>
+<div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text" style="margin: 0; padding: 0 0 20px; font-size: 16px; line-height: 1.55; color: #5A4636">Ja, Montag bis Freitag bis 12:30 Uhr in die Flensburger Stadtteile und ins Umland – von der Südstadt und Weiche bis Harrislee, Mürwik, Glücksburg und Tarp. Ab dem 1. Dezember 2026 kostet die Lieferung je nach Zone 5 bis 15 €.</p></div>
 </details>
-<details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="background: #FAF6EF; border-radius: 14px; padding: 0 22px">
-<summary style="cursor: pointer; list-style: none; padding: 18px 0; font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px"><h3 itemprop="name" style="margin: 0; font: inherit">Was kostet ein belegtes Brötchen?</h3><span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #E8892B">+</span></summary>
-<div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text" style="margin: 0; padding: 0 0 20px; font-size: 16px; line-height: 1.55; color: #4A5568">Ein halbes belegtes Brötchen kostet ab 2,20 €, zum Beispiel mit Thüringer Mett, Käse oder Ei. Räucherlachs kostet 4,00 €, Nordseekrabben 5,00 €. Ganze Brötchen wie das Frikadellenbrötchen gibt es ab 3,90 €.</p></div>
+<details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="background: #FBF6EC; border-radius: 14px; padding: 0 22px">
+<summary style="cursor: pointer; list-style: none; padding: 18px 0; font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px"><h3 itemprop="name" style="margin: 0; font: inherit">Was kostet ein belegtes Brötchen?</h3><span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #C8402A">+</span></summary>
+<div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text" style="margin: 0; padding: 0 0 20px; font-size: 16px; line-height: 1.55; color: #5A4636">Ein halbes belegtes Brötchen kostet ab 2,20 €, zum Beispiel mit Thüringer Mett, Käse oder Ei. Räucherlachs kostet 4,00 €, Nordseekrabben 5,00 €. Ganze Brötchen wie das Frikadellenbrötchen gibt es ab 3,90 €.</p></div>
 </details>
-<details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="background: #FAF6EF; border-radius: 14px; padding: 0 22px">
-<summary style="cursor: pointer; list-style: none; padding: 18px 0; font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px"><h3 itemprop="name" style="margin: 0; font: inherit">Was kostet der Mittagstisch?</h3><span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #E8892B">+</span></summary>
-<div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text" style="margin: 0; padding: 0 0 20px; font-size: 16px; line-height: 1.55; color: #4A5568">Jedes Mittagsgericht kostet 9,00 €. Jeden Werktag gibt es ein anderes Gericht, die Monatskarte steht hier auf der Seite.</p></div>
+<details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="background: #FBF6EC; border-radius: 14px; padding: 0 22px">
+<summary style="cursor: pointer; list-style: none; padding: 18px 0; font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px"><h3 itemprop="name" style="margin: 0; font: inherit">Was kostet der Mittagstisch?</h3><span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #C8402A">+</span></summary>
+<div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text" style="margin: 0; padding: 0 0 20px; font-size: 16px; line-height: 1.55; color: #5A4636">Jedes Mittagsgericht kostet 9,00 €. Jeden Werktag gibt es ein anderes Gericht, die Monatskarte steht hier auf der Seite.</p></div>
 </details>
-<details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="background: #FAF6EF; border-radius: 14px; padding: 0 22px">
-<summary style="cursor: pointer; list-style: none; padding: 18px 0; font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px"><h3 itemprop="name" style="margin: 0; font: inherit">Wie kann ich vorbestellen?</h3><span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #E8892B">+</span></summary>
-<div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text" style="margin: 0; padding: 0 0 20px; font-size: 16px; line-height: 1.55; color: #4A5568">Über die Vorbestellung hier auf der Seite, per E-Mail an info@broetchen-service-rude.de oder telefonisch unter 0461 96582 ab 4 Uhr. Ab 20 Brötchen bitte spätestens am Vortag bestellen.</p></div>
+<details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="background: #FBF6EC; border-radius: 14px; padding: 0 22px">
+<summary style="cursor: pointer; list-style: none; padding: 18px 0; font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px"><h3 itemprop="name" style="margin: 0; font: inherit">Wie kann ich vorbestellen?</h3><span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #C8402A">+</span></summary>
+<div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text" style="margin: 0; padding: 0 0 20px; font-size: 16px; line-height: 1.55; color: #5A4636">Über die Vorbestellung hier auf der Seite, per E-Mail an info@broetchen-service-rude.de oder telefonisch unter 0461 96582 ab 4 Uhr. Ab 20 Brötchen bitte spätestens am Vortag bestellen.</p></div>
 </details>
-<details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="background: #FAF6EF; border-radius: 14px; padding: 0 22px">
-<summary style="cursor: pointer; list-style: none; padding: 18px 0; font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px"><h3 itemprop="name" style="margin: 0; font: inherit">Gibt es vegetarische Brötchen?</h3><span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #E8892B">+</span></summary>
-<div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text" style="margin: 0; padding: 0 0 20px; font-size: 16px; line-height: 1.55; color: #4A5568">Ja, zum Beispiel mit Käse, Briekäse, Ei, Rührei, Frischkäse, Kräuterquark, Farmersalat oder Eiersalat.</p></div>
+<details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="background: #FBF6EC; border-radius: 14px; padding: 0 22px">
+<summary style="cursor: pointer; list-style: none; padding: 18px 0; font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px"><h3 itemprop="name" style="margin: 0; font: inherit">Gibt es vegetarische Brötchen?</h3><span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #C8402A">+</span></summary>
+<div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text" style="margin: 0; padding: 0 0 20px; font-size: 16px; line-height: 1.55; color: #5A4636">Ja, zum Beispiel mit Käse, Briekäse, Ei, Rührei, Frischkäse, Kräuterquark, Farmersalat oder Eiersalat.</p></div>
 </details>
-<details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="background: #FAF6EF; border-radius: 14px; padding: 0 22px">
-<summary style="cursor: pointer; list-style: none; padding: 18px 0; font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px"><h3 itemprop="name" style="margin: 0; font: inherit">Bietet ihr Catering an?</h3><span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #E8892B">+</span></summary>
-<div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text" style="margin: 0; padding: 0 0 20px; font-size: 16px; line-height: 1.55; color: #4A5568">Ja. Für Büro, Besprechung und Feier liefern wir halbe Brötchen, Platten, Fingerfood, Smørrebrød und Büffets in Flensburg und Umgebung. Schreib uns Datum, Personenzahl und Anlass, dann bekommst du ein Angebot.</p></div>
+<details itemprop="mainEntity" itemscope itemtype="https://schema.org/Question" style="background: #FBF6EC; border-radius: 14px; padding: 0 22px">
+<summary style="cursor: pointer; list-style: none; padding: 18px 0; font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 44px"><h3 itemprop="name" style="margin: 0; font: inherit">Bietet ihr Catering an?</h3><span aria-hidden="true" style="font-size: 22px; font-weight: 800; color: #C8402A">+</span></summary>
+<div itemprop="acceptedAnswer" itemscope itemtype="https://schema.org/Answer"><p itemprop="text" style="margin: 0; padding: 0 0 20px; font-size: 16px; line-height: 1.55; color: #5A4636">Ja. Für Büro, Besprechung und Feier liefern wir halbe Brötchen, Platten, Fingerfood, Smørrebrød und Büffets in Flensburg und Umgebung. Schreib uns Datum, Personenzahl und Anlass, dann bekommst du ein Angebot.</p></div>
 </details>
 </div>
 </div>
 </section>
 
 <!-- Kontakt -->
-<section id="kontakt" style="background: #E8892B">
+<section id="kontakt" style="background: #E8B872">
 <div class="m-sec" style="max-width: 1280px; margin: 0 auto; padding: 96px 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 40px">
 <div style="display: flex; flex-direction: column; gap: 16px">
-<h2 style="margin: 0; display: flex; flex-direction: column; gap: 16px"><span style="display: block; font-size: 13px; line-height: 1.3; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #13294B">Kontakt &amp; Öffnungszeiten</span><span style="display: block; font-size: clamp(42px, 11vw, 112px); line-height: 0.9; font-weight: 800; letter-spacing: -0.045em">moin<span style="color: #FAF6EF">.</span></span></h2>
+<h2 style="margin: 0; display: flex; flex-direction: column; gap: 16px"><span style="display: block; font-size: 13px; line-height: 1.3; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #2A1A10">Kontakt &amp; Öffnungszeiten</span><span style="display: block; font-size: clamp(42px, 11vw, 112px); line-height: 0.9; font-weight: 800; letter-spacing: -0.045em">moin<span style="color: #C8402A">.</span></span></h2>
 <p style="margin: 0; font-size: 20px; max-width: 420px">Komm vorbei auf der Rude oder ruf uns an. Wir sind ab 4 Uhr am Telefon.</p>
 <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px">
-<a class="k-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rude+36+24941+Flensburg" style="text-decoration: none; background: #13294B; color: #FAF6EF; font-size: 17px; font-weight: 600; padding: 15px 24px; border-radius: 8px">Route planen</a>
-<a class="k-out" href="tel:+4946196582" style="text-decoration: none; border: 2px solid #13294B; font-size: 17px; font-weight: 600; padding: 13px 22px; border-radius: 8px">Anrufen</a>
+<a class="k-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Rude+36+24941+Flensburg" style="text-decoration: none; background: #6B3416; color: #FBF6EC; font-size: 17px; font-weight: 600; padding: 15px 24px; border-radius: 8px">Route planen</a>
+<a class="k-out" href="tel:+4946196582" style="text-decoration: none; border: 2px solid #2A1A10; font-size: 17px; font-weight: 600; padding: 13px 22px; border-radius: 8px">Anrufen</a>
 </div>
 </div>
-<div style="background: #FAF6EF; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A4410">Adresse &amp; Kontakt</p>
+<div style="background: #FBF6EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">Adresse &amp; Kontakt</p>
 <address itemprop="address" itemscope itemtype="https://schema.org/PostalAddress" style="font-style: normal; display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: 20px; line-height: 1.4; font-weight: 600">Brötchenservice Rude<br><span itemprop="streetAddress">Rude 36</span><br><span itemprop="postalCode">24941</span> <span itemprop="addressLocality">Flensburg</span>-Südstadt<meta itemprop="addressRegion" content="Schleswig-Holstein"><meta itemprop="addressCountry" content="DE"></p>
 <p style="margin: 0; font-size: 17px; line-height: 1.7"><a href="tel:+4946196582" style="font-weight: 600">0461 96582</a><br><a href="mailto:info@broetchen-service-rude.de">info@broetchen-service-rude.de</a></p>
 </address>
 </div>
-<div style="background: #FAF6EF; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #8A4410">Öffnungszeiten · Mo–Fr</p>
-<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #E4DCCD; padding-bottom: 10px"><span>Telefon</span><strong style="font-weight: 600">4–14 Uhr</strong></div>
-<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #E4DCCD; padding-bottom: 10px"><span>Belegte Brötchen</span><strong style="font-weight: 600">5–11 Uhr</strong></div>
-<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #E4DCCD; padding-bottom: 10px"><span>Mittagstisch</span><strong style="font-weight: 600">11–13 Uhr</strong></div>
-<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #E4DCCD; padding-bottom: 10px"><span>Lieferung</span><strong style="font-weight: 600">5–12:30 Uhr</strong></div>
-<p style="margin: 0; font-size: 14px; color: #4A5568">Samstag, Sonntag und an Feiertagen geschlossen.</p>
+<div style="background: #FBF6EC; border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">Öffnungszeiten · Mo–Fr</p>
+<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #EADBC2; padding-bottom: 10px"><span>Telefon</span><strong style="font-weight: 600">4–14 Uhr</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #EADBC2; padding-bottom: 10px"><span>Belegte Brötchen</span><strong style="font-weight: 600">5–11 Uhr</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #EADBC2; padding-bottom: 10px"><span>Mittagstisch</span><strong style="font-weight: 600">11–13 Uhr</strong></div>
+<div style="display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid #EADBC2; padding-bottom: 10px"><span>Lieferung</span><strong style="font-weight: 600">5–12:30 Uhr</strong></div>
+<p style="margin: 0; font-size: 14px; color: #5A4636">Samstag, Sonntag und an Feiertagen geschlossen.</p>
 </div>
 </div>
 </section>
@@ -856,29 +873,29 @@ details[open] summary span{transform:rotate(45deg)}
 </main>
 
 <!-- Fuß -->
-<footer style="background: #13294B; color: #FAF6EF">
+<footer style="background: #2A1A10; color: #FBF6EC">
 <div class="m-sec" style="max-width: 1280px; margin: 0 auto; padding: 56px 32px 40px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap">
-<img src="/_blob/d54e5c5f8a812584e082aed387ccc43a" alt="rude. – Brötchenservice Rude" style="width: 160px; height: 56px; object-fit: contain; object-position: left">
+<div style="display: flex; align-items: center; gap: 16px"><img src="/_blob/f70c7abef97e1b67fbb65a2fdb68e76e" alt="" style="width: 58px; height: 39px; object-fit: contain"><div style="display: flex; flex-direction: column; gap: 2px"><p class="z" style="margin: 0; font-size: 28px; line-height: 1.1">Brötchenservice Rude</p><p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #E8B872">Belegte Brötchen &amp; Mehr</p></div></div>
 <nav aria-label="Fußmenü" style="display: flex; gap: 24px; flex-wrap: wrap; font-size: 16px; font-weight: 600">
-<a href="#fragen" style="color: #FAF6EF; text-decoration: none">Fragen</a>
-<a href="#karte" style="color: #FAF6EF; text-decoration: none">Brötchen</a>
-<a href="#mittagstisch" style="color: #FAF6EF; text-decoration: none">Mittagstisch</a>
-<a href="#catering" style="color: #FAF6EF; text-decoration: none">Catering</a>
-<a href="#lieferung" style="color: #FAF6EF; text-decoration: none">Lieferung</a>
-<a href="#kontakt" style="color: #FAF6EF; text-decoration: none">Kontakt</a>
+<a href="#fragen" style="color: #FBF6EC; text-decoration: none">Fragen</a>
+<a href="#karte" style="color: #FBF6EC; text-decoration: none">Brötchen</a>
+<a href="#mittagstisch" style="color: #FBF6EC; text-decoration: none">Mittagstisch</a>
+<a href="#catering" style="color: #FBF6EC; text-decoration: none">Catering</a>
+<a href="#lieferung" style="color: #FBF6EC; text-decoration: none">Lieferung</a>
+<a href="#kontakt" style="color: #FBF6EC; text-decoration: none">Kontakt</a>
 </nav>
 </div>
-<div style="border-top: 1px solid #2E4570; padding-top: 24px; padding-bottom: 16px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px">
+<div style="border-top: 1px solid #5C4130; padding-top: 24px; padding-bottom: 16px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 15px">
 <p style="margin: 0; max-width: 640px">Brötchenservice Rude ist der Brötchenservice in Flensburg-Südstadt für belegte Brötchen, Mittagstisch und Catering – eine Filiale der Schlemmergrill GmbH.</p>
-<p style="margin: 0; display: flex; gap: 20px"><a href="#impressum" style="color: #FAF6EF">Impressum</a><a href="#datenschutz" style="color: #FAF6EF">Datenschutz</a></p>
+<p style="margin: 0; display: flex; gap: 20px"><a href="#impressum" style="color: #FBF6EC">Impressum</a><a href="#datenschutz" style="color: #FBF6EC">Datenschutz</a></p>
 </div>
 </div>
 </footer>
 <sc-if value="{{leiste}}" hint-placeholder-val="{{false}}">
-<div style="position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 30; width: min(560px, calc(100% - 32px)); box-sizing: border-box; background: #13294B; color: #FAF6EF; border-radius: 14px; padding: 12px 12px 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; box-shadow: 0 12px 32px rgba(19, 41, 75, 0.28)">
+<div style="position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 30; width: min(560px, calc(100% - 32px)); box-sizing: border-box; background: #6B3416; color: #FBF6EC; border-radius: 14px; padding: 12px 12px 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; box-shadow: 0 12px 32px rgba(42, 26, 16, 0.28)">
 <span style="font-size: 16px"><strong style="font-weight: 800">{{leiste.anzahl}}</strong> · {{leiste.summe}}</span>
-<a class="k-btn" href="#bestellen" style="text-decoration: none; background: #E8892B; color: #13294B; font-size: 16px; font-weight: 600; padding: 12px 18px; border-radius: 8px; white-space: nowrap">Zur Bestellung</a>
+<a class="k-btn" href="#bestellen" style="text-decoration: none; background: #C8402A; color: #FFFFFF; font-size: 16px; font-weight: 600; padding: 12px 18px; border-radius: 8px; white-space: nowrap">Zur Bestellung</a>
 </div>
 </sc-if>
 </div>
@@ -901,8 +918,8 @@ class Component extends DCLogic {
     const eur = (n) => n.toFixed(2).replace('.', ',') + ' €';
     const knopf = (an, dunkel) => {
       const base = 'font-family: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 10px 18px; border-radius: 9999px; cursor: pointer; ';
-      if (dunkel) return base + (an ? 'background: #E8892B; color: #13294B; border: 1px solid #E8892B' : 'background: transparent; color: #FAF6EF; border: 1px solid #2E4570');
-      return base + (an ? 'background: #13294B; color: #FAF6EF; border: 1px solid #13294B' : 'background: #FFFFFF; color: #13294B; border: 1px solid #E4DCCD');
+      if (dunkel) return base + (an ? 'background: #C8402A; color: #FFFFFF; border: 1px solid #C8402A' : 'background: transparent; color: #FBF6EC; border: 1px solid #5C4130');
+      return base + (an ? 'background: #6B3416; color: #FBF6EC; border: 1px solid #2A1A10' : 'background: #FFFFFF; color: #2A1A10; border: 1px solid #EADBC2');
     };
     // ---------- Datum ----------
     const heuteISO = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
@@ -969,7 +986,7 @@ class Component extends DCLogic {
         plusLabel: name + ' hinzufügen', minusLabel: name + ' eins weniger' };
     });
     const belagNach = {}; BELAEGE.forEach((b) => { belagNach[b.name] = b; });
-    BELAEGE.forEach((b) => { b.karte = 'background: #FFFFFF; border-radius: 14px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; min-height: 64px; border: 2px solid ' + (b.drin ? '#E8892B' : 'transparent'); });
+    BELAEGE.forEach((b) => { b.karte = 'background: #FFFFFF; border-radius: 14px; padding: 18px 20px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; min-height: 64px; border: 2px solid ' + (b.drin ? '#D07A45' : 'transparent'); });
 
     const gruppen = ['Alle', 'Fleisch & Wurst', 'Ei, Käse & Frisches', 'Hausgemachte Salate', 'Fisch & Krabben', 'Ganze Brötchen', 'Vegetarisch'];
     const f = st.filter;
@@ -1030,8 +1047,8 @@ class Component extends DCLogic {
       return Object.assign(sp, {
         tag: heute ? tag + ' · heute' : tag, gericht, beilage, bestellbar, vorbei: !bestellbar, preis: euro(preis),
         wahlHinweis: varianten && sp.drin ? 'Welche Variante? Wählst du unten in der Bestellung.' : '',
-        labelFarbe: hell ? '#13294B' : '#E8892B',
-        stil: 'margin: 0; border-radius: 14px; padding: 22px; min-height: 200px; display: flex; flex-direction: column; gap: 8px; ' + (hell ? 'background: #E8892B; color: #13294B' : 'background: #1C3560; color: #FAF6EF') + (bestellbar ? '' : '; opacity: 0.75') + (wi === w ? '' : '; display: none')
+        labelFarbe: hell ? '#2A1A10' : '#D07A45',
+        stil: 'margin: 0; border-radius: 14px; padding: 22px; min-height: 200px; display: flex; flex-direction: column; gap: 8px; ' + (hell ? 'background: #C8402A; color: #FFFFFF' : 'background: #3D2819; color: #FBF6EC') + (bestellbar ? '' : '; opacity: 0.75') + (wi === w ? '' : '; display: none')
       });
     });
     const EXTRAS = [['LaFlutes','Selbst gemacht, neu im täglichen Angebot.','6,00'],['Suppe oder Eintopf','Wechselt jede Woche. Frag kurz, was im Topf ist.','6,50'],['Dessert','Jede Woche etwas anderes Süßes.','2,00']];
@@ -1045,8 +1062,8 @@ class Component extends DCLogic {
       Object.keys(vorher).forEach((k) => { if (k === alt) { m[neu] = (m[neu] || 0) + vorher[k]; } else if (k === neu) { m[neu] = (m[neu] || 0) + vorher[k]; } else { m[k] = vorher[k]; } });
       this.setState({ menge: m, gesendet: false });
     };
-    const kasten = (an) => 'display: inline-flex; width: 18px; height: 18px; border-radius: 5px; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; margin-right: 6px; ' + (an ? 'background: #E8892B; color: #13294B' : 'border: 1.5px solid #C9BFAE; background: #FFFFFF');
-    const pille = (an) => 'font-family: inherit; font-size: 14px; font-weight: 600; min-height: 40px; padding: 6px 14px; border-radius: 9999px; cursor: pointer; display: flex; align-items: center; ' + (an ? 'background: #13294B; color: #FAF6EF; border: 1px solid #13294B' : 'background: #FFFFFF; color: #13294B; border: 1px solid #E4DCCD');
+    const kasten = (an) => 'display: inline-flex; width: 18px; height: 18px; border-radius: 5px; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; margin-right: 6px; ' + (an ? 'background: #C8402A; color: #FFFFFF' : 'border: 1.5px solid #CDBBA4; background: #FFFFFF');
+    const pille = (an) => 'font-family: inherit; font-size: 14px; font-weight: 600; min-height: 40px; padding: 6px 14px; border-radius: 9999px; cursor: pointer; display: flex; align-items: center; ' + (an ? 'background: #6B3416; color: #FBF6EC; border: 1px solid #2A1A10' : 'background: #FFFFFF; color: #2A1A10; border: 1px solid #EADBC2');
     const bLinien = [];
     Object.keys(menge).filter((k) => k.indexOf('b:') === 0).forEach((k) => {
       const t = k.slice(2).split('|'); const name = t[0], so = t[1], zw = t[2] === '1', bu = t[3] === '1';
@@ -1088,8 +1105,8 @@ class Component extends DCLogic {
 
     const OPT = ['auf Platte statt im Karton'];
     const optionen = OPT.map((name) => { const an = !!st.opt[name]; return { name, an, haken: an ? '✓' : '',
-      box: 'display: inline-flex; width: 20px; height: 20px; border-radius: 6px; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; margin-right: 8px; ' + (an ? 'background: #E8892B; color: #13294B' : 'border: 1.5px solid #C9BFAE; background: #FFFFFF'),
-      stil: 'font-family: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 8px 16px 8px 12px; border-radius: 9999px; cursor: pointer; display: flex; align-items: center; border: 1px solid #E4DCCD; background: #FFFFFF; color: #13294B',
+      box: 'display: inline-flex; width: 20px; height: 20px; border-radius: 6px; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; margin-right: 8px; ' + (an ? 'background: #C8402A; color: #FFFFFF' : 'border: 1.5px solid #CDBBA4; background: #FFFFFF'),
+      stil: 'font-family: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 8px 16px 8px 12px; border-radius: 9999px; cursor: pointer; display: flex; align-items: center; border: 1px solid #EADBC2; background: #FFFFFF; color: #2A1A10',
       toggle: () => this.setState({ opt: Object.assign({}, this.state.opt, { [name]: !an }) }) }; });
 
     const schnell = [['Thüringer Mett','2,20'],['Käse','2,20'],['Ei','2,20'],['Räucherlachs','4,00'],['Frikadellenbrötchen','3,90']].map(([n, p]) => ({ name: n, preis: p + ' €', label: n + ' hinzufügen', plus: belagNach[n].plus }));
@@ -1101,16 +1118,16 @@ class Component extends DCLogic {
     const arten = [['abholen', 'Abholen', 'Bei uns in Rude 36'], ['liefern', 'Liefern', 'Mo–Fr bis 12:30 Uhr']].map(([id, name, text]) => {
       const an = st.art === id;
       return { name, text, an, waehle: () => this.setState({ art: id, zeit: '' }),
-        stil: 'font-family: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; border-radius: 14px; min-height: 72px; ' + (an ? 'background: #13294B; color: #FAF6EF; border: 2px solid #13294B' : 'background: #FFFFFF; color: #13294B; border: 2px solid #E4DCCD') };
+        stil: 'font-family: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; border-radius: 14px; min-height: 72px; ' + (an ? 'background: #6B3416; color: #FBF6EC; border: 2px solid #2A1A10' : 'background: #FFFFFF; color: #2A1A10; border: 2px solid #EADBC2') };
     });
     const FEIERTAGE = ['2026-12-25', '2026-12-26', '2027-01-01', '2027-03-26', '2027-03-29', '2027-05-01', '2027-05-06', '2027-05-17', '2027-10-03', '2027-10-31', '2027-12-25', '2027-12-26'];
     const TAGE = []; for (let d = AB; TAGE.length < 7; d = plusTage(d, 1)) { const x = wtNr(d); if (x >= 1 && x <= 5 && FEIERTAGE.indexOf(d) < 0) TAGE.push([d, d === AB ? 'Morgen' : WTL[x], (d === AB ? WT[x] + ' ' : '') + kurz(d)]); }
     const tageWahl = TAGE.map(([iso, wt, dt]) => { const an = st.datum === iso; return { wt, dt, an, waehle: () => this.setState({ datum: iso }),
-      stil: 'font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 0; min-width: 104px; padding: 10px 16px; border-radius: 14px; ' + (an ? 'background: #13294B; color: #FAF6EF; border: 2px solid #13294B' : 'background: #FFFFFF; color: #13294B; border: 2px solid #E4DCCD') }; });
+      stil: 'font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 0; min-width: 104px; padding: 10px 16px; border-radius: 14px; ' + (an ? 'background: #6B3416; color: #FBF6EC; border: 2px solid #2A1A10' : 'background: #FFFFFF; color: #2A1A10; border: 2px solid #EADBC2') }; });
     const mitMittag = anzM > 0;
     const datumMin = AB;
     const datumFeld = st.datum && !TAGE.some((t) => t[0] === st.datum) ? st.datum : '';
-    const andereStil = (an) => 'font-family: inherit; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; min-width: 170px; box-sizing: border-box; padding: 8px 14px; border-radius: 14px; cursor: pointer; ' + (an ? 'background: #13294B; color: #FAF6EF; border: 2px solid #13294B' : 'background: #FFFFFF; color: #13294B; border: 2px solid #E4DCCD');
+    const andereStil = (an) => 'font-family: inherit; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; min-width: 170px; box-sizing: border-box; padding: 8px 14px; border-radius: 14px; cursor: pointer; ' + (an ? 'background: #6B3416; color: #FBF6EC; border: 2px solid #2A1A10' : 'background: #FFFFFF; color: #2A1A10; border: 2px solid #EADBC2');
     const datumFeldStil = andereStil(!!datumFeld);
     const datumSetzen = (e) => { const v = e.target.value; if (v) this.setState({ datum: v }); };
     const feiertag = st.datum && FEIERTAGE.indexOf(st.datum) >= 0;
@@ -1131,13 +1148,13 @@ class Component extends DCLogic {
     const hinweisMT = andereTage.length ? 'Achtung: Dein Mittagstisch ist für ' + andereTage.map(datumName).join(', ') + ' – du hast aber einen anderen Tag gewählt. Bitte Tag anpassen oder getrennt bestellen.' : '';
 
     const ZONEN = [
-      ['1','Südstadt, Weiche, Sandberg, Jarplund-Weding',10,5,'#FBE3C8','#13294B'],
-      ['2','Innenstadt, Neustadt, Jürgensby, Friesischer Berg, Westliche Höhe, Tarup',20,7,'#F3BC82','#13294B'],
-      ['3','Nordstadt, Fruerlund, Engelsby, Harrislee',30,10,'#E8892B','#13294B'],
-      ['4','Mürwik, Hürup, Wees, Handewitt, Wanderup',40,12,'#4E6283','#FAF6EF'],
-      ['5','Glücksburg, Tarp, Großenwiehe, Kupfermühle / Wassersleben',50,15,'#13294B','#FAF6EF']
+      ['1','Südstadt, Weiche, Sandberg, Jarplund-Weding',10,5,'#F7E7CB','#2A1A10'],
+      ['2','Innenstadt, Neustadt, Jürgensby, Friesischer Berg, Westliche Höhe, Tarup',20,7,'#E8B872','#2A1A10'],
+      ['3','Nordstadt, Fruerlund, Engelsby, Harrislee',30,10,'#D07A45','#2A1A10'],
+      ['4','Mürwik, Hürup, Wees, Handewitt, Wanderup',40,12,'#8C5A3B','#FBF6EC'],
+      ['5','Glücksburg, Tarp, Großenwiehe, Kupfermühle / Wassersleben',50,15,'#2A1A10','#FBF6EC']
     ];
-    const markeStil = (bg, fg, gr) => 'width: ' + gr + 'px; height: ' + gr + 'px; flex-shrink: 0; border-radius: ' + (gr > 40 ? 14 : 10) + 'px; display: flex; align-items: center; justify-content: center; font-size: ' + (gr > 40 ? 24 : 16) + 'px; font-weight: 800; border: 1px solid #E4DCCD; background: ' + bg + '; color: ' + fg;
+    const markeStil = (bg, fg, gr) => 'width: ' + gr + 'px; height: ' + gr + 'px; flex-shrink: 0; border-radius: ' + (gr > 40 ? 14 : 10) + 'px; display: flex; align-items: center; justify-content: center; font-size: ' + (gr > 40 ? 24 : 16) + 'px; font-weight: 800; border: 1px solid #EADBC2; background: ' + bg + '; color: ' + fg;
     const zonen = ZONEN.map(([nr, orte, mbw, geb, bg, fg]) => ({ nr, orte, mbw: mbw + ' €', gebuehr: geb + ' €', marke: markeStil(bg, fg, 56) }));
     // Zone aus der Adresse erkennen
     const ORTE = [
@@ -1161,12 +1178,12 @@ class Component extends DCLogic {
     const zone = ZONEN.find((z) => z[0] === zoneNr);
     const zoneListeOffen = st.zoneListe || (!!erkannt && !erkannt.nr && !st.zone);
     const zoneInfo = zone ? {
-      zeigen: true, nr: zone[0], marke: markeStil(zone[4], zone[5], 40), rand: (st.zone || erkannt.sicher) ? '#13294B' : '#E8892B',
+      zeigen: true, nr: zone[0], marke: markeStil(zone[4], zone[5], 40), rand: (st.zone || erkannt.sicher) ? '#2A1A10' : '#D07A45',
       titel: 'Lieferzone ' + zone[0] + ' · ' + zone[3] + ' € Liefergebühr',
       text: st.zone ? 'Von dir gewählt' : (erkannt.sicher ? 'Erkannt an „' + erkannt.grund + '“' : 'Wahrscheinlich – erkannt an ' + erkannt.grund + '. Bitte Stadtteil angeben oder Zone prüfen.')
-    } : !erkannt ? { zeigen: true, nr: '–', marke: markeStil('#FFFFFF', '#4A5568', 40), rand: '#E4DCCD', titel: 'Lieferzone', text: 'Gib deine Adresse ein – wir erkennen die Zone automatisch.' } : { zeigen: true, nr: '?', marke: markeStil('#FFFFFF', '#13294B', 40), rand: '#E8892B', titel: 'Zone nicht erkannt', text: 'Liegt ' + (erkannt ? erkannt.grund : 'die Adresse') + ' in unserem Liefergebiet? Bitte Zone wählen oder kurz anrufen.' };
+    } : !erkannt ? { zeigen: true, nr: '–', marke: markeStil('#FFFFFF', '#5A4636', 40), rand: '#EADBC2', titel: 'Lieferzone', text: 'Gib deine Adresse ein – wir erkennen die Zone automatisch.' } : { zeigen: true, nr: '?', marke: markeStil('#FFFFFF', '#2A1A10', 40), rand: '#C8402A', titel: 'Zone nicht erkannt', text: 'Liegt ' + (erkannt ? erkannt.grund : 'die Adresse') + ' in unserem Liefergebiet? Bitte Zone wählen oder kurz anrufen.' };
     const zonenWahl = ZONEN.map(([nr, orte, mbw, geb, bg, fg]) => { const an = zoneNr === nr; return { nr, orte, gebuehr: geb + ' €', an, marke: markeStil(bg, fg, 36), waehle: () => this.setState({ zone: nr, zoneListe: false }),
-      stil: 'font-family: inherit; color: #13294B; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 14px; min-height: 56px; background: #FFFFFF; border: 2px solid ' + (an ? '#13294B' : '#E4DCCD') }; });
+      stil: 'font-family: inherit; color: #2A1A10; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 14px; min-height: 56px; background: #FFFFFF; border: 2px solid ' + (an ? '#2A1A10' : '#EADBC2') }; });
 
     // ---------- Summen ----------
     const sorteKosten = 0;
@@ -1175,7 +1192,7 @@ class Component extends DCLogic {
       lieferText: zone ? 'Lieferung Zone ' + zone[0] : 'Lieferung (Zone wählen)', liefer: zone ? eur(lieferKosten) : '–', gesamt: eur(waren + sorteKosten + lieferKosten) };
     const fehltMbw = 0; // Mindestbestellwerte vorerst gestrichen
     const mbw = { zeigen: false,
-      balken: 'height: 100%; border-radius: 9999px; background: #E8892B; width: ' + (zone ? Math.min(100, Math.round(((waren + sorteKosten) / zone[2]) * 100)) : 0) + '%',
+      balken: 'height: 100%; border-radius: 9999px; background: #C8402A; width: ' + (zone ? Math.min(100, Math.round(((waren + sorteKosten) / zone[2]) * 100)) : 0) + '%',
       text: fehltMbw > 0 ? 'Noch ' + eur(fehltMbw) + ' bis zum Mindestbestellwert von ' + (zone ? zone[2] : 0) + ' € in Zone ' + zoneNr + '.' : 'Mindestbestellwert erreicht.' };
     const infoVortag = halbe >= 20 ? 'Ab 20 Brötchen bitte spätestens am Vortag bestellen – mit einem Termin ab morgen passt das.' : '';
 
@@ -1196,7 +1213,7 @@ class Component extends DCLogic {
     const PFLICHT = { vorname: !fe.vorname, nachname: !fe.nachname, tel: !fe.tel, mail: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fe.mail), strasse: liefern && !fe.strasse, ort: liefern && !fe.ort };
     const ungueltig = {}; const feldStil = {};
     Object.keys(PFLICHT).forEach((k) => { const rot = st.zeigeFehler && PFLICHT[k]; ungueltig[k] = rot ? 'true' : 'false';
-      feldStil[k] = 'font-family: inherit; font-size: 17px; min-height: 48px; padding: 0 14px; border-radius: 8px; box-sizing: border-box; width: 100%; color: #13294B; ' + (rot ? 'border: 2px solid #D64545; background: #FDF1F0' : 'border: 1px solid #C9BFAE; background: #FFFFFF'); });
+      feldStil[k] = 'font-family: inherit; font-size: 17px; min-height: 48px; padding: 0 14px; border-radius: 8px; box-sizing: border-box; width: 100%; color: #2A1A10; ' + (rot ? 'border: 2px solid #D64545; background: #FDF1F0' : 'border: 1px solid #CDBBA4; background: #FFFFFF'); });
     const fehltText = st.zeigeFehler && fehlt.length ? 'Es fehlt noch: ' + fehlt.join(', ') + '.' : '';
     const bereit = fehlt.length === 0;
 
@@ -1225,12 +1242,12 @@ class Component extends DCLogic {
     return {
       filter, belaegeSichtbar, mehrKnopf, zeigeAlle: () => this.setState({ alle: !this.state.alle }), wochen, tage, zonen, extras,
       heute: heuteKarte,
-      statusTitel: offenHeute ? 'Heute geöffnet' : 'Heute geschlossen', statusText: offenHeute ? 'Brötchen 5–11 Uhr, Mittagstisch 11–13 Uhr' : 'Montag bis Freitag ab 5 Uhr wieder frisch', statusFarbe: offenHeute ? '#E8892B' : '#C9D6E6',
+      statusTitel: offenHeute ? 'Heute geöffnet' : 'Heute geschlossen', statusText: offenHeute ? 'Brötchen 5–11 Uhr, Mittagstisch 11–13 Uhr' : 'Montag bis Freitag ab 5 Uhr wieder frisch', statusFarbe: offenHeute ? '#D07A45' : '#F2DFBF',
       schnell, optionen, bLinien, hatBroetchen: bLinien.length > 0, mLinien, hatMWahl: mLinien.length > 0, datumMin, datumFeld, datumSetzen, datumHinweis, arten, tageWahl, zeiten, zeitLabel, zeitHinweis, hinweisMT, liefern, zonenWahl, zoneInfo, ungueltig, feldStil, datumFeldStil, zeitOptionen, zeitFeld, zeitSetzen, zeitFeldStil, zeigeZonenListe: liefern && zoneListeOffen, zoneListeKnopf: zoneListeOffen ? 'Liste schließen' : (zone ? 'Zone ändern' : 'Zone selbst wählen'), zoneListeToggle: () => this.setState({ zoneListe: !zoneListeOffen }),
       feld: st.feld, set: feldSetzer,
       korb, korbLeer: korb.length === 0, korbZahl: korbZahl || 0, korbZahlText: korbZahl ? teile.join(' · ') : 'leer',
       summe, mbw, infoVortag, fehltText,
-      absendenStil: 'font-family: inherit; font-size: 17px; font-weight: 600; min-height: 52px; border-radius: 8px; border: 0; cursor: pointer; ' + (bereit ? 'background: #E8892B; color: #13294B' : 'background: #2E4570; color: #C9D6E6'),
+      absendenStil: 'font-family: inherit; font-size: 17px; font-weight: 600; min-height: 52px; border-radius: 8px; border: 0; cursor: pointer; ' + (bereit ? 'background: #C8402A; color: #FFFFFF' : 'background: #5C4130; color: #F2DFBF'),
       absenden: () => {
         if (!bereit) { this.setState({ zeigeFehler: true }); return; }
         if (st.sendet) return;
