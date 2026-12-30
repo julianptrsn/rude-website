@@ -232,13 +232,18 @@ class Component extends DCLogic {
 
     const gruppen = ['Alle', 'Fleisch & Wurst', 'Ei, Käse & Frisches', 'Hausgemachte Salate', 'Fisch & Krabben', 'Ganze Brötchen', 'Vegetarisch'];
     const f = st.filter;
-    const filter = gruppen.map((g) => ({ name: g, an: g === f, stil: knopf(g === f, false), waehle: () => this.setState({ filter: g }) }));
+    const filter = gruppen.map((g) => ({ name: g, an: g === f, stil: knopf(g === f, false), waehle: () => this.setState({ filter: g, alle: false }) }));
     const BELIEBT = ['Thüringer Mett','Käse','Ei','Kochschinken','Hackbraten','Räucherlachs','Nordseekrabben','Frikadellenbrötchen'];
-    const gekuerzt = f === 'Alle' && !st.alle;
-    const zeigen = (b) => gekuerzt ? (BELIEBT.indexOf(b.name) >= 0 || b.drin) : (f === 'Alle' || b.gruppe === f || (f === 'Vegetarisch' && b.veg));
+    // Eingeklappt: höchstens zwei Reihen (8 Beläge) je Filter, bei „Alle“ die beliebtesten zuerst
+    const MAX = 8;
+    const passt = (b) => f === 'Alle' || b.gruppe === f || (f === 'Vegetarisch' && b.veg);
+    const belagTreffer = BELAEGE.filter(passt);
+    const kurzListe = (f === 'Alle' ? BELAEGE.filter((b) => BELIEBT.indexOf(b.name) >= 0) : belagTreffer.slice(0, MAX));
+    const gekuerzt = !st.alle && belagTreffer.length > MAX;
+    const zeigen = (b) => passt(b) && (!gekuerzt || kurzListe.indexOf(b) >= 0 || b.drin);
     BELAEGE.forEach((b) => { b.preisPunkt = b.preis.replace(',', '.'); if (!zeigen(b)) b.karte += '; display: none'; });
     const belaegeSichtbar = BELAEGE;
-    const mehrKnopf = f !== 'Alle' ? '' : (st.alle ? 'Weniger zeigen' : 'Alle 26 Beläge zeigen');
+    const mehrKnopf = belagTreffer.length <= MAX ? '' : (st.alle ? 'Weniger zeigen' : (f === 'Alle' ? 'Alle ' + belagTreffer.length + ' Beläge zeigen' : 'Alle ' + belagTreffer.length + ' zeigen'));
 
     // ---------- Mittagstisch ----------
     // Monatskarte Januar 2027 – Preis je Gericht: MT_PREIS, abweichende Preise als 6. Wert
