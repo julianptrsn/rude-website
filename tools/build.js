@@ -22,7 +22,7 @@ const ASSETS = {
   'f70c7abef97e1b67fbb65a2fdb68e76e': 'assets/img/piktogramm-hell.svg',
   'b6f65e57249b2da374961dc573fc5584': 'assets/img/catering-platte-1.webp',
   '8257749f42e8a0a7dd0e87da2836c883': 'assets/img/catering-platte-2.webp',
-  'd4adac8db4da003007cc6257d8c4099f': 'assets/pdf/broetchenkarte.pdf',
+  'dd1d18c1f18c8e4deaaf9ed847be1b6a': 'assets/pdf/broetchenkarte.pdf',
 };
 // PDFs der Monatskarte wechseln: jede /_blob/-PDF, die nicht oben steht, gilt als Mittagstisch
 // Dateiversion anhängen, damit Browser nach Änderungen nicht die alte Datei aus dem Cache zeigen
