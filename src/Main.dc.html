@@ -207,7 +207,7 @@ details[open] summary span{transform:rotate(45deg)}
 <sc-for list="{{belaegeSichtbar}}" as="b" hint-placeholder-count="12">
 <div itemprop="hasMenuItem" itemscope itemtype="https://schema.org/MenuItem" style="{{b.karte}}">
 <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
-<h3 itemprop="name" style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3">{{b.name}}</h3>
+<h3 style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.3"><span itemprop="name">{{b.name}}</span><sc-if value="{{b.veg}}" hint-placeholder-val="{{false}}"> <span role="img" aria-label="{{b.vegLabel}}" title="{{b.vegLabel}}" style="display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: #5E8C3A; color: #FFFFFF; font-family: 'Figtree', sans-serif; font-size: 12px; font-weight: 800; line-height: 1; vertical-align: 2px; margin-left: 4px">V</span></sc-if></h3>
 <p itemprop="description" style="margin: 0; font-size: 14px; color: #5A4636">{{b.zeile}}</p>
 <span itemprop="offers" itemscope itemtype="https://schema.org/Offer"><meta itemprop="price" content="{{b.preisPunkt}}"><meta itemprop="priceCurrency" content="EUR"></span>
 </div>
@@ -977,7 +977,7 @@ class Component extends DCLogic {
       const prefix = 'b:' + name + '|';
       const keys = Object.keys(menge).filter((k) => k.indexOf(prefix) === 0);
       const n = keys.reduce((a, k) => a + menge[k], 0);
-      return { gruppe, name, preis, detail, veg: !!veg, zeile: (detail ? detail : gruppe) + (veg === 2 ? ' · vegan' : veg ? ' · vegetarisch' : '') + (neu ? ' · neu' : ''),
+      return { gruppe, name, preis, detail, veg: !!veg, vegLabel: veg === 2 ? 'vegan' : 'vegetarisch', zeile: (detail ? detail : gruppe) + (veg === 2 ? ' · vegan' : '') + (neu ? ' · neu' : ''),
         menge: n, leer: n === 0, drin: n > 0,
         plus: () => aendern(keys.length ? keys[keys.length - 1] : prefix + 'W|0|0', 1),
         minus: () => { if (keys.length) aendern(keys[keys.length - 1], -1); },
