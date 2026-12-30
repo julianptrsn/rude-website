@@ -1124,13 +1124,13 @@ class Component extends DCLogic {
         stil: 'font-family: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px; padding: 16px 18px; border-radius: 14px; min-height: 72px; ' + (an ? 'background: #6B3416; color: #FBF6EC; border: 2px solid #2A1A10' : 'background: #FFFFFF; color: #2A1A10; border: 2px solid #EADBC2') };
     });
     const FEIERTAGE = ['2026-12-25', '2026-12-26', '2027-01-01', '2027-03-26', '2027-03-29', '2027-05-01', '2027-05-06', '2027-05-17', '2027-10-03', '2027-10-31', '2027-12-25', '2027-12-26'];
-    const TAGE = []; for (let d = AB; TAGE.length < 7; d = plusTage(d, 1)) { const x = wtNr(d); if (x >= 1 && x <= 5 && FEIERTAGE.indexOf(d) < 0) TAGE.push([d, d === AB ? 'Morgen' : WTL[x], (d === AB ? WT[x] + ' ' : '') + kurz(d)]); }
+    const TAGE = []; for (let d = AB; TAGE.length < 5; d = plusTage(d, 1)) { const x = wtNr(d); if (x >= 1 && x <= 5 && FEIERTAGE.indexOf(d) < 0) TAGE.push([d, d === AB ? 'Morgen' : WTL[x], (d === AB ? WT[x] + ' ' : '') + kurz(d)]); }
     const tageWahl = TAGE.map(([iso, wt, dt]) => { const an = st.datum === iso; return { wt, dt, an, waehle: () => this.setState({ datum: iso }),
-      stil: 'font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 0; min-width: 104px; padding: 10px 16px; border-radius: 14px; ' + (an ? 'background: #6B3416; color: #FBF6EC; border: 2px solid #2A1A10' : 'background: #FFFFFF; color: #2A1A10; border: 2px solid #EADBC2') }; });
+      stil: 'font-family: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 0; flex: 1 1 auto; min-width: 88px; padding: 10px 12px; border-radius: 14px; ' + (an ? 'background: #6B3416; color: #FBF6EC; border: 2px solid #2A1A10' : 'background: #FFFFFF; color: #2A1A10; border: 2px solid #EADBC2') }; });
     const mitMittag = anzM > 0;
     const datumMin = AB;
     const datumFeld = st.datum && !TAGE.some((t) => t[0] === st.datum) ? st.datum : '';
-    const andereStil = (an) => 'font-family: inherit; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; min-width: 170px; box-sizing: border-box; padding: 8px 14px; border-radius: 14px; cursor: pointer; ' + (an ? 'background: #6B3416; color: #FBF6EC; border: 2px solid #2A1A10' : 'background: #FFFFFF; color: #2A1A10; border: 2px solid #EADBC2');
+    const andereStil = (an) => 'font-family: inherit; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; flex: 1 1 auto; min-width: 150px; box-sizing: border-box; padding: 8px 12px; border-radius: 14px; cursor: pointer; ' + (an ? 'background: #6B3416; color: #FBF6EC; border: 2px solid #2A1A10' : 'background: #FFFFFF; color: #2A1A10; border: 2px solid #EADBC2');
     const datumFeldStil = andereStil(!!datumFeld);
     const datumSetzen = (e) => { const v = e.target.value; if (v) this.setState({ datum: v }); };
     const feiertag = st.datum && FEIERTAGE.indexOf(st.datum) >= 0;
