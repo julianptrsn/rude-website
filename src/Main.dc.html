@@ -135,12 +135,12 @@ details[open] summary span{transform:rotate(45deg)}
 <div style="display: flex; flex-direction: column; gap: 16px; max-width: 460px; width: 100%; justify-self: end">
 <div class="m-kachel" style="border-radius: 14px; background: #FBF6EC; color: #2A1A10; padding: 26px; display: flex; flex-direction: column; gap: 14px">
 <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">{{heute.label}}</p>
-<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
-<div style="min-width: 0">
-<p class="z" style="margin: 0; font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em">{{heute.gericht}}</p>
-<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: #5A4636">{{heute.beilage}}</p>
-</div>
+<div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px">
+<p class="z" style="margin: 0; font-size: 28px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; min-width: 0">{{heute.gericht}}</p>
 <p style="margin: 0; font-size: 28px; line-height: 1.15; font-weight: 800; white-space: nowrap; flex-shrink: 0">{{heute.preis}} €</p>
+</div>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.4; color: #5A4636">{{heute.beilage}}</p>
 </div>
 <div>
 <a class="k-btn" href="#mittagstisch" style="display: inline-block; text-decoration: none; background: #6B3416; color: #FBF6EC; font-size: 16px; font-weight: 600; padding: 13px 20px; border-radius: 8px">Zum Mittagsplan</a>
