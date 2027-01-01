@@ -530,9 +530,9 @@ details[open] summary span{transform:rotate(45deg)}
 </div>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">{{zeitLabel}}</p>
-<div role="radiogroup" aria-label="Uhrzeit" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+<div class="m-scroll" role="radiogroup" aria-label="Uhrzeit" style="display: flex; gap: 8px; flex-wrap: wrap; align-items: stretch">
 <sc-for list="{{zeiten}}" as="z" hint-placeholder-count="5">
-<button class="k-wahl" type="button" role="radio" aria-checked="{{z.an}}" onClick="{{z.waehle}}" style="{{z.stil}}">{{z.name}}</button>
+<button class="k-wahl" type="button" role="radio" aria-checked="{{z.an}}" onClick="{{z.waehle}}" style="{{z.stil}}" aria-label="{{z.name}} Uhr">{{z.name}}</button>
 </sc-for>
 <label class="k-andere" style="{{zeitFeldStil}}"><span style="font-size: 13px; font-weight: 600">Andere Uhrzeit</span><select value="{{zeitFeld}}" onChange="{{zeitSetzen}}" aria-label="Andere Uhrzeit wählen" style="font-family: inherit; font-size: 16px; font-weight: 800; border: 0; padding: 0; margin: 0; background: transparent; color: inherit; min-height: 26px; width: 100%; cursor: pointer">
 <option value="">--:--</option>
@@ -1173,7 +1173,8 @@ class Component extends DCLogic {
     const zeitFeld = st.zeit && SLOTS.indexOf(st.zeit) < 0 ? st.zeit : '';
     const zeitSetzen = (e) => { const v = e.target.value; if (v) this.setState({ zeit: v }); };
     const zeitFeldStil = andereStil(!!zeitFeld);
-    const zeiten = SLOTS.map((z) => ({ name: z + ' Uhr', an: st.zeit === z, stil: knopf(st.zeit === z, false), waehle: () => this.setState({ zeit: z }) }));
+    const zeiten = SLOTS.map((z) => { const an = st.zeit === z; return { name: z, an, waehle: () => this.setState({ zeit: z }),
+      stil: 'font-family: inherit; cursor: pointer; display: flex; align-items: center; justify-content: center; flex: 1 1 auto; min-width: 84px; min-height: 64px; box-sizing: border-box; padding: 10px 12px; border-radius: 14px; font-size: 17px; font-weight: 700; ' + (an ? 'background: #6B3416; color: #FBF6EC; border: 2px solid #2A1A10' : 'background: #FFFFFF; color: #2A1A10; border: 2px solid #EADBC2') }; });
     const zeitLabel = liefern ? 'Lieferzeit (ungefähr)' : 'Abholzeit';
     const zeitHinweis = mitMittag ? 'Mittagstisch gibt es von 11 bis 13 Uhr.' : 'Belegte Brötchen gibt es ab 5 Uhr. Lieferung bis 12:30 Uhr.';
     const andereTage = mtTage.filter((d) => st.datum && d !== st.datum);
