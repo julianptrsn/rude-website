@@ -1198,14 +1198,19 @@ class Component extends DCLogic {
       [/westliche\s*h(ö|oe)he/i, '2', 'Westliche Höhe'], [/tarup/i, '2', 'Tarup'],
       [/s(ü|ue)dstadt|\brude\b/i, '1', 'Südstadt'], [/weiche/i, '1', 'Weiche'], [/sandberg/i, '1', 'Sandberg']
     ];
-    const PLZ = { '24941': ['1', true, 'Südstadt / Weiche'], '24937': ['2', false, 'Innenstadt / Neustadt'], '24939': ['2', false, 'Westliche Höhe'], '24943': ['2', false, 'Jürgensby / Tarup'], '24944': ['3', false, 'Engelsby / Fruerlund'],
+    const PLZ = { '24941': ['1', true, 'Südstadt / Weiche'], '24937': ['2', false, 'Innenstadt, Neustadt, Nordstadt'], '24939': ['2', false, 'Westliche Höhe, Friesischer Berg, Nordstadt'], '24943': ['2', false, 'Jürgensby, Tarup, Engelsby, Fruerlund'], '24944': ['3', false, 'Mürwik, Fruerlund, Engelsby'],
       '24955': ['3', true, 'Harrislee'], '24960': ['5', true, 'Glücksburg'], '24969': ['5', true, 'Großenwiehe'], '24963': ['5', true, 'Tarp'], '24975': ['4', true, 'Hürup'], '24976': ['4', false, 'Handewitt'], '24997': ['4', true, 'Wanderup'], '24999': ['4', true, 'Wees'] };
     const fe0 = st.feld;
     const adresse = [fe0.stadtteil, fe0.ort, fe0.strasse].join(' ');
     let erkannt = null;
-    const treffer = ORTE.find((o) => o[0].test(fe0.stadtteil) ) || ORTE.find((o) => o[0].test(fe0.ort)) || ORTE.find((o) => o[0].test(fe0.strasse));
+    // Nur Stadtteil und Ort prüfen, nie die Straße („Glücksburger Straße“ liegt in Flensburg). Ortsnamen nur als ganzes Wort.
+    const ortPasst = (o, text) => new RegExp('(?:' + o[0].source + ')(?![a-zäöüß])', 'i').test(text || '');
+    const treffer = ORTE.find((o) => ortPasst(o, fe0.stadtteil)) || ORTE.find((o) => ortPasst(o, fe0.ort.replace(/\b\d{5}\b/g, '')));
     if (treffer) erkannt = { nr: treffer[1], sicher: true, grund: treffer[2] };
-    else { const plz = (fe0.ort.match(/\b\d{5}\b/) || [])[0]; if (plz && PLZ[plz]) erkannt = { nr: PLZ[plz][0], sicher: PLZ[plz][1], grund: 'PLZ ' + plz + ' (' + PLZ[plz][2] + ')' }; else if (plz) erkannt = { nr: '', sicher: false, grund: 'PLZ ' + plz }; }
+    else { const plz = (fe0.ort.match(/\b\d{5}\b/) || [])[0];
+      if (plz && PLZ[plz] && PLZ[plz][1]) erkannt = { nr: PLZ[plz][0], sicher: true, grund: 'PLZ ' + plz + ' (' + PLZ[plz][2] + ')' };
+      else if (plz && PLZ[plz]) erkannt = { nr: '', sicher: false, mehrdeutig: true, grund: 'PLZ ' + plz + ' (' + PLZ[plz][2] + ')' };
+      else if (plz) erkannt = { nr: '', sicher: false, grund: 'PLZ ' + plz }; }
     const zoneNr = st.zone || (erkannt && erkannt.nr) || '';
     const zone = ZONEN.find((z) => z[0] === zoneNr);
     const zoneListeOffen = st.zoneListe || (!!erkannt && !erkannt.nr && !st.zone);
@@ -1213,7 +1218,7 @@ class Component extends DCLogic {
       zeigen: true, nr: zone[0], marke: markeStil(zone[4], zone[5], 40), rand: (st.zone || erkannt.sicher) ? '#2A1A10' : '#D07A45',
       titel: 'Lieferzone ' + zone[0] + ' · ' + zone[3] + ' € Liefergebühr',
       text: st.zone ? 'Von dir gewählt' : (erkannt.sicher ? 'Erkannt an „' + erkannt.grund + '“' : 'Wahrscheinlich – erkannt an ' + erkannt.grund + '. Bitte Stadtteil angeben oder Zone prüfen.')
-    } : !erkannt ? { zeigen: true, nr: '–', marke: markeStil('#FFFFFF', '#5A4636', 40), rand: '#EADBC2', titel: 'Lieferzone', text: 'Gib deine Adresse ein – wir erkennen die Zone automatisch.' } : { zeigen: true, nr: '?', marke: markeStil('#FFFFFF', '#2A1A10', 40), rand: '#C8402A', titel: 'Zone nicht erkannt', text: 'Liegt ' + (erkannt ? erkannt.grund : 'die Adresse') + ' in unserem Liefergebiet? Bitte Zone wählen oder kurz anrufen.' };
+    } : !erkannt ? { zeigen: true, nr: '–', marke: markeStil('#FFFFFF', '#5A4636', 40), rand: '#EADBC2', titel: 'Lieferzone', text: 'Gib deine Adresse ein – wir erkennen die Zone automatisch.' } : { zeigen: true, nr: '?', marke: markeStil('#FFFFFF', '#2A1A10', 40), rand: '#C8402A', titel: erkannt.mehrdeutig ? 'Bitte Stadtteil angeben' : 'Zone nicht erkannt', text: erkannt.mehrdeutig ? 'Die ' + erkannt.grund + ' gehört zu mehreren Lieferzonen. Trag deinen Stadtteil ein oder wähl die Zone.' : 'Liegt ' + erkannt.grund + ' in unserem Liefergebiet? Bitte Zone wählen oder kurz anrufen.' };
     const zonenWahl = ZONEN.map(([nr, orte, mbw, geb, bg, fg]) => { const an = zoneNr === nr; return { nr, orte, gebuehr: geb + ' €', an, marke: markeStil(bg, fg, 36), waehle: () => this.setState({ zone: nr, zoneListe: false }),
       stil: 'font-family: inherit; color: #2A1A10; cursor: pointer; display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 14px; min-height: 56px; background: #FFFFFF; border: 2px solid ' + (an ? '#2A1A10' : '#EADBC2') }; });
 
