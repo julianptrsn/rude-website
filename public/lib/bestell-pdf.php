@@ -11,6 +11,7 @@ function rude_eur($z) { return number_format((float)$z, 2, ',', '.') . ' €'; }
 
 class RudePDF extends FPDF {
     public $eingang = '';
+    public $kunde = false;
     public $spalten = [];
     function Header() {
         $this->SetFillColor(107, 52, 22);
@@ -18,11 +19,11 @@ class RudePDF extends FPDF {
         $this->SetXY(15, 11);
         $this->SetFont('Helvetica', 'B', 20);
         $this->SetTextColor(42, 26, 16);
-        $this->Cell(120, 9, rude_t('Vorbestellung'), 0, 0);
+        $this->Cell(120, 9, rude_t($this->kunde ? 'Deine Vorbestellung' : 'Vorbestellung'), 0, 0);
         $this->SetFont('Helvetica', '', 9);
         $this->SetTextColor(90, 70, 54);
         $this->Cell(60, 4.5, rude_t('Brötchenservice Rude'), 0, 2, 'R');
-        $this->Cell(60, 4.5, rude_t('Eingang: ' . $this->eingang), 0, 1, 'R');
+        $this->Cell(60, 4.5, rude_t(($this->kunde ? 'Bestellt: ' : 'Eingang: ') . $this->eingang), 0, 1, 'R');
         $this->Ln(4);
     }
     function Footer() {
@@ -31,7 +32,7 @@ class RudePDF extends FPDF {
         $this->Line(15, $this->GetY(), 195, $this->GetY());
         $this->SetFont('Helvetica', '', 8);
         $this->SetTextColor(90, 70, 54);
-        $this->Cell(120, 8, rude_t('Online-Bestellung über broetchen-service-rude.de · bitte beim Kunden bestätigen'), 0, 0);
+        $this->Cell(120, 8, rude_t($this->kunde ? 'Brötchenservice Rude · Rude 36 · 24941 Flensburg · 0461 96582 · broetchen-service-rude.de' : 'Online-Bestellung über broetchen-service-rude.de · bitte beim Kunden bestätigen'), 0, 0);
         $this->Cell(60, 8, rude_t('Seite ' . $this->PageNo() . ' von {nb}'), 0, 0, 'R');
     }
     function Zeilen($w, $txt) {
@@ -107,7 +108,7 @@ class RudePDF extends FPDF {
     }
 }
 
-function rude_bestell_pdf(array $b, $eingang) {
+function rude_bestell_pdf(array $b, $eingang, $kunde = false) {
     $str = function ($v, $max = 200) { return trim(mb_substr(preg_replace('/\s+/u', ' ', (string)$v), 0, $max)); };
     $posten = [];
     foreach (array_slice(is_array($b['posten'] ?? null) ? $b['posten'] : [], 0, 300) as $p) {
@@ -121,6 +122,7 @@ function rude_bestell_pdf(array $b, $eingang) {
 
     $pdf = new RudePDF('P', 'mm', 'A4');
     $pdf->eingang = $eingang;
+    $pdf->kunde = $kunde;
     $pdf->AliasNbPages();
     $pdf->SetMargins(15, 12, 15);
     $pdf->SetAutoPageBreak(true, 18);
@@ -145,7 +147,7 @@ function rude_bestell_pdf(array $b, $eingang) {
     $pdf->SetXY(110, $y + 4);
     $pdf->SetFont('Helvetica', 'B', 8);
     $pdf->SetTextColor(178, 58, 38);
-    $pdf->Cell(80, 4, rude_t('KUNDE'), 0, 2);
+    $pdf->Cell(80, 4, rude_t($kunde ? 'DEINE DATEN' : 'KUNDE'), 0, 2);
     $pdf->SetFont('Helvetica', 'B', 11);
     $pdf->SetTextColor(42, 26, 16);
     $pdf->Cell(80, 5.5, rude_t($str($b['name'] ?? '', 100)), 0, 2);
@@ -180,7 +182,7 @@ function rude_bestell_pdf(array $b, $eingang) {
     }
     // Küchen-Übersicht
     $halbe = $kueche['Weizen'] + $kueche['Bauern'] + $kueche['Mehrkorn'];
-    if ($halbe + $kueche['ganz'] > 0) {
+    if (!$kunde && $halbe + $kueche['ganz'] > 0) {
         $pdf->Abschnitt('Auf einen Blick');
         $pdf->SetFont('Helvetica', '', 10);
         $pdf->SetTextColor(42, 26, 16);
