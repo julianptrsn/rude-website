@@ -32,8 +32,8 @@ jobs:
           SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
           SFTP_ZIEL: ${{ vars.SFTP_ZIEL || '/rude-site' }}
           # Vorschau unter https://broetchen-service-rude.de/vorschau/ solange noch WordPress live ist.
-          # Nach dem Livegang die Variable VORSCHAU auf "aus" setzen oder diese Zeile löschen.
-          VORSCHAU: ${{ vars.VORSCHAU || '/wordpress/vorschau' }}
+          # Vorschau-Kopie ist seit dem Livegang (01.01.2027) aus. Zum Wiedereinschalten die Variable VORSCHAU auf einen Ordner setzen.
+          VORSCHAU: ${{ vars.VORSCHAU || 'aus' }}
         run: |
           if [ -z "$SFTP_PASSWORD" ]; then echo "::error::Secret SFTP_PASSWORD fehlt (Settings › Secrets and variables › Actions)"; exit 1; fi
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp

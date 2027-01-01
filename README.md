@@ -38,5 +38,5 @@ Klappt der Versand nicht, bietet die Seite automatisch den Versand übers eigene
 
 1. IONOS › Domains & SSL › broetchen-service-rude.de › Webspace-Verzeichnis anpassen: `/wordpress` → `/rude-site`.
 2. Nach 1–2 Minuten https://broetchen-service-rude.de im privaten Fenster prüfen; eine Testbestellung schicken (kommt an info@).
-3. GitHub › Settings › Secrets and variables › Actions › Variables: `VORSCHAU` = `aus`.
+3. Vorschau-Kopie: seit dem Livegang im Workflow aus (Standard `aus`).
 4. Zurück zur alten Seite: Webspace-Verzeichnis wieder auf `/wordpress` stellen.
