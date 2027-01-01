@@ -122,6 +122,8 @@ if ($ok && is_array($d['bestellung'] ?? null)) {
                 . "danke für deine Vorbestellung! Sie ist bei uns angekommen. Wir schauen sie uns an und melden uns kurz mit der Bestätigung.\n\n"
                 . $z($b['art'] ?? 'Abholung', 60) . ': ' . $z($b['termin'] ?? '', 80) . "\n"
                 . ($z($b['adresse'] ?? '') !== '' ? 'Lieferadresse: ' . $z($b['adresse']) . "\n" : '')
+                . ($z($b['firma'] ?? '') !== '' ? 'Firma: ' . $z($b['firma']) . "\n" : '')
+                . ($z($b['rechnung'] ?? '', 300) !== '' ? 'Rechnungsanschrift: ' . $z($b['rechnung'], 300) . "\n" : '')
                 . 'Summe ca.: ' . $eu($summeK) . "\n\n"
                 . "Deine Bestellung:\n" . implode("\n", $zeilenK) . "\n"
                 . ($z($b['verpackung'] ?? '') !== '' ? "\nVerpackung: " . $z($b['verpackung']) . "\n" : '')

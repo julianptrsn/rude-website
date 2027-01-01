@@ -587,7 +587,30 @@ details[open] summary span{transform:rotate(45deg)}
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0"><span>Nachname<span aria-hidden="true" style="color: #B42318"> *</span></span><input type="text" autocomplete="family-name" required aria-invalid="{{ungueltig.nachname}}" value="{{feld.nachname}}" onInput="{{set.nachname}}" style="{{feldStil.nachname}}"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0"><span>Telefon<span aria-hidden="true" style="color: #B42318"> *</span></span><input type="tel" autocomplete="tel" required aria-invalid="{{ungueltig.tel}}" value="{{feld.tel}}" onInput="{{set.tel}}" style="{{feldStil.tel}}"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0"><span>E-Mail<span aria-hidden="true" style="color: #B42318"> *</span></span><input type="email" autocomplete="email" required aria-invalid="{{ungueltig.mail}}" value="{{feld.mail}}" onInput="{{set.mail}}" style="{{feldStil.mail}}"></label>
-<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0"><span>Firma<span style="font-weight: 400; color: #5A4636"> (optional)</span></span><input type="text" autocomplete="organization" value="{{feld.firma}}" onInput="{{set.firma}}" style="font-family: inherit; font-size: 17px; min-height: 48px; padding: 0 14px; border-radius: 8px; border: 1px solid #CDBBA4; background: #FFFFFF; color: #2A1A10; box-sizing: border-box; width: 100%"></label>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button class="k-wahl" type="button" aria-pressed="{{firmaWahl.an}}" onClick="{{firmaWahl.toggle}}" style="{{firmaWahl.stil}}"><span style="{{firmaWahl.box}}">{{firmaWahl.haken}}</span>Ich bestelle für eine Firma</button>
+</div>
+<sc-if value="{{firmaWahl.an}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid #EADBC2; padding-top: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0"><span>Firmenname<span aria-hidden="true" style="color: #B42318"> *</span></span><input type="text" autocomplete="organization" required aria-invalid="{{ungueltig.firma}}" value="{{feld.firma}}" onInput="{{set.firma}}" style="{{feldStil.firma}}"></label>
+<sc-if value="{{firmaWahl.liefern}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button class="k-wahl" type="button" aria-pressed="{{rechnungWahl.an}}" onClick="{{rechnungWahl.toggle}}" style="{{rechnungWahl.stil}}"><span style="{{rechnungWahl.box}}">{{rechnungWahl.haken}}</span>Rechnungsanschrift weicht von der Lieferadresse ab</button>
+</div>
+</sc-if>
+<sc-if value="{{firmaWahl.rechnung}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">{{firmaWahl.rechnungTitel}}</p>
+<div class="m-zwei" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0"><span>Straße und Hausnummer<span aria-hidden="true" style="color: #B42318"> *</span></span><input type="text" autocomplete="billing street-address" required aria-invalid="{{ungueltig.rStrasse}}" value="{{feld.rStrasse}}" onInput="{{set.rStrasse}}" style="{{feldStil.rStrasse}}"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0"><span>PLZ und Ort<span aria-hidden="true" style="color: #B42318"> *</span></span><input type="text" autocomplete="billing postal-code" placeholder="z. B. 24937 Flensburg" required aria-invalid="{{ungueltig.rOrt}}" value="{{feld.rOrt}}" onInput="{{set.rOrt}}" style="{{feldStil.rOrt}}"></label>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
 </div>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0"><span>Noch etwas, das wir wissen sollten?<span style="font-weight: 400; color: #5A4636"> (optional)</span></span><textarea rows="3" value="{{feld.hinweis}}" onInput="{{set.hinweis}}" style="font-family: inherit; font-size: 17px; padding: 12px 14px; border-radius: 8px; border: 1px solid #CDBBA4; background: #FFFFFF; color: #2A1A10; resize: vertical; box-sizing: border-box; width: 100%"></textarea></label>
 <p style="margin: 0; font-size: 13px; color: #5A4636"><span style="color: #B42318">*</span> Pflichtfeld</p>
@@ -905,7 +928,7 @@ class Component extends DCLogic {
       filter: 'Alle', woche: null, alle: false,
       menge: {}, opt: {},
       art: 'abholen', datum: '', zeit: '', zone: '',
-      feld: { vorname: '', nachname: '', tel: '', mail: '', firma: '', strasse: '', ort: '', stadtteil: '', hinweis: '' }, zoneListe: false,
+      feld: { vorname: '', nachname: '', tel: '', mail: '', firma: '', strasse: '', ort: '', stadtteil: '', hinweis: '', rStrasse: '', rOrt: '' }, zoneListe: false, firma: false, rAbw: false,
       gesendet: false, zeigeFehler: false, kopiert: false, sendet: false, versandOk: false, gesendetText: ''
     };
   }
@@ -1218,7 +1241,15 @@ class Component extends DCLogic {
     if (!fe.tel) fehlt.push('Telefon');
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fe.mail)) fehlt.push(fe.mail ? 'gültige E-Mail' : 'E-Mail');
     if (fehltMbw > 0) fehlt.push('Mindestbestellwert');
-    const PFLICHT = { vorname: !fe.vorname, nachname: !fe.nachname, tel: !fe.tel, mail: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fe.mail), strasse: liefern && !fe.strasse, ort: liefern && !fe.ort };
+    const firmaAn = !!st.firma; const zeigeRechnung = firmaAn && (!liefern || !!st.rAbw);
+    if (firmaAn && !fe.firma.trim()) fehlt.push('Firmenname');
+    if (zeigeRechnung && (!fe.rStrasse.trim() || !fe.rOrt.trim())) fehlt.push(liefern ? 'Rechnungsanschrift' : 'Firmenadresse');
+    const PFLICHT = { vorname: !fe.vorname, nachname: !fe.nachname, tel: !fe.tel, mail: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fe.mail), strasse: liefern && !fe.strasse, ort: liefern && !fe.ort, firma: firmaAn && !fe.firma.trim(), rStrasse: zeigeRechnung && !fe.rStrasse.trim(), rOrt: zeigeRechnung && !fe.rOrt.trim() };
+    const firmaName = firmaAn ? fe.firma.trim() : '';
+    const rechnungText = !firmaAn ? '' : zeigeRechnung ? [firmaName, fe.rStrasse, fe.rOrt].filter(Boolean).join(', ') : 'wie Lieferadresse';
+    const pille2 = (an, tg) => ({ an, haken: an ? '✓' : '', toggle: tg, box: 'display: inline-flex; width: 20px; height: 20px; border-radius: 6px; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; margin-right: 8px; ' + (an ? 'background: #C8402A; color: #FFFFFF' : 'border: 1.5px solid #CDBBA4; background: #FFFFFF'), stil: 'font-family: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 8px 16px 8px 12px; border-radius: 9999px; cursor: pointer; display: flex; align-items: center; border: 1px solid #EADBC2; background: #FFFFFF; color: #2A1A10; text-align: left' });
+    const firmaWahl = Object.assign(pille2(firmaAn, () => this.setState({ firma: !this.state.firma })), { liefern, rechnung: zeigeRechnung, rechnungTitel: liefern ? 'Rechnungsanschrift' : 'Firmenadresse (Rechnungsanschrift)' });
+    const rechnungWahl = pille2(!!st.rAbw, () => this.setState({ rAbw: !this.state.rAbw }));
     const ungueltig = {}; const feldStil = {};
     Object.keys(PFLICHT).forEach((k) => { const rot = st.zeigeFehler && PFLICHT[k]; ungueltig[k] = rot ? 'true' : 'false';
       feldStil[k] = 'font-family: inherit; font-size: 17px; min-height: 48px; padding: 0 14px; border-radius: 8px; box-sizing: border-box; width: 100%; color: #2A1A10; ' + (rot ? 'border: 2px solid #D64545; background: #FDF1F0' : 'border: 1px solid #CDBBA4; background: #FFFFFF'); });
@@ -1229,8 +1260,10 @@ class Component extends DCLogic {
     korb.forEach((k) => zeilen.push('• ' + k.text));
     const gew = OPT.filter((o) => st.opt[o]); if (gew.length) zeilen.push('', 'Verpackung: ' + gew.join(', '));
     zeilen.push('', (liefern ? 'Lieferung' : 'Abholung in Rude 36') + ': ' + (st.datum ? datumName(st.datum) : '') + ', ' + st.zeit + ' Uhr');
-    if (liefern) zeilen.push('Adresse: ' + [fe.firma, fe.strasse, fe.ort, fe.stadtteil].filter(Boolean).join(', ') + (zone ? ' (Zone ' + zone[0] + ')' : ''));
-    zeilen.push('Summe ca.: ' + summe.gesamt, '', 'Name: ' + name + (fe.firma && !liefern ? ' (' + fe.firma + ')' : ''), 'Telefon: ' + fe.tel);
+    if (liefern) zeilen.push('Adresse: ' + [firmaName, fe.strasse, fe.ort, fe.stadtteil].filter(Boolean).join(', ') + (zone ? ' (Zone ' + zone[0] + ')' : ''));
+    zeilen.push('Summe ca.: ' + summe.gesamt, '', 'Name: ' + name);
+    if (firmaAn) zeilen.push('Firma: ' + firmaName, 'Rechnungsanschrift: ' + rechnungText);
+    zeilen.push('Telefon: ' + fe.tel);
     zeilen.push('E-Mail: ' + fe.mail);
     if (fe.hinweis) zeilen.push('', 'Hinweis: ' + fe.hinweis);
     zeilen.push('', 'Danke!');
@@ -1256,7 +1289,7 @@ class Component extends DCLogic {
       filter, belaegeSichtbar, mehrKnopf, zeigeAlle: () => this.setState({ alle: !this.state.alle }), wochen, tage, zonen, extras,
       heute: heuteKarte,
       statusTitel: status[0], statusText: status[1], statusFarbe: status[2],
-      schnell, optionen, bLinien, hatBroetchen: bLinien.length > 0, mLinien, hatMWahl: mLinien.length > 0, datumMin, datumFeld, datumSetzen, datumHinweis, arten, tageWahl, zeiten, zeitLabel, zeitHinweis, hinweisMT, liefern, zonenWahl, zoneInfo, ungueltig, feldStil, datumFeldStil, zeitOptionen, zeitFeld, zeitSetzen, zeitFeldStil, zeigeZonenListe: liefern && zoneListeOffen, zoneListeKnopf: zoneListeOffen ? 'Liste schließen' : (zone ? 'Zone ändern' : 'Zone selbst wählen'), zoneListeToggle: () => this.setState({ zoneListe: !zoneListeOffen }),
+      firmaWahl, rechnungWahl, schnell, optionen, bLinien, hatBroetchen: bLinien.length > 0, mLinien, hatMWahl: mLinien.length > 0, datumMin, datumFeld, datumSetzen, datumHinweis, arten, tageWahl, zeiten, zeitLabel, zeitHinweis, hinweisMT, liefern, zonenWahl, zoneInfo, ungueltig, feldStil, datumFeldStil, zeitOptionen, zeitFeld, zeitSetzen, zeitFeldStil, zeigeZonenListe: liefern && zoneListeOffen, zoneListeKnopf: zoneListeOffen ? 'Liste schließen' : (zone ? 'Zone ändern' : 'Zone selbst wählen'), zoneListeToggle: () => this.setState({ zoneListe: !zoneListeOffen }),
       feld: st.feld, set: feldSetzer,
       korb, korbLeer: korb.length === 0, korbZahl: korbZahl || 0, korbZahlText: korbZahl ? teile.join(' · ') : 'leer',
       summe, mbw, infoVortag, fehltText,
@@ -1268,7 +1301,7 @@ class Component extends DCLogic {
         if (!senden) { this.setState({ gesendet: true, kopiert: false, versandOk: false }); return; }
         this.setState({ sendet: true });
         senden({ betreff: 'Vorbestellung ' + (st.datum ? datumName(st.datum) : '') + ' – ' + name, text: bestellText, name: name, mail: fe.mail, tel: fe.tel,
-          bestellung: { posten, art: liefern ? 'Lieferung' : 'Abholung in Rude 36', termin: (st.datum ? datumName(st.datum) : '') + ', ' + st.zeit + ' Uhr', adresse: liefern ? [fe.strasse, fe.ort, fe.stadtteil].filter(Boolean).join(', ') : '', zone: liefern && zone ? String(zone[0]) : '', verpackung: OPT.filter((o) => st.opt[o]).join(', '), name, firma: fe.firma || '', tel: fe.tel, mail: fe.mail, hinweis: fe.hinweis || '', warenwert: waren + sorteKosten, liefer: lieferKosten, gesamt: waren + sorteKosten + lieferKosten } })
+          bestellung: { posten, art: liefern ? 'Lieferung' : 'Abholung in Rude 36', termin: (st.datum ? datumName(st.datum) : '') + ', ' + st.zeit + ' Uhr', adresse: liefern ? [fe.strasse, fe.ort, fe.stadtteil].filter(Boolean).join(', ') : '', zone: liefern && zone ? String(zone[0]) : '', verpackung: OPT.filter((o) => st.opt[o]).join(', '), name, firma: firmaName, rechnung: rechnungText, tel: fe.tel, mail: fe.mail, hinweis: fe.hinweis || '', warenwert: waren + sorteKosten, liefer: lieferKosten, gesamt: waren + sorteKosten + lieferKosten } })
           .then((ok) => this.setState(ok ? { sendet: false, gesendet: true, kopiert: false, versandOk: true, gesendetText: bestellText, menge: {}, opt: {}, datum: '', zeit: '', zeigeFehler: false, feld: Object.assign({}, this.state.feld, { hinweis: '' }) } : { sendet: false, gesendet: true, kopiert: false, versandOk: false }), () => this.setState({ sendet: false, gesendet: true, kopiert: false, versandOk: false }));
       },
       absendenText: st.sendet ? 'Wird gesendet …' : 'Bestellung abschicken',

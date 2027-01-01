@@ -159,6 +159,7 @@ function rude_bestell_pdf(array $b, $eingang, $kunde = false) {
     $pdf->SetY($y + 34);
 
     $extra = [];
+    if ($str($b['rechnung'] ?? '', 300) !== '') $extra[] = ['Rechnung an', $str($b['rechnung'], 300)];
     if ($str($b['verpackung'] ?? '') !== '') $extra[] = ['Verpackung', $str($b['verpackung'])];
     if ($str($b['hinweis'] ?? '', 1000) !== '') $extra[] = ['Hinweis', $str($b['hinweis'], 1000)];
     foreach ($extra as $e) {
