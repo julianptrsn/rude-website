@@ -15,6 +15,10 @@ RewriteCond %{HTTPS} !=on [OR]
 RewriteCond %{HTTP_HOST} ^www\. [NC]
 RewriteRule ^(.*)$ https://broetchen-service-rude.de/$1 [R=301,L,NE]
 
+# Echte Dateien (z. B. bestellen.php, PDFs) nie umleiten
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
 # Alte WordPress-Adressen auf die passenden Bereiche der neuen Seite
 RewriteRule ^impressum$ /impressum/ [R=301,L]
 RewriteRule ^datenschutz(erklaerung)?$ /datenschutz/ [R=301,L]
