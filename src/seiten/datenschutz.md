@@ -126,6 +126,8 @@ Wenn die SSL- bzw. TLS-Verschlüsselung aktiviert ist, können die Daten, die Si
 
 Diese Website setzt keine Cookies und keine Analyse- oder Werbe-Tracker ein. Es werden keine Daten an Dritte wie Google oder soziale Netzwerke übertragen, solange Sie nicht selbst einen Link zu einem solchen Angebot anklicken (z. B. den Link zu Google Maps).
 
+Wenn Sie im Bestellformular „Meine Daten auf diesem Gerät merken“ anklicken, speichern wir Ihre Angaben (Name, Telefon, E-Mail, Adresse, ggf. Firma, Rechnungsanschrift und Steuernummer) sowie die Brötchen Ihrer letzten Bestellung im lokalen Speicher Ihres Browsers (localStorage). So sind Ihre Angaben beim nächsten Besuch schon ausgefüllt. Diese Daten bleiben ausschließlich auf Ihrem Gerät und werden dabei nicht an uns übertragen. Die Speicherung erfolgt nur mit Ihrer Einwilligung (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO). Sie können die Daten jederzeit über „Gespeicherte Daten löschen“ im Bestellformular oder über die Einstellungen Ihres Browsers entfernen.
+
 ### Server-Log-Dateien
 
 Der Provider der Seiten erhebt und speichert automatisch Informationen in so genannten Server-Log-Dateien, die Ihr Browser automatisch an uns übermittelt. Dies sind:
@@ -143,7 +145,7 @@ Die Erfassung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO.
 
 ### Online-Bestellformular
 
-Wenn Sie über unser Bestellformular eine Vorbestellung aufgeben, werden Ihre Angaben (Vorname, Nachname, Telefonnummer, E-Mail-Adresse, ggf. Firma, Lieferadresse und Hinweise) sowie die bestellten Artikel per E-Mail an uns übermittelt und zur Bearbeitung der Bestellung und für Rückfragen bei uns gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.
+Wenn Sie über unser Bestellformular eine Vorbestellung aufgeben, werden Ihre Angaben (Vorname, Nachname, Telefonnummer, E-Mail-Adresse, ggf. Firma, Rechnungsanschrift, Steuernummer, Lieferadresse und Hinweise) sowie die bestellten Artikel per E-Mail an uns übermittelt und zur Bearbeitung der Bestellung und für Rückfragen bei uns gespeichert. Zusätzlich erhalten Sie an die angegebene E-Mail-Adresse eine automatische Eingangsbestätigung mit Ihrer Bestellung. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.
 
 Die Verarbeitung dieser Daten erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO, da Ihre Angaben zur Durchführung der Bestellung erforderlich sind.
 

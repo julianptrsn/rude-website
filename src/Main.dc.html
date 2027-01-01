@@ -423,6 +423,15 @@ details[open] summary span{transform:rotate(45deg)}
 <span style="display: flex; width: 36px; height: 36px; border-radius: 9999px; background: #6B3416; color: #FBF6EC; align-items: center; justify-content: center; font-weight: 800; flex-shrink: 0">1</span>
 <h3 style="margin: 0; font-size: 24px; line-height: 1.25; font-weight: 600">Was darf's sein?</h3>
 </div>
+<sc-if value="{{wiederholen.zeigen}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; background: #FFFFFF; border: 2px solid #E8B872; border-radius: 14px; padding: 14px 16px">
+<div style="display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 240px">
+<span style="font-size: 16px; font-weight: 800">{{wiederholen.titel}}</span>
+<span style="font-size: 14px; color: #5A4636">{{wiederholen.text}}</span>
+</div>
+<button class="k-btn" type="button" onClick="{{wiederholen.los}}" style="font-family: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 10px 18px; border-radius: 8px; border: 0; background: #6B3416; color: #FBF6EC; cursor: pointer">Nochmal bestellen</button>
+</div>
+</sc-if>
 <div style="display: flex; flex-direction: column; gap: 10px">
 <p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #B23A26">Schnell dazu</p>
 <div style="display: flex; gap: 8px; flex-wrap: wrap">
@@ -614,6 +623,15 @@ details[open] summary span{transform:rotate(45deg)}
 </sc-if>
 </div>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0"><span>Noch etwas, das wir wissen sollten?<span style="font-weight: 400; color: #5A4636"> (optional)</span></span><textarea rows="3" value="{{feld.hinweis}}" onInput="{{set.hinweis}}" style="font-family: inherit; font-size: 17px; padding: 12px 14px; border-radius: 8px; border: 1px solid #CDBBA4; background: #FFFFFF; color: #2A1A10; resize: vertical; box-sizing: border-box; width: 100%"></textarea></label>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+<button class="k-wahl" type="button" aria-pressed="{{merkenWahl.an}}" onClick="{{merkenWahl.toggle}}" style="{{merkenWahl.stil}}"><span style="{{merkenWahl.box}}">{{merkenWahl.haken}}</span>Meine Daten auf diesem Gerät merken</button>
+<sc-if value="{{merkenWahl.gespeichert}}" hint-placeholder-val="{{false}}">
+<button class="k-link" type="button" onClick="{{merkenWahl.loeschen}}" style="font-family: inherit; font-size: 14px; font-weight: 600; min-height: 40px; padding: 0 8px; border: 0; background: transparent; color: #B23A26; cursor: pointer; text-decoration: underline">Gespeicherte Daten löschen</button>
+</sc-if>
+</div>
+<p style="margin: 0; font-size: 13px; color: #5A4636">Beim nächsten Mal sind deine Angaben schon ausgefüllt und du kannst deine letzte Bestellung mit einem Klick wiederholen. Gespeichert wird nur in diesem Browser, nicht bei uns.</p>
+</div>
 <p style="margin: 0; font-size: 13px; color: #5A4636"><span style="color: #B42318">*</span> Pflichtfeld</p>
 </div>
 </div>
@@ -930,8 +948,16 @@ class Component extends DCLogic {
       menge: {}, opt: {},
       art: 'abholen', datum: '', zeit: '', zone: '',
       feld: { vorname: '', nachname: '', tel: '', mail: '', firma: '', strasse: '', ort: '', stadtteil: '', hinweis: '', rStrasse: '', rOrt: '', steuer: '' }, zoneListe: false, firma: false, rAbw: false,
-      gesendet: false, zeigeFehler: false, kopiert: false, sendet: false, versandOk: false, gesendetText: ''
+      gesendet: false, zeigeFehler: false, kopiert: false, sendet: false, versandOk: false, gesendetText: '',
+      merken: false, letzte: null
     };
+  }
+  // „Meine Daten merken“: liegt nur im Browser des Kunden (localStorage), nicht bei uns
+  componentDidMount() {
+    try {
+      const d = JSON.parse(window.localStorage.getItem('rude-kunde') || 'null');
+      if (d && d.v === 1) this.setState({ merken: true, feld: Object.assign({}, this.state.feld, d.feld || {}, { hinweis: '' }), firma: !!d.firma, rAbw: !!d.rAbw, art: d.art === 'liefern' ? 'liefern' : 'abholen', zone: d.zone || '', letzte: d.letzte || null });
+    } catch (err) { /* kein Speicher verfügbar */ }
   }
   renderVals() {
     const st = this.state;
@@ -1257,6 +1283,16 @@ class Component extends DCLogic {
     const pille2 = (an, tg) => ({ an, haken: an ? '✓' : '', toggle: tg, box: 'display: inline-flex; width: 20px; height: 20px; border-radius: 6px; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; margin-right: 8px; ' + (an ? 'background: #C8402A; color: #FFFFFF' : 'border: 1.5px solid #CDBBA4; background: #FFFFFF'), stil: 'font-family: inherit; font-size: 15px; font-weight: 600; min-height: 44px; padding: 8px 16px 8px 12px; border-radius: 9999px; cursor: pointer; display: flex; align-items: center; border: 1px solid #EADBC2; background: #FFFFFF; color: #2A1A10; text-align: left' });
     const firmaWahl = Object.assign(pille2(firmaAn, () => this.setState({ firma: !this.state.firma })), { liefern, rechnung: zeigeRechnung, rechnungTitel: liefern ? 'Rechnungsanschrift' : 'Firmenadresse (Rechnungsanschrift)' });
     const rechnungWahl = pille2(!!st.rAbw, () => this.setState({ rAbw: !this.state.rAbw }));
+    const speicherWeg = () => { try { window.localStorage.removeItem('rude-kunde'); } catch (err) { /* egal */ } };
+    const merkenWahl = Object.assign(pille2(!!st.merken, () => { if (this.state.merken) speicherWeg(); this.setState({ merken: !this.state.merken, letzte: this.state.merken ? null : this.state.letzte }); }),
+      { gespeichert: !!st.merken && !!st.letzte, loeschen: () => { speicherWeg(); this.setState({ merken: false, letzte: null }); } });
+    const letzteKeys = st.letzte && st.letzte.menge ? Object.keys(st.letzte.menge).filter((k) => { const t = k.slice(2).split('|'); return k.indexOf('b:') === 0 && belagNach[t[0]] && SORTE[t[1]] && st.letzte.menge[k] > 0; }) : [];
+    const letzteNamen = []; letzteKeys.forEach((k) => { const nm = k.slice(2).split('|')[0]; if (letzteNamen.indexOf(nm) < 0) letzteNamen.push(nm); });
+    const letzteAnz = letzteKeys.reduce((a, k) => a + st.letzte.menge[k], 0);
+    const wiederholen = { zeigen: letzteAnz > 0 && Object.keys(menge).length === 0 && !st.gesendet,
+      titel: 'Deine letzte Bestellung' + (st.letzte && st.letzte.datum ? ' vom ' + st.letzte.datum : ''),
+      text: letzteAnz + ' Brötchen: ' + letzteNamen.slice(0, 3).join(', ') + (letzteNamen.length > 3 ? ' und ' + (letzteNamen.length - 3) + ' weitere' : ''),
+      los: () => { const m = {}; letzteKeys.forEach((k) => { m[k] = st.letzte.menge[k]; }); this.setState({ menge: m, opt: Object.assign({}, st.letzte.opt || {}), gesendet: false }); } };
     const ungueltig = {}; const feldStil = {};
     Object.keys(PFLICHT).forEach((k) => { const rot = st.zeigeFehler && PFLICHT[k]; ungueltig[k] = rot ? 'true' : 'false';
       feldStil[k] = 'font-family: inherit; font-size: 17px; min-height: 48px; padding: 0 14px; border-radius: 8px; box-sizing: border-box; width: 100%; color: #2A1A10; ' + (rot ? 'border: 2px solid #D64545; background: #FDF1F0' : 'border: 1px solid #CDBBA4; background: #FFFFFF'); });
@@ -1297,7 +1333,7 @@ class Component extends DCLogic {
       filter, belaegeSichtbar, mehrKnopf, zeigeAlle: () => this.setState({ alle: !this.state.alle }), wochen, tage, zonen, extras,
       heute: heuteKarte,
       statusTitel: status[0], statusText: status[1], statusFarbe: status[2],
-      firmaWahl, rechnungWahl, schnell, optionen, bLinien, hatBroetchen: bLinien.length > 0, mLinien, hatMWahl: mLinien.length > 0, datumMin, datumFeld, datumSetzen, datumHinweis, arten, tageWahl, zeiten, zeitLabel, zeitHinweis, hinweisMT, liefern, zonenWahl, zoneInfo, ungueltig, feldStil, datumFeldStil, zeitOptionen, zeitFeld, zeitSetzen, zeitFeldStil, zeigeZonenListe: liefern && zoneListeOffen, zoneListeKnopf: zoneListeOffen ? 'Liste schließen' : (zone ? 'Zone ändern' : 'Zone selbst wählen'), zoneListeToggle: () => this.setState({ zoneListe: !zoneListeOffen }),
+      firmaWahl, rechnungWahl, merkenWahl, wiederholen, schnell, optionen, bLinien, hatBroetchen: bLinien.length > 0, mLinien, hatMWahl: mLinien.length > 0, datumMin, datumFeld, datumSetzen, datumHinweis, arten, tageWahl, zeiten, zeitLabel, zeitHinweis, hinweisMT, liefern, zonenWahl, zoneInfo, ungueltig, feldStil, datumFeldStil, zeitOptionen, zeitFeld, zeitSetzen, zeitFeldStil, zeigeZonenListe: liefern && zoneListeOffen, zoneListeKnopf: zoneListeOffen ? 'Liste schließen' : (zone ? 'Zone ändern' : 'Zone selbst wählen'), zoneListeToggle: () => this.setState({ zoneListe: !zoneListeOffen }),
       feld: st.feld, set: feldSetzer,
       korb, korbLeer: korb.length === 0, korbZahl: korbZahl || 0, korbZahlText: korbZahl ? teile.join(' · ') : 'leer',
       summe, mbw, infoVortag, fehltText,
@@ -1310,7 +1346,10 @@ class Component extends DCLogic {
         this.setState({ sendet: true });
         senden({ betreff: 'Vorbestellung ' + (st.datum ? datumName(st.datum) : '') + ' – ' + name, text: bestellText, name: name, mail: fe.mail, tel: fe.tel,
           bestellung: { posten, art: liefern ? 'Lieferung' : 'Abholung in Rude 36', termin: (st.datum ? datumName(st.datum) : '') + ', ' + st.zeit + ' Uhr', adresse: liefern ? [fe.strasse, fe.ort, fe.stadtteil].filter(Boolean).join(', ') : '', zone: liefern && zone ? String(zone[0]) : '', verpackung: OPT.filter((o) => st.opt[o]).join(', '), name, firma: firmaName, rechnung: rechnungText, steuer: firmaAn ? fe.steuer.trim() : '', tel: fe.tel, mail: fe.mail, hinweis: fe.hinweis || '', warenwert: waren + sorteKosten, liefer: lieferKosten, gesamt: waren + sorteKosten + lieferKosten } })
-          .then((ok) => this.setState(ok ? { sendet: false, gesendet: true, kopiert: false, versandOk: true, gesendetText: bestellText, menge: {}, opt: {}, datum: '', zeit: '', zeigeFehler: false, feld: Object.assign({}, this.state.feld, { hinweis: '' }) } : { sendet: false, gesendet: true, kopiert: false, versandOk: false }), () => this.setState({ sendet: false, gesendet: true, kopiert: false, versandOk: false }));
+          .then((ok) => { let neueLetzte = this.state.letzte; if (ok) { try { if (this.state.merken) { const f = Object.assign({}, fe); delete f.hinweis; const bm = {}; Object.keys(menge).forEach((k) => { if (k.indexOf('b:') === 0) bm[k] = menge[k]; });
+          const alt = JSON.parse(window.localStorage.getItem('rude-kunde') || 'null');
+          window.localStorage.setItem('rude-kunde', JSON.stringify({ v: 1, feld: f, firma: !!st.firma, rAbw: !!st.rAbw, art: st.art, zone: st.zone || '', letzte: Object.keys(bm).length ? { datum: new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: 'numeric', month: 'numeric' }).format(new Date()), menge: bm, opt: Object.assign({}, st.opt) } : (alt && alt.letzte) || null })); neueLetzte = JSON.parse(window.localStorage.getItem('rude-kunde')).letzte; } else { speicherWeg(); neueLetzte = null; } } catch (err) { /* egal */ } }
+          this.setState(ok ? { sendet: false, gesendet: true, kopiert: false, versandOk: true, gesendetText: bestellText, letzte: neueLetzte, menge: {}, opt: {}, datum: '', zeit: '', zeigeFehler: false, feld: Object.assign({}, this.state.feld, { hinweis: '' }) } : { sendet: false, gesendet: true, kopiert: false, versandOk: false }); }, () => this.setState({ sendet: false, gesendet: true, kopiert: false, versandOk: false }));
       },
       absendenText: st.sendet ? 'Wird gesendet …' : 'Bestellung abschicken',
       versandOk: st.gesendet && st.versandOk, versandOffen: st.gesendet && !st.versandOk,
