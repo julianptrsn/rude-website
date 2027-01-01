@@ -657,8 +657,8 @@ details[open] summary span{transform:rotate(45deg)}
 <span style="display: flex; width: 48px; height: 48px; border-radius: 9999px; background: #C8402A; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
 <h3 style="margin: 0; font-size: 32px; line-height: 1; font-weight: 800; letter-spacing: -0.03em">danke<span style="color: #E8B872">.</span></h3>
 <p style="margin: 0; font-size: 15px; opacity: 0.9">Deine Bestellung ist bei uns angekommen. Wir melden uns mit der Bestätigung. Eilig? Ruf uns an: 0461 96582.</p>
-<pre style="margin: 0; white-space: pre-wrap; font-family: inherit; font-size: 14px; line-height: 1.5; background: #3D2819; border-radius: 8px; padding: 14px 16px; max-height: 280px; overflow: auto">{{bestellText}}</pre>
-<button class="k-link" type="button" onClick="{{zurueck}}" style="font-family: inherit; font-size: 15px; font-weight: 600; background: transparent; border: 0; color: #FBF6EC; text-decoration: underline; cursor: pointer; align-self: flex-start; min-height: 44px; padding: 0">Zurück zur Bestellung</button>
+<pre style="margin: 0; white-space: pre-wrap; font-family: inherit; font-size: 14px; line-height: 1.5; background: #3D2819; border-radius: 8px; padding: 14px 16px; max-height: 280px; overflow: auto">{{gesendetText}}</pre>
+<button class="k-link" type="button" onClick="{{zurueck}}" style="font-family: inherit; font-size: 15px; font-weight: 600; background: transparent; border: 0; color: #FBF6EC; text-decoration: underline; cursor: pointer; align-self: flex-start; min-height: 44px; padding: 0">Neue Bestellung starten</button>
 </div>
 </sc-if>
 
@@ -906,7 +906,7 @@ class Component extends DCLogic {
       menge: {}, opt: {},
       art: 'abholen', datum: '', zeit: '', zone: '',
       feld: { vorname: '', nachname: '', tel: '', mail: '', firma: '', strasse: '', ort: '', stadtteil: '', hinweis: '' }, zoneListe: false,
-      gesendet: false, zeigeFehler: false, kopiert: false, sendet: false, versandOk: false
+      gesendet: false, zeigeFehler: false, kopiert: false, sendet: false, versandOk: false, gesendetText: ''
     };
   }
   renderVals() {
@@ -1269,11 +1269,11 @@ class Component extends DCLogic {
         this.setState({ sendet: true });
         senden({ betreff: 'Vorbestellung ' + (st.datum ? datumName(st.datum) : '') + ' – ' + name, text: bestellText, name: name, mail: fe.mail, tel: fe.tel,
           bestellung: { posten, art: liefern ? 'Lieferung' : 'Abholung in Rude 36', termin: (st.datum ? datumName(st.datum) : '') + ', ' + st.zeit + ' Uhr', adresse: liefern ? [fe.strasse, fe.ort, fe.stadtteil].filter(Boolean).join(', ') : '', zone: liefern && zone ? String(zone[0]) : '', verpackung: OPT.filter((o) => st.opt[o]).join(', '), name, firma: fe.firma || '', tel: fe.tel, mail: fe.mail, hinweis: fe.hinweis || '', warenwert: waren + sorteKosten, liefer: lieferKosten, gesamt: waren + sorteKosten + lieferKosten } })
-          .then((ok) => this.setState({ sendet: false, gesendet: true, kopiert: false, versandOk: !!ok }), () => this.setState({ sendet: false, gesendet: true, kopiert: false, versandOk: false }));
+          .then((ok) => this.setState(ok ? { sendet: false, gesendet: true, kopiert: false, versandOk: true, gesendetText: bestellText, menge: {}, opt: {}, datum: '', zeit: '', zeigeFehler: false, feld: Object.assign({}, this.state.feld, { hinweis: '' }) } : { sendet: false, gesendet: true, kopiert: false, versandOk: false }), () => this.setState({ sendet: false, gesendet: true, kopiert: false, versandOk: false }));
       },
       absendenText: st.sendet ? 'Wird gesendet …' : 'Bestellung abschicken',
       versandOk: st.gesendet && st.versandOk, versandOffen: st.gesendet && !st.versandOk,
-      gesendet: st.gesendet, nichtGesendet: !st.gesendet, bestellText, mailHref,
+      gesendet: st.gesendet, nichtGesendet: !st.gesendet, bestellText, gesendetText: st.gesendetText, mailHref,
       kopierText: st.kopiert ? 'Kopiert ✓' : 'Text kopieren',
       kopieren: () => { try { navigator.clipboard.writeText(bestellText); } catch (e) {} this.setState({ kopiert: true }); },
       zurueck: () => this.setState({ gesendet: false }),
