@@ -24,7 +24,7 @@ function einzeilig($s, $max) {
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') antwort(false, 405);
 
 $roh = file_get_contents('php://input');
-if ($roh === false || strlen($roh) > 20000) antwort(false, 413);
+if ($roh === false || strlen($roh) > 150000) antwort(false, 413);
 $d = json_decode($roh, true);
 if (!is_array($d)) antwort(false, 400);
 
@@ -55,15 +55,39 @@ date_default_timezone_set('Europe/Berlin');
 $inhalt = $text . "\n\n--\nOnline-Bestellung über broetchen-service-rude.de, " . date('d.m.Y, H:i') . " Uhr\n";
 $inhalt .= "Antworten geht direkt an: " . $name . " <" . $mail . ">" . ($tel !== '' ? ", Tel. " . $tel : '') . "\n";
 
-$kopfzeilen = implode("\r\n", [
+// PDF mit der Bestellung als Tabelle (klappt das nicht, geht die Mail trotzdem raus)
+$pdf = null; $pdfName = 'Bestellung.pdf';
+if (is_array($d['bestellung'] ?? null)) {
+    try {
+        require_once __DIR__ . '/lib/bestell-pdf.php';
+        $pdf = rude_bestell_pdf($d['bestellung'], date('d.m.Y, H:i') . ' Uhr');
+        $teil = preg_replace('/[^A-Za-z0-9]+/', '-', iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $name . ' ' . date('Y-m-d-Hi')));
+        $pdfName = 'Bestellung-' . trim($teil, '-') . '.pdf';
+    } catch (Throwable $e) {
+        $pdf = null;
+    }
+}
+
+$kopf = [
     'From: =?UTF-8?B?' . base64_encode('Website Brötchenservice Rude') . '?= <' . ABSENDER . '>',
     'Reply-To: =?UTF-8?B?' . base64_encode($name) . '?= <' . $mail . '>',
     'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=UTF-8',
-    'Content-Transfer-Encoding: 8bit',
     'X-Mailer: rude-website',
-]);
+];
+if ($pdf) {
+    $grenze = 'rude-' . bin2hex(random_bytes(12));
+    $kopf[] = 'Content-Type: multipart/mixed; boundary="' . $grenze . '"';
+    $koerper = "--$grenze\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+        . chunk_split(base64_encode("Die Bestellung steht übersichtlich als Tabelle im angehängten PDF.\n\n" . $inhalt))
+        . "--$grenze\r\nContent-Type: application/pdf; name=\"$pdfName\"\r\nContent-Transfer-Encoding: base64\r\nContent-Disposition: attachment; filename=\"$pdfName\"\r\n\r\n"
+        . chunk_split(base64_encode($pdf))
+        . "--$grenze--\r\n";
+} else {
+    $kopf[] = 'Content-Type: text/plain; charset=UTF-8';
+    $kopf[] = 'Content-Transfer-Encoding: 8bit';
+    $koerper = $inhalt;
+}
 
-$ok = @mail(EMPFAENGER, '=?UTF-8?B?' . base64_encode($betreff) . '?=', $inhalt, $kopfzeilen, '-f' . ABSENDER);
+$ok = @mail(EMPFAENGER, '=?UTF-8?B?' . base64_encode($betreff) . '?=', $koerper, implode("\r\n", $kopf), '-f' . ABSENDER);
 
 antwort((bool)$ok, $ok ? 200 : 500);

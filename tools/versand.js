@@ -9,7 +9,8 @@
       name: daten.name,
       mail: daten.mail,
       tel: daten.tel,
-      t: Date.now() - start
+      t: Date.now() - start,
+      bestellung: daten.bestellung || null
     };
     return fetch('bestellen.php', {
       method: 'POST',

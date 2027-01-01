@@ -1059,6 +1059,7 @@ class Component extends DCLogic {
     const extras = EXTRAS.map(([name, text, preis]) => Object.assign({ name, text, preis }, stepper('x:' + name, name)));
 
     // ---------- Korb ----------
+    const posten = [];
     const korb = []; let waren = 0; let halbe = 0; let anzB = 0; let anzM = 0; const mtTage = [];
     const SORTE = { W: ['Weizenbrötchen', 0, 'Weizen'], B: ['Bauernbrötchen', 0.10, 'Bauern'], M: ['Mehrkornbrötchen', 0.20, 'Mehrkorn'] };
     const umbenennen = (alt, neu) => {
@@ -1090,6 +1091,7 @@ class Component extends DCLogic {
       });
       bLinien.push(linie);
       korb.push(Object.assign({}, sp, { name, zeile: wunsch.join(' · ') + ' · ' + eur(stueck), text: linie.text }));
+      posten.push({ typ: 'Brötchen', menge: n, artikel: name, info: b.detail || '', sorte: halb ? SORTE[so][2] : 'ganzes Brötchen', wuensche: [zw ? 'ohne Zwiebeln' : '', bu ? 'ohne Butter' : ''].filter(Boolean).join(', '), einzel: stueck });
     });
     const mLinien = []; let mtOffen = 0;
     Object.keys(menge).filter((k) => k.indexOf('m:') === 0).sort().forEach((k) => {
@@ -1098,12 +1100,14 @@ class Component extends DCLogic {
       const offen = !!d.varianten && (!wahl || wahl === '?'); if (offen) mtOffen += n;
       const name = d.varianten ? (offen ? d.gericht : wahl) : d.gericht;
       const sp = stepper(k, name);
+      posten.push({ typ: 'Mittagstisch', menge: n, artikel: name, info: d.tag + (d.beilage ? ' · ' + d.beilage : ''), sorte: '', wuensche: offen ? 'Auswahl fehlt' : '', einzel: d.preis });
       korb.push(Object.assign({}, sp, { name, zeile: 'Mittagstisch ' + d.tag + ' · ' + euro(d.preis) + (offen ? ' · Auswahl fehlt' : ''), text: n + '× Mittagstisch ' + d.tag + ': ' + name + (d.beilage ? ' ' + d.beilage : '') }));
       if (d.varianten) mLinien.push(Object.assign({}, sp, { name: d.gericht, tag: 'Mittagstisch ' + d.tag, offen, hinweis: offen ? 'Bitte wähl, welches Gericht du möchtest.' : 'Gewählt: ' + wahl,
         wahlen: d.varianten.map((v) => ({ name: v, an: v === wahl, stil: pille(v === wahl) + (offen && st.zeigeFehler ? '; border-color: #D64545' : ''), waehle: () => { if (v !== wahl) umbenennen(k, 'm:' + iso + '|' + v); } })),
         andere: () => { const frei = d.varianten.find((v) => !menge['m:' + iso + '|' + v]); aendern(frei ? 'm:' + iso + '|' + frei : k, 1); } }));
     });
     extras.forEach((x) => { const n = menge['x:' + x.name]; if (!n) return; anzM += n; waren += n * zahl(x.preis);
+      posten.push({ typ: 'Mittagstisch', menge: n, artikel: x.name, info: 'Extra', sorte: '', wuensche: '', einzel: zahl(x.preis) });
       korb.push(Object.assign({}, stepper('x:' + x.name, x.name), { name: x.name, zeile: x.preis + ' €', text: n + '× ' + x.name })); });
     const korbZahl = Object.values(menge).reduce((a, b) => a + b, 0);
 
@@ -1263,7 +1267,8 @@ class Component extends DCLogic {
         const senden = typeof window !== 'undefined' ? window.rudeSenden : null;
         if (!senden) { this.setState({ gesendet: true, kopiert: false, versandOk: false }); return; }
         this.setState({ sendet: true });
-        senden({ betreff: 'Vorbestellung ' + (st.datum ? datumName(st.datum) : '') + ' – ' + name, text: bestellText, name: name, mail: fe.mail, tel: fe.tel })
+        senden({ betreff: 'Vorbestellung ' + (st.datum ? datumName(st.datum) : '') + ' – ' + name, text: bestellText, name: name, mail: fe.mail, tel: fe.tel,
+          bestellung: { posten, art: liefern ? 'Lieferung' : 'Abholung in Rude 36', termin: (st.datum ? datumName(st.datum) : '') + ', ' + st.zeit + ' Uhr', adresse: liefern ? [fe.strasse, fe.ort, fe.stadtteil].filter(Boolean).join(', ') : '', zone: liefern && zone ? String(zone[0]) : '', verpackung: OPT.filter((o) => st.opt[o]).join(', '), name, firma: fe.firma || '', tel: fe.tel, mail: fe.mail, hinweis: fe.hinweis || '', warenwert: waren + sorteKosten, liefer: lieferKosten, gesamt: waren + sorteKosten + lieferKosten } })
           .then((ok) => this.setState({ sendet: false, gesendet: true, kopiert: false, versandOk: !!ok }), () => this.setState({ sendet: false, gesendet: true, kopiert: false, versandOk: false }));
       },
       absendenText: st.sendet ? 'Wird gesendet …' : 'Bestellung abschicken',
