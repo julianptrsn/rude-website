@@ -595,6 +595,7 @@ details[open] summary span{transform:rotate(45deg)}
 <sc-if value="{{firmaWahl.an}}" hint-placeholder-val="{{false}}">
 <div style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid #EADBC2; padding-top: 16px">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0"><span>Firmenname<span aria-hidden="true" style="color: #B42318"> *</span></span><input type="text" autocomplete="organization" required aria-invalid="{{ungueltig.firma}}" value="{{feld.firma}}" onInput="{{set.firma}}" style="{{feldStil.firma}}"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 600; min-width: 0"><span>USt-IdNr. oder Steuernummer<span style="font-weight: 400; color: #5A4636"> (optional)</span></span><input type="text" placeholder="z. B. DE123456789" value="{{feld.steuer}}" onInput="{{set.steuer}}" style="font-family: inherit; font-size: 17px; min-height: 48px; padding: 0 14px; border-radius: 8px; border: 1px solid #CDBBA4; background: #FFFFFF; color: #2A1A10; box-sizing: border-box; width: 100%"></label>
 <sc-if value="{{firmaWahl.liefern}}" hint-placeholder-val="{{false}}">
 <div style="display: flex; gap: 8px; flex-wrap: wrap">
 <button class="k-wahl" type="button" aria-pressed="{{rechnungWahl.an}}" onClick="{{rechnungWahl.toggle}}" style="{{rechnungWahl.stil}}"><span style="{{rechnungWahl.box}}">{{rechnungWahl.haken}}</span>Rechnungsanschrift weicht von der Lieferadresse ab</button>
@@ -928,7 +929,7 @@ class Component extends DCLogic {
       filter: 'Alle', woche: null, alle: false,
       menge: {}, opt: {},
       art: 'abholen', datum: '', zeit: '', zone: '',
-      feld: { vorname: '', nachname: '', tel: '', mail: '', firma: '', strasse: '', ort: '', stadtteil: '', hinweis: '', rStrasse: '', rOrt: '' }, zoneListe: false, firma: false, rAbw: false,
+      feld: { vorname: '', nachname: '', tel: '', mail: '', firma: '', strasse: '', ort: '', stadtteil: '', hinweis: '', rStrasse: '', rOrt: '', steuer: '' }, zoneListe: false, firma: false, rAbw: false,
       gesendet: false, zeigeFehler: false, kopiert: false, sendet: false, versandOk: false, gesendetText: ''
     };
   }
@@ -1263,6 +1264,7 @@ class Component extends DCLogic {
     if (liefern) zeilen.push('Adresse: ' + [firmaName, fe.strasse, fe.ort, fe.stadtteil].filter(Boolean).join(', ') + (zone ? ' (Zone ' + zone[0] + ')' : ''));
     zeilen.push('Summe ca.: ' + summe.gesamt, '', 'Name: ' + name);
     if (firmaAn) zeilen.push('Firma: ' + firmaName, 'Rechnungsanschrift: ' + rechnungText);
+    if (firmaAn && fe.steuer.trim()) zeilen.push('USt-IdNr./Steuernummer: ' + fe.steuer.trim());
     zeilen.push('Telefon: ' + fe.tel);
     zeilen.push('E-Mail: ' + fe.mail);
     if (fe.hinweis) zeilen.push('', 'Hinweis: ' + fe.hinweis);
@@ -1301,7 +1303,7 @@ class Component extends DCLogic {
         if (!senden) { this.setState({ gesendet: true, kopiert: false, versandOk: false }); return; }
         this.setState({ sendet: true });
         senden({ betreff: 'Vorbestellung ' + (st.datum ? datumName(st.datum) : '') + ' – ' + name, text: bestellText, name: name, mail: fe.mail, tel: fe.tel,
-          bestellung: { posten, art: liefern ? 'Lieferung' : 'Abholung in Rude 36', termin: (st.datum ? datumName(st.datum) : '') + ', ' + st.zeit + ' Uhr', adresse: liefern ? [fe.strasse, fe.ort, fe.stadtteil].filter(Boolean).join(', ') : '', zone: liefern && zone ? String(zone[0]) : '', verpackung: OPT.filter((o) => st.opt[o]).join(', '), name, firma: firmaName, rechnung: rechnungText, tel: fe.tel, mail: fe.mail, hinweis: fe.hinweis || '', warenwert: waren + sorteKosten, liefer: lieferKosten, gesamt: waren + sorteKosten + lieferKosten } })
+          bestellung: { posten, art: liefern ? 'Lieferung' : 'Abholung in Rude 36', termin: (st.datum ? datumName(st.datum) : '') + ', ' + st.zeit + ' Uhr', adresse: liefern ? [fe.strasse, fe.ort, fe.stadtteil].filter(Boolean).join(', ') : '', zone: liefern && zone ? String(zone[0]) : '', verpackung: OPT.filter((o) => st.opt[o]).join(', '), name, firma: firmaName, rechnung: rechnungText, steuer: firmaAn ? fe.steuer.trim() : '', tel: fe.tel, mail: fe.mail, hinweis: fe.hinweis || '', warenwert: waren + sorteKosten, liefer: lieferKosten, gesamt: waren + sorteKosten + lieferKosten } })
           .then((ok) => this.setState(ok ? { sendet: false, gesendet: true, kopiert: false, versandOk: true, gesendetText: bestellText, menge: {}, opt: {}, datum: '', zeit: '', zeigeFehler: false, feld: Object.assign({}, this.state.feld, { hinweis: '' }) } : { sendet: false, gesendet: true, kopiert: false, versandOk: false }), () => this.setState({ sendet: false, gesendet: true, kopiert: false, versandOk: false }));
       },
       absendenText: st.sendet ? 'Wird gesendet …' : 'Bestellung abschicken',

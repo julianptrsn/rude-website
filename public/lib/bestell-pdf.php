@@ -160,14 +160,15 @@ function rude_bestell_pdf(array $b, $eingang, $kunde = false) {
 
     $extra = [];
     if ($str($b['rechnung'] ?? '', 300) !== '') $extra[] = ['Rechnung an', $str($b['rechnung'], 300)];
+    if ($str($b['steuer'] ?? '', 40) !== '') $extra[] = ['USt-IdNr./StNr.', $str($b['steuer'], 40)];
     if ($str($b['verpackung'] ?? '') !== '') $extra[] = ['Verpackung', $str($b['verpackung'])];
     if ($str($b['hinweis'] ?? '', 1000) !== '') $extra[] = ['Hinweis', $str($b['hinweis'], 1000)];
     foreach ($extra as $e) {
         $pdf->SetFont('Helvetica', 'B', 9.5);
         $pdf->SetTextColor(42, 26, 16);
-        $pdf->Cell(28, 5.2, rude_t($e[0] . ':'), 0, 0);
+        $pdf->Cell(32, 5.2, rude_t($e[0] . ':'), 0, 0);
         $pdf->SetFont('Helvetica', '', 9.5);
-        $pdf->MultiCell(152, 5.2, rude_t($e[1]), 0, 'L');
+        $pdf->MultiCell(148, 5.2, rude_t($e[1]), 0, 'L');
     }
 
     $pdf->spalten = [['Anz.', 14, 'C'], ['Artikel', 62, 'L'], ['Sorte', 28, 'L'], ['Wünsche', 36, 'L'], ['Einzel', 19, 'R'], ['Summe', 21, 'R']];

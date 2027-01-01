@@ -124,6 +124,7 @@ if ($ok && is_array($d['bestellung'] ?? null)) {
                 . ($z($b['adresse'] ?? '') !== '' ? 'Lieferadresse: ' . $z($b['adresse']) . "\n" : '')
                 . ($z($b['firma'] ?? '') !== '' ? 'Firma: ' . $z($b['firma']) . "\n" : '')
                 . ($z($b['rechnung'] ?? '', 300) !== '' ? 'Rechnungsanschrift: ' . $z($b['rechnung'], 300) . "\n" : '')
+                . ($z($b['steuer'] ?? '', 40) !== '' ? 'USt-IdNr./Steuernummer: ' . $z($b['steuer'], 40) . "\n" : '')
                 . 'Summe ca.: ' . $eu($summeK) . "\n\n"
                 . "Deine Bestellung:\n" . implode("\n", $zeilenK) . "\n"
                 . ($z($b['verpackung'] ?? '') !== '' ? "\nVerpackung: " . $z($b['verpackung']) . "\n" : '')
